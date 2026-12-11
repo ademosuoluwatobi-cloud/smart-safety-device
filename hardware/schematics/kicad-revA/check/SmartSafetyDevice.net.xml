@@ -1,0 +1,822 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/claude/schematic/SmartSafetyDevice.kicad_sch</source>
+    <date>Sat Oct 10 15:12:54 2026</date>
+    <tool>Eeschema 7.0.11+dfsg-1build4</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Smart Safety Device: Band (wearable) and Hub (portable unit)</title>
+        <company/>
+        <rev>A</rev>
+        <date>2026-10-10</date>
+        <source>SmartSafetyDevice.kicad_sch</source>
+        <comment number="1" value="Complete wiring schematic, both units"/>
+        <comment number="2" value="Pin map from firmware Band_S3 / Hub_WROOM32 v1.2.0"/>
+        <comment number="3" value="Dashed boxes = PROPOSED, not yet built or tested"/>
+        <comment number="4" value="Drawn and netlist-checked in KiCad 7.0.11"/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="BT1">
+      <value>Li-ion 1S 3.7 V</value>
+      <libsource lib="Device" part="Battery_Cell" description="Single-cell battery"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <property name="ki_description" value="Single-cell battery"/>
+      <property name="ki_keywords" value="battery cell"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>11f0fc05-4dc2-4fbc-9673-79b289069ba1</tstamps>
+    </comp>
+    <comp ref="BT2">
+      <value>18650 Li-ion 3.7 V</value>
+      <libsource lib="Device" part="Battery_Cell" description="Single-cell battery"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <property name="ki_description" value="Single-cell battery"/>
+      <property name="ki_keywords" value="battery cell"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1078b834-9939-4e64-9627-b1f7f26b80e2</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>1000uF 16V</value>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <property name="ki_description" value="Polarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cb65e6a5-b889-477d-8d48-092a52580365</tstamps>
+    </comp>
+    <comp ref="D1">
+      <value>SS14</value>
+      <libsource lib="Device" part="D_Schottky" description="Schottky diode"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <property name="ki_description" value="Schottky diode"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>16df0e5b-3c25-4f2e-83af-78f62c7eb27a</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>100k 1%</value>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bf6b20d5-3e38-4a5f-b781-1627ddd61ee6</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>100k 1%</value>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5207e8ab-700f-4cfc-b771-bd3285f173f4</tstamps>
+    </comp>
+    <comp ref="R3">
+      <value>1k</value>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>64d8bf0f-b25d-424d-82f1-ef0d4dd73165</tstamps>
+    </comp>
+    <comp ref="R4">
+      <value>2k</value>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6de6a7cb-b863-446e-8ba1-901b74d76868</tstamps>
+    </comp>
+    <comp ref="SW1">
+      <value>Panic button</value>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <property name="ki_description" value="Push button switch, generic, two pins"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3210aa7c-23b9-40ce-a2d9-bee6d822762f</tstamps>
+    </comp>
+    <comp ref="SW2">
+      <value>Slide SPDT</value>
+      <libsource lib="Switch" part="SW_SPDT" description="Switch, single pole double throw"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <property name="ki_description" value="Switch, single pole double throw"/>
+      <property name="ki_keywords" value="switch single-pole double-throw spdt ON-ON"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ae9a99dd-5216-478f-80b2-60ecda040ab6</tstamps>
+    </comp>
+    <comp ref="SW3">
+      <value>Power switch</value>
+      <libsource lib="Switch" part="SW_SPST" description="Single Pole Single Throw (SPST) switch"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <property name="ki_description" value="Single Pole Single Throw (SPST) switch"/>
+      <property name="ki_keywords" value="switch lever"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bdb0c71c-2d50-4504-8a8f-441b520ab13a</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>ESP32-S3 SuperMini</value>
+      <libsource lib="SSD" part="ESP32-S3_SuperMini" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c023e6d9-1964-4ad6-92ae-44efa27f814e</tstamps>
+    </comp>
+    <comp ref="U2">
+      <value>INMP441 I2S mic</value>
+      <libsource lib="SSD" part="INMP441_Module" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2ee6d36c-b3bf-4c2c-ac58-a9a29dca2402</tstamps>
+    </comp>
+    <comp ref="U3">
+      <value>Vibration module</value>
+      <libsource lib="SSD" part="SW-420_Module" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5040c5b8-e639-41b9-a0b6-401c2a816e16</tstamps>
+    </comp>
+    <comp ref="U4">
+      <value>OLED 1.3in I2C</value>
+      <libsource lib="SSD" part="OLED_1.3in_I2C" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>adf4819a-2a09-4df3-8885-35066377708f</tstamps>
+    </comp>
+    <comp ref="U5">
+      <value>TP4056+DW01A module</value>
+      <libsource lib="SSD" part="TP4056_Charger_Module" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e1b0e1fa-102d-416e-9604-e4ab48b63c0e</tstamps>
+    </comp>
+    <comp ref="U6">
+      <value>DOIT ESP32 DevKit V1 (30-pin)</value>
+      <libsource lib="SSD" part="ESP32_DevKit_V1_30pin" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>25674775-1f28-49df-a42a-176f272aeff4</tstamps>
+    </comp>
+    <comp ref="U7">
+      <value>Ai-Thinker A9 dev board</value>
+      <libsource lib="SSD" part="A9_GSM_DevBoard" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ab7d330e-157d-4c7b-87a5-05daf42b2ab0</tstamps>
+    </comp>
+    <comp ref="U8">
+      <value>GPS module (AT6558)</value>
+      <libsource lib="SSD" part="GPS_Module_UART" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>85bac19a-37b0-445d-a201-c2b5175d23f8</tstamps>
+    </comp>
+    <comp ref="U9">
+      <value>I2C level shifter</value>
+      <libsource lib="SSD" part="I2C_Level_Shifter_4ch" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5dc58589-b2c5-451e-bf47-bb945701ad31</tstamps>
+    </comp>
+    <comp ref="U10">
+      <value>LCD 16x2 + PCF8574</value>
+      <libsource lib="SSD" part="LCD1602_PCF8574" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>616cdc4e-53ff-4e74-aa56-4cde932e0606</tstamps>
+    </comp>
+    <comp ref="U11">
+      <value>Buzzer module</value>
+      <libsource lib="SSD" part="Buzzer_Active_Module" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ab220d09-72b7-4f5c-9f7b-a22231de2e14</tstamps>
+    </comp>
+    <comp ref="U12">
+      <value>TP4056+DW01A module</value>
+      <libsource lib="SSD" part="TP4056_Charger_Module" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ae7efdd8-3b00-4415-a8e8-e4b081995be9</tstamps>
+    </comp>
+    <comp ref="U13">
+      <value>5 V boost module</value>
+      <libsource lib="SSD" part="Boost_5V_Module" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SmartSafetyDevice.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2ff744f9-42a0-4134-bcc0-fea52f25a2ae</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Device" part="Battery_Cell">
+      <description>Single-cell battery</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">BT</field>
+        <field name="Value">Battery_Cell</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="+" type="passive"/>
+        <pin num="2" name="-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C_Polarized">
+      <description>Polarized capacitor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>CP_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C_Polarized</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="D_Schottky">
+      <description>Schottky diode</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D_Schottky</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SSD" part="A9_GSM_DevBoard">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">A9_GSM_DevBoard</field>
+      </fields>
+      <pins>
+        <pin num="5V" name="5V" type="power_in"/>
+        <pin num="GND" name="GND" type="power_in"/>
+        <pin num="HST_RX" name="HST_RX" type="input"/>
+        <pin num="HST_TX" name="HST_TX" type="output"/>
+        <pin num="URX" name="URX" type="input"/>
+        <pin num="UTX" name="UTX" type="output"/>
+        <pin num="VBAT" name="VBAT" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="SSD" part="Boost_5V_Module">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Boost_5V_Module</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN+" type="power_in"/>
+        <pin num="2" name="VIN-" type="power_in"/>
+        <pin num="3" name="VOUT+" type="power_out"/>
+        <pin num="4" name="VOUT-" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="SSD" part="Buzzer_Active_Module">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Buzzer_Active_Module</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VCC" type="power_in"/>
+        <pin num="2" name="I/O" type="input"/>
+        <pin num="3" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="SSD" part="ESP32-S3_SuperMini">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ESP32-S3_SuperMini</field>
+      </fields>
+      <pins>
+        <pin num="L1" name="TX=GPIO43" type="bidirectional"/>
+        <pin num="L2" name="RX=GPIO44" type="bidirectional"/>
+        <pin num="L3" name="GPIO1" type="bidirectional"/>
+        <pin num="L4" name="GPIO2" type="bidirectional"/>
+        <pin num="L5" name="GPIO3" type="bidirectional"/>
+        <pin num="L6" name="GPIO4" type="bidirectional"/>
+        <pin num="L7" name="GPIO5" type="bidirectional"/>
+        <pin num="L8" name="GPIO6" type="bidirectional"/>
+        <pin num="L9" name="GPIO7" type="bidirectional"/>
+        <pin num="R1" name="5V" type="power_in"/>
+        <pin num="R2" name="GND" type="power_in"/>
+        <pin num="R3" name="3V3" type="power_out"/>
+        <pin num="R4" name="GPIO13" type="bidirectional"/>
+        <pin num="R5" name="GPIO12" type="bidirectional"/>
+        <pin num="R6" name="GPIO11" type="bidirectional"/>
+        <pin num="R7" name="GPIO10" type="bidirectional"/>
+        <pin num="R8" name="GPIO9" type="bidirectional"/>
+        <pin num="R9" name="GPIO8" type="bidirectional"/>
+      </pins>
+    </libpart>
+    <libpart lib="SSD" part="ESP32_DevKit_V1_30pin">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ESP32_DevKit_V1_30pin</field>
+      </fields>
+      <pins>
+        <pin num="L1" name="EN" type="input"/>
+        <pin num="L2" name="VP=GPIO36" type="input"/>
+        <pin num="L3" name="VN=GPIO39" type="input"/>
+        <pin num="L4" name="D34" type="input"/>
+        <pin num="L5" name="D35" type="input"/>
+        <pin num="L6" name="D32" type="bidirectional"/>
+        <pin num="L7" name="D33" type="bidirectional"/>
+        <pin num="L8" name="D25=GPIO25" type="bidirectional"/>
+        <pin num="L9" name="D26=GPIO26" type="bidirectional"/>
+        <pin num="L10" name="D27=GPIO27" type="bidirectional"/>
+        <pin num="L11" name="D14" type="bidirectional"/>
+        <pin num="L12" name="D12" type="bidirectional"/>
+        <pin num="L13" name="D13" type="bidirectional"/>
+        <pin num="L14" name="GND" type="power_in"/>
+        <pin num="L15" name="VIN" type="power_in"/>
+        <pin num="R1" name="D23" type="bidirectional"/>
+        <pin num="R2" name="D22=GPIO22" type="bidirectional"/>
+        <pin num="R3" name="TX0=GPIO1" type="bidirectional"/>
+        <pin num="R4" name="RX0=GPIO3" type="bidirectional"/>
+        <pin num="R5" name="D21=GPIO21" type="bidirectional"/>
+        <pin num="R6" name="D19" type="bidirectional"/>
+        <pin num="R7" name="D18" type="bidirectional"/>
+        <pin num="R8" name="D5" type="bidirectional"/>
+        <pin num="R9" name="TX2=GPIO17" type="bidirectional"/>
+        <pin num="R10" name="RX2=GPIO16" type="bidirectional"/>
+        <pin num="R11" name="D4" type="bidirectional"/>
+        <pin num="R12" name="D2" type="bidirectional"/>
+        <pin num="R13" name="D15" type="bidirectional"/>
+        <pin num="R14" name="GND" type="power_in"/>
+        <pin num="R15" name="3V3" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="SSD" part="GPS_Module_UART">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">GPS_Module_UART</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VCC" type="power_in"/>
+        <pin num="2" name="RX" type="input"/>
+        <pin num="3" name="TX" type="output"/>
+        <pin num="4" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="SSD" part="I2C_Level_Shifter_4ch">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">I2C_Level_Shifter_4ch</field>
+      </fields>
+      <pins>
+        <pin num="1" name="LV1" type="bidirectional"/>
+        <pin num="2" name="LV2" type="bidirectional"/>
+        <pin num="3" name="LV" type="power_in"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="LV3" type="bidirectional"/>
+        <pin num="6" name="LV4" type="bidirectional"/>
+        <pin num="7" name="HV1" type="bidirectional"/>
+        <pin num="8" name="HV2" type="bidirectional"/>
+        <pin num="9" name="HV" type="power_in"/>
+        <pin num="10" name="GND" type="power_in"/>
+        <pin num="11" name="HV3" type="bidirectional"/>
+        <pin num="12" name="HV4" type="bidirectional"/>
+      </pins>
+    </libpart>
+    <libpart lib="SSD" part="INMP441_Module">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">INMP441_Module</field>
+      </fields>
+      <pins>
+        <pin num="1" name="L/R" type="input"/>
+        <pin num="2" name="WS" type="input"/>
+        <pin num="3" name="SCK" type="input"/>
+        <pin num="4" name="SD" type="output"/>
+        <pin num="5" name="VDD" type="power_in"/>
+        <pin num="6" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="SSD" part="LCD1602_PCF8574">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LCD1602_PCF8574</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="VCC" type="power_in"/>
+        <pin num="3" name="SDA" type="bidirectional"/>
+        <pin num="4" name="SCL" type="input"/>
+      </pins>
+    </libpart>
+    <libpart lib="SSD" part="OLED_1.3in_I2C">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">OLED_1.3in_I2C</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="SCK" type="input"/>
+        <pin num="4" name="SDA" type="bidirectional"/>
+      </pins>
+    </libpart>
+    <libpart lib="SSD" part="SW-420_Module">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SW-420_Module</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VCC" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="DO" type="output"/>
+      </pins>
+    </libpart>
+    <libpart lib="SSD" part="TP4056_Charger_Module">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TP4056_Charger_Module</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IN+" type="power_in"/>
+        <pin num="2" name="IN-" type="power_in"/>
+        <pin num="3" name="B+" type="power_in"/>
+        <pin num="4" name="B-" type="power_in"/>
+        <pin num="5" name="OUT+" type="power_out"/>
+        <pin num="6" name="OUT-" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="Switch" part="SW_Push">
+      <description>Push button switch, generic, two pins</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_Push</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Switch" part="SW_SPDT">
+      <description>Switch, single pole double throw</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_SPDT</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="B" type="passive"/>
+        <pin num="3" name="C" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Switch" part="SW_SPST">
+      <description>Single Pole Single Throw (SPST) switch</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_SPST</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="B" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="SSD">
+      <uri>/home/claude/schematic/SSD.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="+3V3_BAND">
+      <node ref="U1" pin="R3" pinfunction="3V3" pintype="power_out"/>
+      <node ref="U2" pin="5" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U3" pin="1" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U4" pin="1" pinfunction="VDD" pintype="power_in"/>
+    </net>
+    <net code="2" name="+3V3_HUB">
+      <node ref="U11" pin="1" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U6" pin="R15" pinfunction="3V3" pintype="power_out"/>
+      <node ref="U9" pin="3" pinfunction="LV" pintype="power_in"/>
+    </net>
+    <net code="3" name="+5V_BAND">
+      <node ref="D1" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="U1" pin="R1" pinfunction="5V" pintype="power_in"/>
+    </net>
+    <net code="4" name="+5V_HUB">
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="U10" pin="2" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U13" pin="3" pinfunction="VOUT+" pintype="power_out"/>
+      <node ref="U6" pin="L15" pinfunction="VIN" pintype="power_in"/>
+      <node ref="U7" pin="5V" pinfunction="5V" pintype="power_in"/>
+      <node ref="U8" pin="1" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U9" pin="9" pinfunction="HV" pintype="power_in"/>
+    </net>
+    <net code="5" name="/A9_RX">
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+      <node ref="U7" pin="URX" pinfunction="URX" pintype="input"/>
+    </net>
+    <net code="6" name="/A9_RX_3V3">
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="U6" pin="L10" pinfunction="D27=GPIO27" pintype="bidirectional"/>
+    </net>
+    <net code="7" name="/A9_TX">
+      <node ref="U6" pin="L9" pinfunction="D26=GPIO26" pintype="bidirectional"/>
+      <node ref="U7" pin="UTX" pinfunction="UTX" pintype="output"/>
+    </net>
+    <net code="8" name="/BAT_SENSE">
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="U1" pin="L4" pinfunction="GPIO2" pintype="bidirectional"/>
+    </net>
+    <net code="9" name="/BUZZER">
+      <node ref="U11" pin="2" pinfunction="I/O" pintype="input"/>
+      <node ref="U6" pin="L8" pinfunction="D25=GPIO25" pintype="bidirectional"/>
+    </net>
+    <net code="10" name="/GPS_RX">
+      <node ref="U6" pin="R9" pinfunction="TX2=GPIO17" pintype="bidirectional"/>
+      <node ref="U8" pin="2" pinfunction="RX" pintype="input"/>
+    </net>
+    <net code="11" name="/GPS_TX">
+      <node ref="U6" pin="R10" pinfunction="RX2=GPIO16" pintype="bidirectional"/>
+      <node ref="U8" pin="3" pinfunction="TX" pintype="output"/>
+    </net>
+    <net code="12" name="/I2S_SCK">
+      <node ref="U1" pin="L6" pinfunction="GPIO4" pintype="bidirectional"/>
+      <node ref="U2" pin="3" pinfunction="SCK" pintype="input"/>
+    </net>
+    <net code="13" name="/I2S_SD">
+      <node ref="U1" pin="L8" pinfunction="GPIO6" pintype="bidirectional"/>
+      <node ref="U2" pin="4" pinfunction="SD" pintype="output"/>
+    </net>
+    <net code="14" name="/I2S_WS">
+      <node ref="U1" pin="L7" pinfunction="GPIO5" pintype="bidirectional"/>
+      <node ref="U2" pin="2" pinfunction="WS" pintype="input"/>
+    </net>
+    <net code="15" name="/OLED_SCL">
+      <node ref="U1" pin="R7" pinfunction="GPIO10" pintype="bidirectional"/>
+      <node ref="U4" pin="3" pinfunction="SCK" pintype="input"/>
+    </net>
+    <net code="16" name="/OLED_SDA">
+      <node ref="U1" pin="R8" pinfunction="GPIO9" pintype="bidirectional"/>
+      <node ref="U4" pin="4" pinfunction="SDA" pintype="bidirectional"/>
+    </net>
+    <net code="17" name="/PANIC_BTN">
+      <node ref="SW1" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="L9" pinfunction="GPIO7" pintype="bidirectional"/>
+    </net>
+    <net code="18" name="/SCL_3V3">
+      <node ref="U6" pin="R2" pinfunction="D22=GPIO22" pintype="bidirectional"/>
+      <node ref="U9" pin="1" pinfunction="LV1" pintype="bidirectional"/>
+    </net>
+    <net code="19" name="/SCL_5V">
+      <node ref="U10" pin="4" pinfunction="SCL" pintype="input"/>
+      <node ref="U9" pin="7" pinfunction="HV1" pintype="bidirectional"/>
+    </net>
+    <net code="20" name="/SDA_3V3">
+      <node ref="U6" pin="R5" pinfunction="D21=GPIO21" pintype="bidirectional"/>
+      <node ref="U9" pin="2" pinfunction="LV2" pintype="bidirectional"/>
+    </net>
+    <net code="21" name="/SDA_5V">
+      <node ref="U10" pin="3" pinfunction="SDA" pintype="bidirectional"/>
+      <node ref="U9" pin="8" pinfunction="HV2" pintype="bidirectional"/>
+    </net>
+    <net code="22" name="/VIB_DO">
+      <node ref="U1" pin="R9" pinfunction="GPIO8" pintype="bidirectional"/>
+      <node ref="U3" pin="3" pinfunction="DO" pintype="output"/>
+    </net>
+    <net code="23" name="GND_BAND">
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="SW1" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U1" pin="R2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U2" pin="1" pinfunction="L/R" pintype="input"/>
+      <node ref="U2" pin="6" pinfunction="GND" pintype="power_in"/>
+      <node ref="U3" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U4" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U5" pin="6" pinfunction="OUT-" pintype="power_out"/>
+    </net>
+    <net code="24" name="GND_HUB">
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="U10" pin="1" pinfunction="GND" pintype="power_in"/>
+      <node ref="U11" pin="3" pinfunction="GND" pintype="power_in"/>
+      <node ref="U12" pin="6" pinfunction="OUT-" pintype="power_out"/>
+      <node ref="U13" pin="2" pinfunction="VIN-" pintype="power_in"/>
+      <node ref="U13" pin="4" pinfunction="VOUT-" pintype="power_out"/>
+      <node ref="U6" pin="L14" pinfunction="GND" pintype="power_in"/>
+      <node ref="U6" pin="R14" pinfunction="GND" pintype="power_in"/>
+      <node ref="U7" pin="GND" pinfunction="GND" pintype="power_in"/>
+      <node ref="U8" pin="4" pinfunction="GND" pintype="power_in"/>
+      <node ref="U9" pin="10" pinfunction="GND" pintype="power_in"/>
+      <node ref="U9" pin="4" pinfunction="GND" pintype="power_in"/>
+    </net>
+    <net code="25" name="Net-(BT1-+)">
+      <node ref="BT1" pin="1" pinfunction="+" pintype="passive"/>
+      <node ref="U5" pin="3" pinfunction="B+" pintype="power_in"/>
+    </net>
+    <net code="26" name="Net-(BT1--)">
+      <node ref="BT1" pin="2" pinfunction="-" pintype="passive"/>
+      <node ref="U5" pin="4" pinfunction="B-" pintype="power_in"/>
+    </net>
+    <net code="27" name="Net-(BT2-+)">
+      <node ref="BT2" pin="1" pinfunction="+" pintype="passive"/>
+      <node ref="U12" pin="3" pinfunction="B+" pintype="power_in"/>
+    </net>
+    <net code="28" name="Net-(BT2--)">
+      <node ref="BT2" pin="2" pinfunction="-" pintype="passive"/>
+      <node ref="U12" pin="4" pinfunction="B-" pintype="power_in"/>
+    </net>
+    <net code="29" name="Net-(D1-A)">
+      <node ref="D1" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="SW2" pin="1" pinfunction="A" pintype="passive"/>
+    </net>
+    <net code="30" name="Net-(SW2-B)">
+      <node ref="SW2" pin="2" pinfunction="B" pintype="passive"/>
+      <node ref="U5" pin="5" pinfunction="OUT+" pintype="power_out"/>
+    </net>
+    <net code="31" name="Net-(SW3-A)">
+      <node ref="SW3" pin="1" pinfunction="A" pintype="passive"/>
+      <node ref="U12" pin="5" pinfunction="OUT+" pintype="power_out"/>
+    </net>
+    <net code="32" name="Net-(SW3-B)">
+      <node ref="SW3" pin="2" pinfunction="B" pintype="passive"/>
+      <node ref="U13" pin="1" pinfunction="VIN+" pintype="power_in"/>
+    </net>
+    <net code="33" name="unconnected-(SW2-C-Pad3)">
+      <node ref="SW2" pin="3" pinfunction="C" pintype="passive+no_connect"/>
+    </net>
+    <net code="34" name="unconnected-(U1-GPIO1-PadL3)">
+      <node ref="U1" pin="L3" pinfunction="GPIO1" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="35" name="unconnected-(U1-GPIO3-PadL5)">
+      <node ref="U1" pin="L5" pinfunction="GPIO3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="36" name="unconnected-(U1-GPIO11-PadR6)">
+      <node ref="U1" pin="R6" pinfunction="GPIO11" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="37" name="unconnected-(U1-GPIO12-PadR5)">
+      <node ref="U1" pin="R5" pinfunction="GPIO12" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="38" name="unconnected-(U1-GPIO13-PadR4)">
+      <node ref="U1" pin="R4" pinfunction="GPIO13" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="39" name="unconnected-(U1-RX=GPIO44-PadL2)">
+      <node ref="U1" pin="L2" pinfunction="RX=GPIO44" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="40" name="unconnected-(U1-TX=GPIO43-PadL1)">
+      <node ref="U1" pin="L1" pinfunction="TX=GPIO43" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="41" name="unconnected-(U5-IN+-Pad1)">
+      <node ref="U5" pin="1" pinfunction="IN+" pintype="power_in+no_connect"/>
+    </net>
+    <net code="42" name="unconnected-(U5-IN--Pad2)">
+      <node ref="U5" pin="2" pinfunction="IN-" pintype="power_in+no_connect"/>
+    </net>
+    <net code="43" name="unconnected-(U6-D2-PadR12)">
+      <node ref="U6" pin="R12" pinfunction="D2" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="44" name="unconnected-(U6-D4-PadR11)">
+      <node ref="U6" pin="R11" pinfunction="D4" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="45" name="unconnected-(U6-D5-PadR8)">
+      <node ref="U6" pin="R8" pinfunction="D5" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="46" name="unconnected-(U6-D12-PadL12)">
+      <node ref="U6" pin="L12" pinfunction="D12" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="47" name="unconnected-(U6-D13-PadL13)">
+      <node ref="U6" pin="L13" pinfunction="D13" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="48" name="unconnected-(U6-D14-PadL11)">
+      <node ref="U6" pin="L11" pinfunction="D14" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="49" name="unconnected-(U6-D15-PadR13)">
+      <node ref="U6" pin="R13" pinfunction="D15" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="50" name="unconnected-(U6-D18-PadR7)">
+      <node ref="U6" pin="R7" pinfunction="D18" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="51" name="unconnected-(U6-D19-PadR6)">
+      <node ref="U6" pin="R6" pinfunction="D19" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="52" name="unconnected-(U6-D23-PadR1)">
+      <node ref="U6" pin="R1" pinfunction="D23" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="53" name="unconnected-(U6-D32-PadL6)">
+      <node ref="U6" pin="L6" pinfunction="D32" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="54" name="unconnected-(U6-D33-PadL7)">
+      <node ref="U6" pin="L7" pinfunction="D33" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="55" name="unconnected-(U6-D34-PadL4)">
+      <node ref="U6" pin="L4" pinfunction="D34" pintype="input+no_connect"/>
+    </net>
+    <net code="56" name="unconnected-(U6-D35-PadL5)">
+      <node ref="U6" pin="L5" pinfunction="D35" pintype="input+no_connect"/>
+    </net>
+    <net code="57" name="unconnected-(U6-EN-PadL1)">
+      <node ref="U6" pin="L1" pinfunction="EN" pintype="input+no_connect"/>
+    </net>
+    <net code="58" name="unconnected-(U6-RX0=GPIO3-PadR4)">
+      <node ref="U6" pin="R4" pinfunction="RX0=GPIO3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="59" name="unconnected-(U6-TX0=GPIO1-PadR3)">
+      <node ref="U6" pin="R3" pinfunction="TX0=GPIO1" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="60" name="unconnected-(U6-VN=GPIO39-PadL3)">
+      <node ref="U6" pin="L3" pinfunction="VN=GPIO39" pintype="input+no_connect"/>
+    </net>
+    <net code="61" name="unconnected-(U6-VP=GPIO36-PadL2)">
+      <node ref="U6" pin="L2" pinfunction="VP=GPIO36" pintype="input+no_connect"/>
+    </net>
+    <net code="62" name="unconnected-(U7-PadHST_RX)">
+      <node ref="U7" pin="HST_RX" pinfunction="HST_RX" pintype="input+no_connect"/>
+    </net>
+    <net code="63" name="unconnected-(U7-PadHST_TX)">
+      <node ref="U7" pin="HST_TX" pinfunction="HST_TX" pintype="output+no_connect"/>
+    </net>
+    <net code="64" name="unconnected-(U7-PadVBAT)">
+      <node ref="U7" pin="VBAT" pinfunction="VBAT" pintype="power_in+no_connect"/>
+    </net>
+    <net code="65" name="unconnected-(U9-HV3-Pad11)">
+      <node ref="U9" pin="11" pinfunction="HV3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="66" name="unconnected-(U9-HV4-Pad12)">
+      <node ref="U9" pin="12" pinfunction="HV4" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="67" name="unconnected-(U9-LV3-Pad5)">
+      <node ref="U9" pin="5" pinfunction="LV3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="68" name="unconnected-(U9-LV4-Pad6)">
+      <node ref="U9" pin="6" pinfunction="LV4" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="69" name="unconnected-(U12-IN+-Pad1)">
+      <node ref="U12" pin="1" pinfunction="IN+" pintype="power_in+no_connect"/>
+    </net>
+    <net code="70" name="unconnected-(U12-IN--Pad2)">
+      <node ref="U12" pin="2" pinfunction="IN-" pintype="power_in+no_connect"/>
+    </net>
+  </nets>
+</export>

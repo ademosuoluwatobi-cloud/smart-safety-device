@@ -1,0 +1,12 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert');
+let time=0;
+const ctx={window:{},location:{hostname:'demo',search:''},URLSearchParams,Date:{now:()=>time},Math,setTimeout:()=>0};
+vm.createContext(ctx);vm.runInContext(fs.readFileSync(__dirname+'/../PWA/transport.js','utf8'),ctx);
+(async()=>{const t=ctx.window.SSDTransport.create();
+ assert.equal(t.snapshot().danger,false);time=8000;assert(t.snapshot().emergency.active);await t.acknowledge();assert(!t.snapshot().emergency.active);
+ time=36000;assert(t.snapshot().emergency.active);await t.acknowledge();assert(!t.snapshot().emergency.active);
+ time=41000;assert(t.snapshot().emergency.active);assert.equal(t.snapshot().trigger,'BOTH');
+ time=72000;assert(t.snapshot().emergency.active);
+ await t.saveSettings({smsPhone:'+2348012345678',smsEnabled:'1'});assert.equal((await t.getSettings()).smsPhone,'+2348012345678');assert.equal((await t.getSettings()).smsEnabled,true);
+ assert((await t.testSms()).demo);console.log('PASS: demo alert acknowledgement, BOTH upgrade, repeated cycle and SMS simulation');
+})().catch(e=>{console.error(e);process.exit(1)});

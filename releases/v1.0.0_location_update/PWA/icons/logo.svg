@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Smart Safety Device logo">
+  <path d="M32 5 L53 13 V30 C53 44.5 44 54.5 32 59 C20 54.5 11 44.5 11 30 V13 Z" fill="#14B8A6"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round">
+    <path d="M24.93 31.93 A10 10 0 0 1 39.07 31.93"/>
+    <path d="M19.98 26.98 A17 17 0 0 1 44.02 26.98"/>
+  </g>
+  <circle cx="32" cy="39" r="4.5" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,48 @@
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Arduino / ESP32 build artifacts
+*.bin
+*.elf
+*.hex
+*.map
+*.o
+*.d
+build/
+.arduino/
+.pio/
+
+# KiCad temporary / backup / lock files
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-backups/
+fp-info-cache
+*.lck
+*.000
+*.bak
+
+# Local credentials & private overrides
+*.local.h
+.env
+.env.*
+secrets_local.txt
+
+# Note: firmware/Secondary_Unit_WROOM32/Secrets.h is tracked with BLANK placeholders
+# so the sketch compiles out of the box. Never commit a real Telegram bot token to GitHub.
+# After editing Secrets.h locally, run:
+#   git update-index --skip-worktree firmware/Secondary_Unit_WROOM32/Secrets.h

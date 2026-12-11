@@ -1,0 +1,560 @@
+/* Smart Safety app controller. Never shows "connected" or "delivered" unless the source confirms it. */
+(function () {
+  const SSD = window.SSD, $ = (id) => document.getElementById(id), f = SSD.fmt, esc = SSD.esc, I = SSD.icon;
+  const S = { T: null, state: null, link: null, lastLiveAt: 0, events: [], track: [], lastSeq: 0, lastTrackSeq: 0, tag: "",
+    view: "status", evType: "all", evRange: 7, mapRange: 24, insRange: 30, clockSent: false, settings: null, notifiedSeq: 0, falseFor: 0 };
+
+  /* ---------------- navigation ---------------- */
+  const NAV = [["status", "Status", "shield"], ["events", "Events", "history"], ["map", "Map", "map"], ["insights", "Insights", "chart-column"], ["device", "Devices", "cpu"]];
+  const navHtml = (withSettings) => NAV.concat(withSettings ? [["settings", "Settings", "settings"]] : [])
+    .map(([id, label, icon]) => `<a class="tab" href="#${id}" data-go="${id}" id="tab-${id}${withSettings ? "-r" : ""}">${I(icon)}<span>${label}</span></a>`).join("");
+  $("tabbar").innerHTML = navHtml(false);
+  $("railNav").innerHTML = navHtml(true);
+  const VIEWS = ["status", "events", "map", "insights", "device", "settings"];
+
+  function route() {
+    const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "status";
+    S.view = v;
+    VIEWS.forEach((n) => { $("view-" + n).hidden = n !== v; });
+    document.querySelectorAll(".tab").forEach((t) => (t.dataset.go === v ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current")));
+    if (v === "events") renderEvents();
+    if (v === "map") renderMap(true);
+    if (v === "insights") SSD.renderInsights(S.events, S.insRange);
+    if (v === "device") renderDevice();
+    if (v === "settings") loadSettings();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------------- toast ---------------- */
+  let toastTimer;
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), 3200); }
+
+  /* ---------------- sync status of one event ---------------- */
+  function syncOf(e) {
+    if (!S.T) return "local";
+    if (S.T.kind !== "device") return "synced";
+    const c = S.state && S.state.cloud;
+    if (!c || !c.configured) return "local";
+    if (e.seq <= c.syncedSeq && e.device === S.tag) return "synced";
+    return c.state === "FAILED" ? "failed" : c.state === "OFFLINE" ? "offline" : "pending";
+  }
+  const SYNC_LABEL = { synced: "Synced", pending: "Pending", failed: "Sync failed", offline: "Offline", local: "On device only" };
+
+  /* ---------------- link chip + banner ---------------- */
+  function renderLink() {
+    const st = S.state, chip = $("linkChip");
+    let mode = "connecting", text = "Connecting";
+    if (S.link === "offline") { mode = "offline"; text = "Offline"; }
+    else if (S.link === "demo") { mode = "demo"; text = "Demo data"; }
+    else if (S.link === "cloud") { mode = "cloud"; text = "Cloud · " + f.ago(st && st._asOf); }
+    else if (st) { mode = st.band && st.band.linked ? "live" : "lost"; text = st.band && st.band.linked ? "Live" : "Band lost"; }
+    chip.dataset.state = mode;
+    $("linkText").textContent = text;
+    const off = S.link === "offline";
+    $("banner").hidden = !off;
+    if (off) {
+      $("bannerTitle").textContent = "OFFLINE.";
+      $("bannerText").textContent = S.lastLiveAt
+        ? `Last received ${f.time(S.lastLiveAt / 1000, true)}. Showing the last known state. ` + (S.T && S.T.kind === "device" ? "Check that this phone is on the hub's Wi-Fi." : "Check the internet connection.")
+        : "Nothing received yet.";
+    }
+    $("plate").classList.toggle("stale", off);
+    $("plateTag").textContent = off ? "LAST KNOWN STATE" : S.link === "cloud" ? "CLOUD · NOT LIVE" : S.link === "demo" ? "DEMO" : "LIVE";
+  }
+
+  /* ---------------- status view ---------------- */
+  const TRIG_LINE = { BUTTON: "The panic button was pressed on the band.", VOICE_VIBRATION: "A voice was heard and the band vibrated within the confirmation window.", BOTH: "Both pathways confirmed: the panic button, and voice with vibration." };
+  const STAGE = (a, gsm) => ({
+    NONE: "-", RECEIVED: "Hub received the alert", SMS_SENDING: "Sending SMS…",
+    SMS_SENT: `SMS accepted for ${a.smsOk} of ${a.smsTotal}`, SMS_UNKNOWN: "SMS submission uncertain. Check the recipient phone before retrying.", SMS_FAILED: "SMS failed" + (gsm && gsm.error ? ": " + gsm.error : ""), SMS_OFF: "SMS off. Logged only"
+  }[a.stage] || "-");
+
+  function placeOf(loc) {
+    if (!loc || loc.source === "NONE" || loc.lat == null) return { text: "No location yet", src: "NONE" };
+    const town = loc.town || SSD.town(loc.lat, loc.lon);
+    const src = loc.source === "CELL" ? "CELL" : loc.fresh ? "GPS" : "OLD";
+    return { text: (town ? (src === "CELL" ? "Around " : "Near ") + town : f.coords(loc.lat, loc.lon, 4)), src };
+  }
+
+  function renderStatus() {
+    const st = S.state;
+    const plate = $("plate");
+    if (!st) return;
+    const a = st.alert || {}, danger = a.active;
+    let status = danger ? "DANGER" : st.system || "SAFE";
+    if (st._cloud && !danger) status = st.band && st.band.linked ? "SAFE" : "NO_BAND";
+    plate.dataset.status = status;
+    plate.dataset.live = String(!!a.live);
+    const icon = { SAFE: "shield-check", WAITING: "activity", DANGER: "siren", NO_BAND: "watch" }[status] || "shield";
+    $("plateIcon").innerHTML = `<use href="#i-${icon}"/>`;
+    let word = "Safe", line = "Armed. Both pathways are watching.";
+    if (status === "WAITING") {
+      word = "Checking";
+      line = st.sensors.voice && !st.sensors.vibration ? "Voice heard. Waiting for vibration to confirm." : st.sensors.vibration && !st.sensors.voice ? "Vibration felt. Waiting for voice to confirm." : "One signal detected. Waiting for the other.";
+    }
+    if (status === "NO_BAND") { word = "Band not linked"; line = st.band && st.band.everSeen ? `Last heard ${f.ago(st.band.lastSeenEpoch)}. Alerts from the band cannot arrive until it is back in range.` : "The hub is on but has not heard from the band yet."; }
+    if (status === "DANGER") {
+      word = "Danger confirmed";
+      line = (TRIG_LINE[a.trigger] || "Danger confirmed by the band.") + (a.live ? "" : " The alert period has ended" + (a.acknowledged ? " and it was acknowledged." : ". Acknowledge to clear it."));
+    }
+    if (st._cloud) line += ` Last update from the hub ${f.ago(st._asOf)}.`;
+    $("plateWord").textContent = word;
+    $("plateLine").textContent = line;
+    $("plateEyebrow").textContent = danger ? "Emergency" : "System status";
+    $("plateFacts").hidden = !danger;
+    $("plateFine").hidden = !danger;
+    if (danger) {
+      const p = placeOf(st.location);
+      $("pfTrigger").textContent = SSD.TRIGGER[a.trigger] || a.trigger;
+      $("pfTime").textContent = a.epoch ? f.time(a.epoch, true) + " · " + f.ago(a.epoch) : "Time not set";
+      $("pfPlace").textContent = p.text + (p.src === "CELL" ? " (approximate)" : p.src === "OLD" ? " (last known)" : "");
+      $("pfSms").textContent = STAGE(a, st.gsm);
+    }
+    const canAct = S.T && S.T.canWrite && S.link !== "offline";
+    $("plateActions").hidden = !danger;
+    $("ackBtn").hidden = !canAct || a.acknowledged;
+    $("falseBtn").hidden = !canAct || !a.seq;
+    const loc = st.location;
+    $("mapsBtn").hidden = !(loc && loc.lat != null);
+    if (loc && loc.lat != null) $("mapsBtn").href = f.mapsUrl(loc.lat, loc.lon);
+    if (!danger) $("falseConfirm").hidden = true;
+    $("falseConfirmSms").hidden = !(a.smsOk > 0);
+
+    // the essential questions, answered without opening anything
+    const b = st.band || {}, g = st.gsm || {}, c = st.cloud || {}, p = placeOf(loc);
+    const items = [
+      ["radio-tower", "Hub", S.link === "offline" ? ["Offline", "bad"] : S.link === "cloud" ? ["Cloud view", "info"] : ["Live", "good"]],
+      ["watch", "Band", !b.linked ? ["Not linked", "bad"] : b.state === "COOLDOWN" ? ["Cooldown", "warn"] : ["Armed", "good"]],
+      ["siren", "Emergency", danger ? [a.live ? "Active" : "Needs ack", "bad"] : ["None", "good"]],
+      ["map-pin", "Location", p.src === "GPS" ? ["GPS" + (loc.accuracyM ? " est. ±" + loc.accuracyM + " m" : ""), "good"] : p.src === "CELL" ? ["Approximate", "warn"] : p.src === "OLD" ? ["Last known", "warn"] : ["None yet", "bad"]],
+      ["signal", "SMS", g.state === "REGISTERED" ? [g.contacts === 0 ? "No contacts" : (g.operator || "Ready"), g.contacts === 0 ? "warn" : "good"] : g.state === "NO_SIM" ? ["No SIM", "bad"] : g.state ? [g.state === "SEARCHING" ? "Searching" : g.state === "ERROR" ? "Modem error" : "Off", "bad"] : ["-", ""]],
+      ["cloud", "Cloud", !c.configured ? ["Not set up", ""] : c.state === "SYNCED" ? ["Synced", "good"] : c.state === "FAILED" ? ["Failed", "bad"] : c.state === "OFFLINE" ? ["No internet", "warn"] : [(c.pendingEvents || 0) + " pending", "warn"]]
+    ];
+    $("essentials").innerHTML = items.map(([ic, k, [v, tone]]) => `<li class="ess" data-tone="${tone}"><span class="badge">${I(ic)}</span><span class="txt"><span class="k">${k}</span><span class="v">${esc(v)}</span></span></li>`).join("");
+
+    // pathways
+    const sen = st.sensors || {};
+    const setSig = (id, on, yes, no) => { const li = $(id); li.dataset.on = String(!!on); li.querySelector("b").textContent = on ? yes : no; };
+    setSig("sigVoice", sen.voice, "Detected", "Not detected");
+    setSig("sigVib", sen.vibration, "Detected", "Not detected");
+    setSig("sigBtn", sen.button, "Pressed", "Not pressed");
+    const aOn = sen.voice && sen.vibration, aPart = (sen.voice || sen.vibration) && !aOn;
+    const pill = (id, kind, text) => { $(id).dataset.kind = kind; $(id).textContent = text; };
+    pill("laneAPill", aOn ? "confirmed" : aPart ? "partial" : "", aOn ? "Confirmed" : aPart ? "Waiting" : "Standby");
+    pill("laneBPill", sen.button ? "confirmed" : "", sen.button ? "Confirmed" : "Standby");
+    $("laneA").dataset.state = aOn ? "confirmed" : "";
+    $("laneB").dataset.state = sen.button ? "confirmed" : "";
+    if (S.settings) $("windowHint").textContent = "Both within " + Math.round(S.settings.windowMs / 1000) + " s";
+
+    // location card
+    if (!loc || loc.lat == null) {
+      $("placeBody").innerHTML = `<div class="empty">${I("satellite")}<strong>No position yet</strong><span>${loc && loc.gpsWired === false && S.T && S.T.kind === "device" ? "The GPS is not sending data. Check its wiring." : "Waiting for a GPS fix or a cell-tower estimate."}</span></div>`;
+    } else {
+      const badge = p.src === "GPS" ? `${I("satellite")}GPS fix${loc.accuracyM ? " · est. ±" + loc.accuracyM + " m" : ""}` : p.src === "CELL" ? `${I("radio-tower")}Approximate · cell towers` : `${I("clock")}Last known · ${loc.ageMin} min ago`;
+      $("placeBody").innerHTML = `<div class="place"><span class="src-badge" data-src="${p.src}">${badge}</span><div class="place-town">${esc(p.text)}</div>` +
+        `<div class="place-coords">${f.coords(loc.lat, loc.lon)}</div><a class="link" href="${f.mapsUrl(loc.lat, loc.lon)}" target="_blank" rel="noopener">Open in Google Maps${I("external-link")}</a></div>`;
+    }
+    $("recentFeed").innerHTML = S.events.length ? S.events.slice(-4).reverse().map((e) => evItem(e, false)).join("") : `<li class="empty">${I("history")}<span>No events yet.</span></li>`;
+    document.querySelectorAll(".tab .count").forEach((n) => n.remove());
+    if (danger) document.querySelectorAll('.tab[data-go="status"]').forEach((t) => t.insertAdjacentHTML("beforeend", '<span class="count" aria-label="active alert">!</span>'));
+  }
+
+  /* ---------------- events ---------------- */
+  function subline(e, d) {
+    const parts = [];
+    if (e.src && e.src !== "NONE" && SSD.meta(e.type).cat !== "message") parts.push(SSD.TRIGGER[e.src]);
+    if (e.type === "SMS_SENT" || e.type === "SMS_FAILED" || e.type === "SMS_UNKNOWN") parts.push(e.smsTotal ? `${e.smsOk} of ${e.smsTotal} contacts` : "", e.note);
+    else if (e.note && SSD.meta(e.type).cat !== "alert") parts.push(e.note);
+    if (d && d.smsTotal) parts.push(`SMS ${d.smsOk}/${d.smsTotal}${d.smsUnknown ? " (some uncertain)" : ""}` + (d.smsDelay != null ? ` in ${f.dur(d.smsDelay)}` : ""));
+    if (e.lat != null && (SSD.meta(e.type).cat === "alert" || e.type === "BUTTON_PRESSED")) {
+      const tw = SSD.town(e.lat, e.lon);
+      parts.push((e.loc === "CELL" ? "≈ " : "") + (tw || f.coords(e.lat, e.lon, 3)));
+    }
+    return parts.filter(Boolean).join(" · ");
+  }
+  function evItem(e, detailed, derived) {
+    const m = SSD.meta(e.type), d = derived && e.type === "DANGER_CONFIRMED" ? SSD.alertOf(e, derived) : null, t = SSD.when(e);
+    const title = e.type === "DANGER_CONFIRMED" ? (d && d.both ? "Both pathways" : SSD.TRIGGER[e.src] || "Danger") + " · danger confirmed" : m.title;
+    const chip = d ? `<span class="status-chip" data-s="${d.status}">${d.status === "CANCELLED" ? "False alarm" : d.status.toLowerCase()}</span>` : "";
+    let more = "";
+    if (detailed) {
+      const kv = [["Event ID", e.uid], ["Date", t ? f.date(t) : "Unknown"], ["Time", t ? f.time(t, true) + (!e.t ? " (estimated)" : "") : "-"],
+        ["Trigger", SSD.TRIGGER[e.src] || "-"], ["Location", e.lat == null ? "None" : f.coords(e.lat, e.lon)], ["Location source", f.acc(e.loc, e.acc, e.fresh)],
+        ["Band link", e.rssi ? e.rssi + " dBm" : "-"], ["GSM signal", e.csq === 99 ? "-" : e.csq + " / 31"], ["Band battery", e.bat == null ? "Not measured" : e.bat + " %"],
+        ["Cloud", SYNC_LABEL[syncOf(e)]]];
+      if (d) kv.splice(4, 0, ["Status", d.status === "CANCELLED" ? "False alarm (cancelled)" : d.status === "ACKNOWLEDGED" ? "Acknowledged" : "Confirmed, not yet acknowledged"],
+        ["Response", d.smsTotal ? `SMS ${d.smsOk} of ${d.smsTotal}${d.smsUnknown ? " (some uncertain)" : ""}` + (d.smsDelay != null ? ` after ${f.dur(d.smsDelay)}` : "") : "No SMS"],
+        ["Acknowledged after", d.ackDelay != null ? f.dur(d.ackDelay) : "-"]);
+      if (e.note) kv.push(["Note", e.note]);
+      const actions = [];
+      if (e.lat != null) actions.push(`<a class="btn btn-quiet" href="${f.mapsUrl(e.lat, e.lon)}" target="_blank" rel="noopener">${I("external-link")}Open in Maps</a>`);
+      if (d && d.status !== "CANCELLED" && S.T && S.T.canWrite && S.link !== "offline" && e.device === S.tag)
+        actions.push(S.falseFor === e.seq
+          ? `<button class="btn btn-danger-quiet" type="button" data-false-yes="${e.seq}">${I("ban")}Confirm: false alarm</button><button class="btn btn-quiet" type="button" data-false-no>Keep</button>`
+          : `<button class="btn btn-quiet" type="button" data-false="${e.seq}">${I("ban")}Mark as false alarm</button>`);
+      more = `<details class="ev-more"${S.falseFor === e.seq ? " open" : ""}><summary>Details ${I("chevron-down")}</summary><dl class="kv">${kv.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` +
+        (actions.length ? `<div class="ev-actions">${actions.join("")}</div>` : "") + "</details>";
+    }
+    const sync = detailed ? `<span class="sync" data-s="${syncOf(e)}">${SYNC_LABEL[syncOf(e)]}</span>` : "";
+    return `<li class="ev" data-cat="${m.cat}"><span class="ev-icon">${I(m.icon)}</span><div class="ev-main"><div class="ev-title">${esc(title)}${chip}</div>` +
+      `<div class="ev-sub">${esc(subline(e, d))}</div></div><span class="ev-time">${t ? (!e.t ? "≈" : "") + f.time(t) : "--:--"}${sync}</span>${more}</li>`;
+  }
+  function renderEvents() {
+    const cutoff = S.evRange ? Date.now() / 1000 - S.evRange * 86400 : 0;
+    const derived = SSD.derive(S.events);
+    const list = S.events.filter((e) => SSD.when(e) >= cutoff && (S.evType === "all" || SSD.typeGroup(e.type) === S.evType)).reverse();
+    const c = S.state && S.state.cloud;
+    $("syncNote").innerHTML = S.T && S.T.kind === "device"
+      ? (c && c.configured ? `${I("cloud")}Google Sheets: ${c.state === "SYNCED" ? "all synced" : c.state === "FAILED" ? "upload failing (" + esc(c.error) + ")" : c.state === "OFFLINE" ? (c.pendingEvents || 0) + " waiting for internet" : (c.pendingEvents || 0) + " pending"}${c.lastOkEpoch ? " · last upload " + f.ago(c.lastOkEpoch) : ""}` : `${I("hard-drive")}Saved on the hub and on this phone. Google Sheets is not set up.`)
+      : S.T && S.T.kind === "cloud" ? `${I("cloud")}From Google Sheets` : `${I("info")}Demo data`;
+    if (!list.length) { $("eventList").innerHTML = `<div class="card empty">${I("history")}<strong>No events in this period</strong><span>Try a longer range, or a different filter.</span></div>`; return; }
+    const groups = new Map();
+    for (const e of list) { const k = SSD.when(e) ? f.dayLabel(SSD.when(e)) : "Unknown time"; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e); }
+    $("eventList").innerHTML = [...groups].map(([day, evs]) => `<section class="day"><h2 class="day-head">${esc(day)}</h2><ol class="feed card">${evs.slice(0, 400).map((e) => evItem(e, true, derived)).join("")}</ol></section>`).join("");
+  }
+
+  /* ---------------- map ---------------- */
+  function renderMap(refit) {
+    const cutoff = S.mapRange ? Date.now() / 1000 - S.mapRange * 3600 : 0;
+    const points = S.track.filter((p) => p.t >= cutoff && isFinite(p.lat));
+    const alerts = S.events.filter((e) => e.type === "DANGER_CONFIRMED" && e.lat != null && SSD.when(e) >= cutoff);
+    SSD.map.render($("mapCanvas"), { points, alerts }, refit);
+    // route summary: consecutive points grouped by nearest town
+    const stops = [];
+    for (const p of points) {
+      const name = SSD.town(p.lat, p.lon) || "Unnamed area";
+      const last = stops[stops.length - 1];
+      if (last && last.name === name) { last.to = p.t; last.n++; }
+      else stops.push({ name, from: p.t, to: p.t, n: 1, cell: p.loc === "CELL" });
+    }
+    for (const a of alerts) { const s = stops.find((x) => SSD.when(a) >= x.from - 60 && SSD.when(a) <= x.to + 60); if (s) s.alert = true; }
+    let km = 0;
+    const gpsPts = points.filter((p) => p.loc !== "CELL");
+    for (let i = 1; i < gpsPts.length; i++) km += SSD.distKm(gpsPts[i - 1].lat, gpsPts[i - 1].lon, gpsPts[i].lat, gpsPts[i].lon);
+    $("routeMeta").textContent = points.length ? `${points.length} points · about ${km.toFixed(1)} km` : "";
+    $("route").innerHTML = stops.length ? stops.slice(-12).map((s, i, arr) =>
+      `<li data-alert="${!!s.alert}"><span class="stop">${s.alert ? "!" : i + 1}</span><div><div class="where">${esc(s.name)}${s.cell ? " (approx.)" : ""}</div><div class="meta">${s.n} point${s.n > 1 ? "s" : ""}${s.alert ? " · alert here" : ""}</div></div>` +
+      `<span class="when">${f.time(s.from)}${s.to - s.from > 120 ? " – " + f.time(s.to) : ""}${i === arr.length - 1 ? "" : ""}</span></li>`).join("")
+      : `<li class="empty">${I("route")}<span>No movement recorded in this period.</span></li>`;
+  }
+
+  /* ---------------- devices ---------------- */
+  const ART_BAND = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6h16l2 10H22z"/><path d="M22 48h20l-2 10H24z"/><rect x="16" y="16" width="32" height="32" rx="8"/><rect x="21" y="21" width="22" height="22" rx="4"/><path d="M48 28h3v8h-3"/><path d="M27 32h4l2-4 2 8 2-4h2"/></svg>';
+  const ART_HUB = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="22" width="44" height="32" rx="7"/><rect x="16" y="28" width="24" height="10" rx="2"/><path d="M46 28v20"/><path d="M16 46h8"/><path d="M44 22V8"/><path d="M38 12a8 8 0 0 1 12 0"/><path d="M35 8a13 13 0 0 1 18 0"/></svg>';
+  const bars = (n) => `<span class="bars">${[1, 2, 3, 4].map((i) => `<i class="${i <= n ? "on" : ""}" style="height:${3 + i * 3}px"></i>`).join("")}</span>`;
+  const row = (icon, k, v, small) => `<div class="hw-row">${I(icon)}<dt>${k}</dt><dd>${v}${small ? `<small>${small}</small>` : ""}</dd></div>`;
+  function renderDevice() {
+    const st = S.state;
+    if (!st) { $("hwGrid").innerHTML = `<div class="card empty">${I("cpu")}<strong>No device data yet</strong></div>`; return; }
+    const b = st.band || {}, g = st.gsm || {}, l = st.location || {}, c = st.cloud || {}, d = st.device || {}, a = st.alert || {};
+    const rssiBars = (r) => (!r ? 0 : r > -55 ? 4 : r > -67 ? 3 : r > -78 ? 2 : 1), csqBars = (q) => (q == null || q === 99 ? 0 : q >= 20 ? 4 : q >= 15 ? 3 : q >= 10 ? 2 : q >= 5 ? 1 : 0);
+    const faces = ["Digital", "Analog", "Guardian", "Navigator"];
+    const band = `<article class="card hw"><div class="hw-head"><div class="hw-art">${ART_BAND}</div><div class="hw-title"><span class="kicker">Wearable</span><h2>Safety band</h2>` +
+      `<span class="pill" data-kind="${b.linked ? "good" : "bad"}">${b.linked ? "Linked" : "Not linked"}</span></div></div><dl class="hw-rows">` +
+      row("radio", "Connection", b.linked ? bars(rssiBars(b.rssi)) + (b.rssi ? b.rssi + " dBm" : "") : "Out of range", b.linked ? "ESP-NOW to the hub" : b.everSeen ? "Last seen " + f.ago(b.lastSeenEpoch) : "Never seen since the hub started") +
+      row("shield", "State", esc(b.state ? b.state.replace(/_/g, " ").toLowerCase() : "-"), a.active ? "Alert in progress" : "") +
+      row("battery", "Battery", b.battery == null ? "Not measured" : b.battery + " %", b.battery == null ? "Needs the battery-sense divider (hardware)" : "") +
+      row("mic", "Microphone", b.micOk ? "Working" : "No signal", b.micDb != null ? "Level " + Number(b.micDb).toFixed(1) + " dBFS" : "") +
+      row("circle-dot", "Panic button", b.buttonOk ? "Ready" : "Check wiring") +
+      row("watch", "Watch face", faces[b.face] || "-", b.displayOk === false ? "Display not found" : "") +
+      row("settings", "Settings", b.settingsSynced ? "In sync" : "Waiting to sync") +
+      row("activity", "Link drops", String(b.linkLosses == null ? "-" : b.linkLosses), "Since the hub started") + "</dl></article>";
+    const gpsTxt = l.gpsFix ? `Fix · ${l.gpsSats} satellites` : l.gpsWired === false ? "Not detected" : "Searching sky";
+    const hub = `<article class="card hw"><div class="hw-head"><div class="hw-art">${ART_HUB}</div><div class="hw-title"><span class="kicker">Portable unit</span><h2>${esc(d.name || "Hub")}</h2>` +
+      `<span class="pill" data-kind="${S.link === "offline" ? "bad" : S.link === "cloud" ? "info" : "good"}">${S.link === "offline" ? "Unreachable" : S.link === "cloud" ? "Via cloud" : "Reachable"}</span></div></div><dl class="hw-rows">` +
+      row("satellite", "GPS", gpsTxt, l.gpsFix ? "HDOP " + l.gpsHdop : l.gpsWired === false ? "Check TX → GPIO16 and power" : "Needs open sky") +
+      row("map-pin", "Location", l.source === "GPS" ? (l.fresh ? "GPS" : "Last known GPS") : l.source === "CELL" ? "Approximate (cell)" : "None", l.lat != null ? f.coords(l.lat, l.lon, 4) + (l.ageMin ? " · " + l.ageMin + " min old" : "") : l.cellEnabled === false ? "Cell location off" : "") +
+      row("signal", "Mobile network", g.state === "REGISTERED" ? bars(csqBars(g.csq)) + esc(g.operator || "Registered") : esc((g.state || "-").replace("_", " ").toLowerCase()), g.csq != null && g.csq !== 99 ? "Signal " + g.csq + " / 31" : g.error ? esc(g.error) : "") +
+      row("message-square", "SMS alerts", g.smsEnabled === false ? "Off" : (g.contacts || 0) + " contact" + (g.contacts === 1 ? "" : "s"), g.contacts ? "" : "Add contacts in Settings") +
+      row("cloud", "Google Sheets", !c.configured ? "Not set up" : c.state === "SYNCED" ? "Synced" : c.state === "FAILED" ? "Failing" : c.state === "OFFLINE" ? "Waiting for internet" : (c.pendingEvents + c.pendingTrack) + " pending", c.error ? esc(c.error) : c.lastOkEpoch ? "Last upload " + f.ago(c.lastOkEpoch) : "") +
+      row("wifi", "Internet Wi-Fi", c.wifiUp ? esc(c.wifiSsid) : c.wifiNetworks ? "Searching " + c.wifiNetworks + " saved network" + (c.wifiNetworks > 1 ? "s" : "") : c.wifiSsid ? "Connecting to " + esc(c.wifiSsid) : "Not set", c.wifiUp ? c.ip + " · " + c.wifiRssi + " dBm" : "") +
+      (st.buzzer ? row(st.buzzer.mode === "OFF" ? "bell-off" : "bell", "Buzzer", st.buzzer.mode === "SIREN" ? "Siren on alert" : st.buzzer.mode === "OFF" ? "Silent" : "Discreet beeps", st.buzzer.sounding ? "Sounding: " + esc(st.buzzer.sounding) : st.buzzer.muted ? "Siren silenced for this alert" : "") : "") +
+      row("radio-tower", "Hotspot", esc((st.hotspot && st.hotspot.ssid) || "-"), st.hotspot ? st.hotspot.clients + " phone(s) connected" : "") +
+      row("clock", "Clock", st.clock ? f.time(st.clock.epoch, true) : "-", st.clock ? "Source: " + st.clock.source : "") +
+      row("hard-drive", "Event log", d.storageBytes != null ? (d.storageBytes / 1024).toFixed(0) + " KB on flash" : "-", "Firmware " + esc(d.firmware || "-")) +
+      row("power", "Uptime", d.uptimeMs != null ? f.dur(d.uptimeMs / 1000) : "-", st._cloud ? "Last report " + f.ago(st._asOf) : "") + "</dl></article>";
+    $("hwGrid").innerHTML = band + hub;
+  }
+
+  /* ---------------- settings ---------------- */
+  const sliders = [["sVoice", "oVoice", (v) => "+" + v + " dB"], ["sVib", "oVib", (v) => v + " pulses"], ["sWin", "oWin", (v) => v + " s"], ["sCool", "oCool", (v) => v + " s"],
+    ["sFaceHold", "oFace", (v) => (v / 1000).toFixed(1) + " s"], ["sSosHold", "oSos", (v) => (v / 1000).toFixed(1) + " s"]];
+  const showSliders = () => sliders.forEach(([i, o, fn]) => ($(o).textContent = fn($(i).value)));
+  function fill(c) {
+    S.settings = c;
+    $("sDeviceName").value = c.deviceName; $("sFace").value = c.face; $("sSms").checked = !!c.smsEnabled; $("sCancelSms").checked = !!c.smsCancelNotice;
+    ["sC0", "sC1", "sC2"].forEach((id, i) => ($(id).value = c.contacts[i] || ""));
+    $("sVoice").value = c.voiceThresholdDb; $("sVib").value = c.vibMinPulses; $("sWin").value = Math.round(c.windowMs / 1000); $("sCool").value = Math.round(c.cooldownMs / 1000);
+    $("sFaceHold").value = c.faceHoldMs; $("sSosHold").value = c.sosHoldMs; $("sDebounce").value = c.debounceMs; $("sHold").value = Math.round(c.dangerHoldMs / 1000);
+    $("sBuzMode").value = String(c.buzzerMode == null ? 1 : c.buzzerMode); $("sSirenMax").value = String(c.sirenMaxS || 120); $("sBeepLost").checked = c.beepBandLost !== false;
+    $("sSsid2").value = c.wifiSsid2 || ""; $("sSsid3").value = c.wifiSsid3 || "";
+    $("sWifiPass2").placeholder = c.wifiPass2Set ? "Saved. Type to replace" : "Not set"; $("sWifiPass3").placeholder = c.wifiPass3Set ? "Saved. Type to replace" : "Not set";
+    $("sWifiPass2").value = ""; $("sWifiPass3").value = "";
+    $("sCell").checked = !!c.cellLocation; $("sApn").value = c.apn; $("sTrack").value = String(c.trackIntervalS); $("sSsid").value = c.wifiSsid; $("sSheetsUrl").value = c.sheetsUrl;
+    $("sWifiPass").placeholder = c.wifiPassSet ? "Saved. Type to replace" : "Not set"; $("sSheetsKey").placeholder = c.sheetsKeySet ? "Saved. Type to replace" : "Not set";
+    $("sWifiPass").value = ""; $("sSheetsKey").value = ""; $("sApPass").value = "";
+    showSliders();
+  }
+  async function loadSettings() {
+    const ro = !S.T || !S.T.canWrite;
+    $("roNote").hidden = !(S.T && S.T.kind === "cloud");
+    $("settingsForm").querySelectorAll("input, select, button").forEach((n) => (n.disabled = ro));
+    if (ro) return;
+    try { fill(await S.T.getSettings()); } catch (e) { msg("saveMsg", "Could not load settings: " + e.message, "bad"); }
+  }
+  function msg(id, text, tone) { const m = $(id); m.textContent = text; m.dataset.tone = tone || ""; }
+  const PHONE = /^\+\d{8,16}$/;
+  async function saveSettings(ev) {
+    ev.preventDefault();
+    if (S.link === "offline") return msg("saveMsg", "Not saved: the hub is not reachable.", "bad");
+    const contacts = ["sC0", "sC1", "sC2"].map((id) => $(id).value.replace(/\s/g, ""));
+    const bad = contacts.findIndex((c) => c && !PHONE.test(c));
+    if (bad >= 0) { $(["sC0", "sC1", "sC2"][bad]).focus(); return msg("saveMsg", `Contact ${bad + 1} must be in international format, like +2348031234567.`, "bad"); }
+    if (+$("sSosHold").value < +$("sFaceHold").value + 1000) return msg("saveMsg", "The emergency hold must be at least 1 s longer than the watch-face hold.", "bad");
+    const url = $("sSheetsUrl").value.trim();
+    if (url && !url.startsWith("https://script.google.com/")) return msg("saveMsg", "The web app URL must start with https://script.google.com/", "bad");
+    if ($("sApPass").value && $("sApPass").value.length < 8) return msg("saveMsg", "The hotspot password needs at least 8 characters.", "bad");
+    const o = {
+      deviceName: $("sDeviceName").value.trim(), face: $("sFace").value, smsEnabled: $("sSms").checked ? 1 : 0, smsCancelNotice: $("sCancelSms").checked ? 1 : 0,
+      contact0: contacts[0], contact1: contacts[1], contact2: contacts[2], voiceThresholdDb: $("sVoice").value, vibMinPulses: $("sVib").value,
+      windowMs: $("sWin").value * 1000, cooldownMs: $("sCool").value * 1000, faceHoldMs: $("sFaceHold").value, sosHoldMs: $("sSosHold").value,
+      debounceMs: $("sDebounce").value, dangerHoldMs: $("sHold").value * 1000, cellLocation: $("sCell").checked ? 1 : 0, apn: $("sApn").value.trim(),
+      trackIntervalS: $("sTrack").value, wifiSsid: $("sSsid").value.trim(), sheetsUrl: url,
+      wifiSsid2: $("sSsid2").value.trim(), wifiSsid3: $("sSsid3").value.trim(),
+      buzzerMode: $("sBuzMode").value, sirenMaxS: $("sSirenMax").value, beepBandLost: $("sBeepLost").checked ? 1 : 0
+    };
+    if ($("sWifiPass2").value) o.wifiPass2 = $("sWifiPass2").value;
+    if ($("sWifiPass3").value) o.wifiPass3 = $("sWifiPass3").value;
+    if ($("sWifiPass").value) o.wifiPass = $("sWifiPass").value;
+    if ($("sSheetsKey").value) o.sheetsKey = $("sSheetsKey").value.trim();
+    if ($("sApPass").value) o.apPass = $("sApPass").value;
+    $("saveBtn").disabled = true;
+    msg("saveMsg", "Saving…");
+    try {
+      fill(await S.T.saveSettings(o));
+      msg("saveMsg", "Saved to the hub. The band applies its changes within a few seconds." + (o.apPass ? " The hotspot restarts: rejoin it with the new password." : ""), "good");
+    } catch (e) { msg("saveMsg", "Not saved: " + e.message, "bad"); }
+    $("saveBtn").disabled = false;
+  }
+
+  /* ---------------- notifications (only where the browser really supports them) ---------------- */
+  const canNotify = () => "Notification" in window && window.isSecureContext;
+  function renderNotify() {
+    const p = canNotify() ? Notification.permission : "unavailable";
+    $("notifyBtn").hidden = p !== "default";
+    $("notifyNote").textContent = p === "unavailable"
+      ? "Not available here. Browsers only allow notifications on HTTPS pages; the hub serves the app over its own Wi-Fi without HTTPS. Open the app from its HTTPS address (cloud view) to enable them."
+      : p === "granted" ? "Allowed. A notification appears when a new danger is confirmed while the app is open in the background. Delivery is not guaranteed."
+      : p === "denied" ? "Blocked in this browser's site settings." : "Shows a notification when a new danger alert arrives while the app is open.";
+  }
+  async function notify(e) {
+    if (!canNotify() || Notification.permission !== "granted" || !document.hidden || e.seq <= S.notifiedSeq) return;
+    S.notifiedSeq = e.seq;
+    const body = (SSD.TRIGGER[e.src] || "Danger") + " · " + (e.lat != null ? (SSD.town(e.lat, e.lon) || f.coords(e.lat, e.lon, 3)) : "no location");
+    try {
+      const reg = navigator.serviceWorker && (await navigator.serviceWorker.getRegistration());
+      if (reg) reg.showNotification("⚠ Danger confirmed", { body, icon: "icons/icon-192.png", tag: "ssd-" + e.uid });
+      else new Notification("⚠ Danger confirmed", { body, icon: "icons/icon-192.png" });
+    } catch (err) { /* the browser refused: nothing is claimed */ }
+  }
+
+  /* ---------------- data sync from the source ---------------- */
+  let pulling = false;
+  async function pullData() {
+    if (pulling || !S.state || S.link === "offline") return;
+    pulling = true;
+    try {
+      const st = S.state, uptime = (st.device && st.device.uptimeMs) || 0, now = Date.now() / 1000;
+      if (st.lastEventSeq != null && st.lastEventSeq < S.lastSeq && S.T.kind === "device") S.lastSeq = 0;   // hub log was reset
+      let guard = 0;
+      while ((st.lastEventSeq == null || S.lastSeq < st.lastEventSeq || S.T.kind === "cloud") && guard++ < 20) {
+        const r = await S.T.events(S.lastSeq);
+        const items = (r.items || []).map((e) => {
+          const n = SSD.normEvent(e, S.tag);
+          if (!n.t && n.up && n.up <= uptime) n.estT = Math.round(now - (uptime - n.up) / 1000);
+          return n;
+        });
+        if (!items.length) break;
+        await SSD.db.put("events", items);
+        const known = new Set(S.events.map((x) => x.uid));
+        for (const it of items) { if (!known.has(it.uid)) S.events.push(it); if (it.type === "DANGER_CONFIRMED") notify(it); }
+        S.lastSeq = Math.max(S.lastSeq, ...items.map((i) => i.seq));
+        if (S.T.kind === "cloud" || items.length < 300) break;
+      }
+      S.events.sort((a, b) => SSD.when(a) - SSD.when(b) || a.seq - b.seq);
+      await SSD.db.setMeta("lastSeq:" + S.tag, S.lastSeq);
+      if (st.lastTrackSeq == null || S.lastTrackSeq < st.lastTrackSeq || S.T.kind === "cloud") {
+        const r = await S.T.track(S.T.kind === "cloud" ? 0 : S.lastTrackSeq);
+        const pts = (r.items || []).map(SSD.normPoint).filter((p) => isFinite(p.lat) && p.t);
+        if (pts.length) {
+          await SSD.db.put("track", pts);
+          const known = new Set(S.track.map((x) => x.uid));
+          pts.forEach((p) => { if (!known.has(p.uid)) S.track.push(p); });
+          S.track.sort((a, b) => a.t - b.t);
+          S.lastTrackSeq = Math.max(S.lastTrackSeq, ...(r.items || []).map((p) => Number(p.seq) || 0));
+          await SSD.db.setMeta("lastTrackSeq:" + S.tag, S.lastTrackSeq);
+        }
+      }
+      $("localCount").textContent = S.events.length;
+      if (S.view === "events") renderEvents();
+      if (S.view === "map") renderMap(false);
+      if (S.view === "insights") SSD.renderInsights(S.events, S.insRange);
+    } catch (e) { /* retried on the next state update */ }
+    pulling = false;
+  }
+
+  async function onState(st) {
+    const firstForTag = st.device && st.device.tag && st.device.tag !== S.tag;
+    S.state = st;
+    S.lastLiveAt = Date.now();
+    if (S.T.kind !== "demo") { SSD.prefs.set("lastState", st); SSD.prefs.set("lastLiveAt", S.lastLiveAt); }
+    if (firstForTag) {
+      S.tag = st.device.tag;
+      S.lastSeq = await SSD.db.getMeta("lastSeq:" + S.tag, 0);
+      S.lastTrackSeq = await SSD.db.getMeta("lastTrackSeq:" + S.tag, 0);
+    }
+    $("brandName").textContent = (st.device && st.device.name) || "Smart Safety";
+    $("brandSub").textContent = S.T.kind === "demo" ? "Demo data" : S.T.kind === "cloud" ? "Cloud view" : (st.device && st.device.tag) || "";
+    document.title = ((st.alert && st.alert.active) ? "⚠ " : "") + ((st.device && st.device.name) || "Smart Safety");
+    if (S.T.kind === "device" && (!S.clockSent || (st.clock && st.clock.source === "none"))) { S.clockSent = true; S.T.setClock().catch(() => (S.clockSent = false)); }
+    if (!S.settings && S.T.canWrite) S.T.getSettings().then((c) => (S.settings = c)).catch(() => {});
+    renderLink(); renderStatus();
+    if (S.view === "device") renderDevice();
+    pullData();
+  }
+  function onLink(l) { S.link = l; renderLink(); if (S.state) renderStatus(); if (S.view === "device") renderDevice(); }
+
+  /* ---------------- wiring ---------------- */
+  document.addEventListener("click", async (e) => {
+    const go = e.target.closest("[data-go]");
+    if (go) { e.preventDefault(); location.hash = go.dataset.go; return; }
+    const seg = e.target.closest(".seg button");
+    if (seg) {
+      seg.parentElement.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === seg)));
+      const id = seg.parentElement.id, v = seg.dataset.v;
+      if (id === "evType") { S.evType = v; renderEvents(); }
+      if (id === "evRange") { S.evRange = +v; renderEvents(); }
+      if (id === "mapRange") { S.mapRange = +v; renderMap(true); }
+      if (id === "insRange") { S.insRange = +v; SSD.renderInsights(S.events, S.insRange); }
+      return;
+    }
+    const fa = e.target.closest("[data-false]");
+    if (fa) { S.falseFor = +fa.dataset.false; renderEvents(); return; }
+    if (e.target.closest("[data-false-no]")) { S.falseFor = 0; renderEvents(); return; }
+    const fy = e.target.closest("[data-false-yes]");
+    if (fy) {
+      try { await S.T.cancel(+fy.dataset.falseYes); toast("Marked as false alarm"); S.falseFor = 0; setTimeout(pullData, 600); }
+      catch (err) { toast("Not changed: " + err.message); }
+    }
+  });
+  window.addEventListener("hashchange", route);
+  $("ackBtn").addEventListener("click", async () => { $("ackBtn").disabled = true; try { await S.T.ack(); toast("Alert acknowledged"); } catch (e) { toast("Not acknowledged: " + e.message); } $("ackBtn").disabled = false; });
+  $("falseBtn").addEventListener("click", () => { $("falseConfirm").hidden = false; });
+  $("falseNo").addEventListener("click", () => { $("falseConfirm").hidden = true; });
+  $("falseYes").addEventListener("click", async () => {
+    try { await S.T.cancel(S.state.alert.seq); $("falseConfirm").hidden = true; toast("Marked as false alarm"); } catch (e) { toast("Not changed: " + e.message); }
+  });
+  $("settingsForm").addEventListener("submit", saveSettings);
+  sliders.forEach(([i]) => $(i).addEventListener("input", showSliders));
+  $("smsTestBtn").addEventListener("click", async () => {
+    const to = $("sTestTo").value.replace(/\s/g, "");
+    if (!PHONE.test(to)) return msg("saveMsg", "Type the test number in international format, like +2348031234567.", "bad");
+    try { await S.T.smsTest(to); msg("saveMsg", "Test SMS queued. The result appears in Events as SMS sent or SMS failed.", "good"); }
+    catch (e) { msg("saveMsg", "Test not sent: " + e.message, "bad"); }
+  });
+  $("buzTestBtn").addEventListener("click", async () => {
+    try { await S.T.buzzerTest(); msg("saveMsg", "Buzzer test playing on the hub: one beep, then a short siren.", "good"); }
+    catch (e) { msg("saveMsg", "Buzzer test not played: " + e.message, "bad"); }
+  });
+  $("mapIn").addEventListener("click", () => SSD.map.zoom(1));
+  $("mapOut").addEventListener("click", () => SSD.map.zoom(-1));
+  $("mapFit").addEventListener("click", () => SSD.map.fit());
+  let rT;
+  window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { if (S.view === "map") SSD.map.redraw(); if (S.view === "insights") SSD.renderInsights(S.events, S.insRange); }, 200); });
+
+  // phone preferences
+  const applyTheme = (t) => (t === "light" || t === "dark" ? document.documentElement.setAttribute("data-theme", t) : document.documentElement.removeAttribute("data-theme"));
+  $("pTheme").value = SSD.prefs.get("theme", "system");
+  applyTheme($("pTheme").value);
+  $("pTheme").addEventListener("change", (e) => { applyTheme(e.target.value); SSD.prefs.set("theme", e.target.value); });
+  const cloudCfg = SSD.prefs.get("cloud", {}) || {};
+  $("pCloudUrl").value = cloudCfg.url || "";
+  $("phoneForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const url = $("pCloudUrl").value.trim(), key = $("pCloudKey").value.trim() || cloudCfg.key || "";
+    if (!url) { SSD.prefs.set("cloud", null); msg("phoneMsg", "Cloud viewing removed from this phone.", "good"); return; }
+    msg("phoneMsg", "Checking…");
+    try { await SSD.testCloud(url, key); SSD.prefs.set("cloud", { url, key }); msg("phoneMsg", "Saved. This phone can now show your data from the cloud.", "good"); }
+    catch (err) { msg("phoneMsg", "Not saved: " + err.message, "bad"); }
+  });
+  $("notifyBtn").addEventListener("click", async () => { try { await Notification.requestPermission(); } catch (e) {} renderNotify(); });
+  $("clearLocal").addEventListener("click", async () => { await SSD.db.clear(); S.events = []; S.track = []; S.lastSeq = 0; S.lastTrackSeq = 0; $("localCount").textContent = "0"; toast("Local copy cleared. It reloads from the hub."); pullData(); });
+
+  // export sheet
+  const xFilters = () => ({ from: $("xFrom").value, to: $("xTo").value, type: $("xType").value, trigger: $("xTrigger").value, status: $("xStatus").value });
+  const xUpdate = () => { const n = SSD.filterEvents(S.events, xFilters()).length; $("xCount").textContent = `${n} event${n === 1 ? "" : "s"} match` + ($("xTrack").checked ? ` · ${S.track.length} location points` : ""); };
+  $("exportOpen").addEventListener("click", () => {
+    const first = S.events.length ? SSD.when(S.events[0]) : Date.now() / 1000;
+    $("xFrom").value = f.isoDate(first || Date.now() / 1000); $("xTo").value = f.isoDate(Date.now() / 1000);
+    $("xHubLink").hidden = !(S.T && S.T.kind === "device");
+    $("exportSheet").hidden = false; xUpdate(); $("xCsv").focus();
+  });
+  ["xFrom", "xTo", "xType", "xTrigger", "xStatus", "xTrack"].forEach((id) => $(id).addEventListener("change", xUpdate));
+  const closeSheet = () => { $("exportSheet").hidden = true; $("exportOpen").focus(); };
+  $("exportClose").addEventListener("click", closeSheet);
+  $("exportSheet").addEventListener("click", (e) => { if (e.target.id === "exportSheet") closeSheet(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("exportSheet").hidden) closeSheet(); });
+  const exportName = (ext, kind = "events") => `smart-safety-${kind}-${SSD.exporter.stamp()}.${ext}`;
+  const trackInRange = () => { const x = xFilters(), from = x.from ? new Date(x.from + "T00:00:00") / 1000 : 0, to = x.to ? new Date(x.to + "T23:59:59") / 1000 : Infinity; return S.track.filter((p) => p.t >= from && p.t <= to); };
+  $("xCsv").addEventListener("click", () => {
+    const evs = SSD.filterEvents(S.events, xFilters());
+    SSD.exporter.download(exportName("csv"), "text/csv;charset=utf-8", SSD.exporter.toCsv(evs, S.events, syncOf));
+    if ($("xTrack").checked && S.track.length) setTimeout(() => SSD.exporter.download(exportName("csv", "locations"), "text/csv;charset=utf-8", SSD.exporter.trackCsv(trackInRange())), 400);
+    toast("CSV downloaded");
+  });
+  $("xJson").addEventListener("click", () => {
+    const evs = SSD.filterEvents(S.events, xFilters());
+    SSD.exporter.download(exportName("json"), "application/json", SSD.exporter.toJson(evs, S.events, $("xTrack").checked ? trackInRange() : [], { device: S.state && S.state.device, filters: xFilters() }, syncOf));
+    toast("JSON downloaded");
+  });
+  $("xPrint").addEventListener("click", () => {
+    const x = xFilters();
+    SSD.exporter.printReport(SSD.filterEvents(S.events, x), S.events, { device: (S.state && S.state.device && S.state.device.name) || "Smart Safety", range: `${x.from || "start"} to ${x.to || "today"}` });
+  });
+
+  // welcome (opened away from the hub with no cloud keys saved)
+  $("welcomeCloud").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const url = $("wUrl").value.trim(), key = $("wKey").value.trim();
+    if (!url.startsWith("https://script.google.com/")) return msg("wMsg", "Paste the web app URL from Apps Script (it starts with https://script.google.com/).", "bad");
+    msg("wMsg", "Checking…");
+    try { await SSD.testCloud(url, key); SSD.prefs.set("cloud", { url, key }); location.reload(); } catch (err) { msg("wMsg", "Could not connect: " + err.message, "bad"); }
+  });
+  $("tryDemo").addEventListener("click", () => { SSD.prefs.set("demo", true); location.reload(); });
+  $("leaveDemo").addEventListener("click", () => { SSD.prefs.set("demo", false); location.reload(); });
+
+  /* ---------------- start ---------------- */
+  (async function boot() {
+    renderNotify();
+    S.T = await SSD.pickTransport();
+    const demo = S.T && S.T.kind === "demo";
+    if (demo) SSD.memoryOnly = true;                     // demo data stays out of the real history
+    $("leaveDemo").hidden = !SSD.prefs.get("demo", false);
+    const last = demo ? null : SSD.prefs.get("lastState", null);
+    if (last) { S.state = last; S.lastLiveAt = SSD.prefs.get("lastLiveAt", 0); S.tag = (last.device && last.device.tag) || ""; }
+    S.events = (await SSD.db.all("events")).sort((a, b) => SSD.when(a) - SSD.when(b) || a.seq - b.seq);
+    S.track = (await SSD.db.all("track")).sort((a, b) => a.t - b.t);
+    $("localCount").textContent = S.events.length;
+    if (!S.T) {
+      if (last) { S.link = "offline"; S.T = { kind: "device", canWrite: false }; route(); renderLink(); renderStatus(); }
+      else $("welcome").hidden = false;
+      return;
+    }
+    route();
+    if (S.T.kind === "demo" && !window.SSD_DEMO) $("brandSub").textContent = "Demo data";
+    if (S.state) { renderLink(); renderStatus(); }
+    S.T.start(onState, onLink);
+    setInterval(() => { if (S.link === "offline" || S.link === "cloud") renderLink(); }, 10000);
+    if ("serviceWorker" in navigator && window.isSecureContext && S.T.kind !== "demo") navigator.serviceWorker.register("sw.js").catch(() => {});
+  })();
+})();

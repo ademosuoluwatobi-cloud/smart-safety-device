@@ -1,0 +1,22 @@
+name,area,latitude,longitude,source
+University of Ibadan campus,Inside UI,7.443300,3.900300,"Wikipedia, University of Ibadan article"
+Anchorage Hostel,Near UI,7.443019,3.907616,Recorded by the secondary unit's GPS (saved place)
+Agbowo,Outside UI,7.446534,3.913799,OpenStreetMap via findlatitudeandlongitude.com
+Orogun,Outside UI,7.456052,3.906486,OpenStreetMap via findlatitudeandlongitude.com
+Ojoo,Outside UI,7.465830,3.913060,"Mapcarta (OpenStreetMap, listed as Ojo, Akinyele)"
+Old Bodija,Outside UI,7.417681,3.897010,OpenStreetMap via findlatitudeandlongitude.com
+Sango (bus stop),Outside UI,7.424100,3.898930,"GeoView (OpenStreetMap), Sango bus stop"
+Mokola (Alafia Hospital area),Outside UI,7.398830,3.888290,"GeoView (OpenStreetMap), Alafia Hospital, Mokola"
+University College Hospital,Outside UI,7.402053,3.902249,"Wikipedia, University College Hospital, Ibadan"
+Department of Computer Science,Inside UI,,,Capture on site with 'Use position now'
+Faculty of Computing,Inside UI,,,Capture on site with 'Use position now'
+Faculty of Science,Inside UI,,,Capture on site with 'Use position now'
+Faculty of Technology,Inside UI,,,Capture on site with 'Use position now'
+Faculty of Arts,Inside UI,,,Capture on site with 'Use position now'
+Faculty of Social Sciences,Inside UI,,,Capture on site with 'Use position now'
+Faculty of Education,Inside UI,,,Capture on site with 'Use position now'
+Faculty of Law,Inside UI,,,Capture on site with 'Use position now'
+Faculty of Agriculture,Inside UI,,,Capture on site with 'Use position now'
+Kenneth Dike Library,Inside UI,,,Capture on site with 'Use position now'
+UI Main Gate,Inside UI,,,Capture on site with 'Use position now'
+Trenchard Hall,Inside UI,,,Capture on site with 'Use position now'

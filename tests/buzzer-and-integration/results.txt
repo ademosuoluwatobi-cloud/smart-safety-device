@@ -1,0 +1,14 @@
+PASS GPS coordinates, equator/meridian, freshness and lost-fix quality
+PASS complete CMGS + OK required, fragmented final response
+PASS uncertain submission is recorded and never auto-retried
+PASS explicit modem failure kept separate from incomplete error/uncertainty
+PASS cancellation before prompt and after submission preserve slot ownership
+PASS old job results cannot mutate a newer alert
+PASS queue full/expiry, command input validation and timer rollover
+PASS exact SIM readiness and numeric SMS reference
+PASS failed modem initialization cannot become ready
+PASS session/event/trigger acknowledgements, BOTH upgrade and cooldown panic
+PASS counter rollover, checksum and ESP-NOW receive buffer sizes
+PASS immediate send errors, callback-free channel recovery, failed channel change and linked stability
+PASS identical protocol headers
+PASS app JavaScript syntax

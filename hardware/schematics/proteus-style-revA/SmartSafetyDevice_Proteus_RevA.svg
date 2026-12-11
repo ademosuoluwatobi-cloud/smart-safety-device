@@ -1,0 +1,940 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<rect width="420" height="297" fill="white"/>
+<text x="210.00" y="13.00" font-family="Arial, Helvetica, sans-serif" font-size="4.2" fill="#111" text-anchor="middle" font-weight="bold" style="white-space:pre">SMART SAFETY DEVICE: CIRCUIT DIAGRAM</text>
+<text x="210.00" y="18.00" font-family="Arial, Helvetica, sans-serif" font-size="1.9" fill="#333" text-anchor="middle" font-weight="normal" style="white-space:pre">Band (wearable) and Hub (portable unit). Two separate units linked by radio (ESP-NOW). Firmware 1.2.0.</text>
+<rect x="8.00" y="22.00" width="154.00" height="178.00" rx="1.5" fill="none" stroke="#9a9a9a" stroke-width="0.3"/>
+<rect x="166.00" y="22.00" width="246.00" height="178.00" rx="1.5" fill="none" stroke="#9a9a9a" stroke-width="0.3"/>
+<text x="12.00" y="28.00" font-family="Arial, Helvetica, sans-serif" font-size="3.0" fill="#b00000" text-anchor="start" font-weight="bold" style="white-space:pre">BAND (WEARABLE UNIT)</text>
+<text x="170.00" y="28.00" font-family="Arial, Helvetica, sans-serif" font-size="3.0" fill="#b00000" text-anchor="start" font-weight="bold" style="white-space:pre">HUB (PORTABLE UNIT)</text>
+<rect x="72.00" y="54.00" width="26.00" height="42.00" rx="1.2" fill="#24283b" stroke="#111" stroke-width="0.35"/>
+<polyline points="72.00,63.00 69.00,63.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="69.00" cy="63.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="73.00" y="63.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">TX</text>
+<text x="68.00" y="62.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L1</text>
+<polyline points="72.00,66.00 69.00,66.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="69.00" cy="66.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="73.00" y="66.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">RX</text>
+<text x="68.00" y="65.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L2</text>
+<polyline points="72.00,69.00 69.00,69.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="69.00" cy="69.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="73.00" y="69.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">1</text>
+<text x="68.00" y="68.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L3</text>
+<polyline points="72.00,72.00 69.00,72.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="69.00" cy="72.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="73.00" y="72.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">2</text>
+<text x="68.00" y="71.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L4</text>
+<polyline points="72.00,75.00 69.00,75.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="69.00" cy="75.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="73.00" y="75.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">3</text>
+<text x="68.00" y="74.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L5</text>
+<polyline points="72.00,78.00 69.00,78.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="69.00" cy="78.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="73.00" y="78.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">4</text>
+<text x="68.00" y="77.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L6</text>
+<polyline points="72.00,81.00 69.00,81.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="69.00" cy="81.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="73.00" y="81.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">5</text>
+<text x="68.00" y="80.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L7</text>
+<polyline points="72.00,84.00 69.00,84.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="69.00" cy="84.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="73.00" y="84.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">6</text>
+<text x="68.00" y="83.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L8</text>
+<polyline points="72.00,87.00 69.00,87.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="69.00" cy="87.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="73.00" y="87.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">7</text>
+<text x="68.00" y="86.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L9</text>
+<polyline points="98.00,63.00 101.00,63.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="101.00" cy="63.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="97.00" y="63.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">5V</text>
+<text x="102.00" y="62.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R1</text>
+<polyline points="98.00,66.00 101.00,66.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="101.00" cy="66.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="97.00" y="66.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">GND</text>
+<text x="102.00" y="65.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R2</text>
+<polyline points="98.00,69.00 101.00,69.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="101.00" cy="69.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="97.00" y="69.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">3V3</text>
+<text x="102.00" y="68.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R3</text>
+<polyline points="98.00,72.00 101.00,72.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="101.00" cy="72.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="97.00" y="72.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">13</text>
+<text x="102.00" y="71.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R4</text>
+<polyline points="98.00,75.00 101.00,75.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="101.00" cy="75.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="97.00" y="75.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">12</text>
+<text x="102.00" y="74.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R5</text>
+<polyline points="98.00,78.00 101.00,78.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="101.00" cy="78.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="97.00" y="78.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">11</text>
+<text x="102.00" y="77.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R6</text>
+<polyline points="98.00,81.00 101.00,81.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="101.00" cy="81.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="97.00" y="81.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">10</text>
+<text x="102.00" y="80.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R7</text>
+<polyline points="98.00,84.00 101.00,84.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="101.00" cy="84.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="97.00" y="84.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">9</text>
+<text x="102.00" y="83.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R8</text>
+<polyline points="98.00,87.00 101.00,87.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="101.00" cy="87.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="97.00" y="87.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">8</text>
+<text x="102.00" y="86.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R9</text>
+<rect x="80.00" y="51.50" width="10.00" height="4.50" rx="1.5" fill="#c9c9c9" stroke="#555" stroke-width="0.3"/>
+<text x="85.00" y="54.60" font-family="Arial, Helvetica, sans-serif" font-size="1.1" fill="#333" text-anchor="middle" font-weight="normal" style="white-space:pre">USB-C</text>
+<rect x="78.50" y="70.00" width="13.00" height="13.00" rx="0.4" fill="#bdbdbd" stroke="#555" stroke-width="0.3"/>
+<text x="85.00" y="76.00" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#333" text-anchor="middle" font-weight="bold" style="white-space:pre">ESP32</text>
+<text x="85.00" y="78.30" font-family="Arial, Helvetica, sans-serif" font-size="1.3" fill="#333" text-anchor="middle" font-weight="normal" style="white-space:pre">S3FH4R2</text>
+<rect x="82.60" y="86.00" width="4.80" height="3.00" rx="0" fill="#f2f2f2" stroke="#777" stroke-width="0.2"/>
+<text x="85.00" y="91.60" font-family="Arial, Helvetica, sans-serif" font-size="1.0" fill="#cfd3ff" text-anchor="middle" font-weight="normal" style="white-space:pre">RGB GPIO48</text>
+<rect x="76.00" y="59.00" width="3.00" height="2.00" rx="0" fill="#888" stroke="#444" stroke-width="0.2"/>
+<rect x="91.00" y="59.00" width="3.00" height="2.00" rx="0" fill="#888" stroke="#444" stroke-width="0.2"/>
+<text x="77.50" y="63.00" font-family="Arial, Helvetica, sans-serif" font-size="0.9" fill="#cfd3ff" text-anchor="middle" font-weight="normal" style="white-space:pre">BOOT</text>
+<text x="92.50" y="63.00" font-family="Arial, Helvetica, sans-serif" font-size="0.9" fill="#cfd3ff" text-anchor="middle" font-weight="normal" style="white-space:pre">RST</text>
+<text x="85.00" y="47.50" font-family="Arial, Helvetica, sans-serif" font-size="2.3" fill="#b00000" text-anchor="middle" font-weight="bold" style="white-space:pre">ESP32-S3 SUPERMINI</text>
+<text x="72.00" y="44.50" font-family="Arial, Helvetica, sans-serif" font-size="2.0" fill="#222222" text-anchor="start" font-weight="bold" style="white-space:pre">U1</text>
+<rect x="28.00" y="73.00" width="14.00" height="17.00" rx="1.2" fill="#2d4486" stroke="#111" stroke-width="0.35"/>
+<polyline points="28.00,78.00 25.00,78.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="25.00" cy="78.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="29.00" y="78.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">VDD</text>
+<polyline points="28.00,81.00 25.00,81.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="25.00" cy="81.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="29.00" y="81.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">L/R</text>
+<polyline points="28.00,84.00 25.00,84.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="25.00" cy="84.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="29.00" y="84.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">GND</text>
+<polyline points="42.00,78.00 45.00,78.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="45.00" cy="78.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="41.00" y="78.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">SCK</text>
+<polyline points="42.00,81.00 45.00,81.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="45.00" cy="81.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="41.00" y="81.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">WS</text>
+<polyline points="42.00,84.00 45.00,84.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="45.00" cy="84.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="41.00" y="84.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">SD</text>
+<circle cx="35.00" cy="87.60" r="1.1" fill="#c0c0c0" stroke="#444" stroke-width="0.25"/>
+<text x="35.00" y="70.50" font-family="Arial, Helvetica, sans-serif" font-size="2.3" fill="#b00000" text-anchor="middle" font-weight="bold" style="white-space:pre">INMP441 MIC</text>
+<text x="28.00" y="67.50" font-family="Arial, Helvetica, sans-serif" font-size="2.0" fill="#222222" text-anchor="start" font-weight="bold" style="white-space:pre">U2</text>
+<text x="49.50" y="77.40" font-family="Arial, Helvetica, sans-serif" font-size="1.2" fill="#4a4a4a" text-anchor="start" font-weight="normal" style="white-space:pre">I2S_SCK</text>
+<text x="49.50" y="80.40" font-family="Arial, Helvetica, sans-serif" font-size="1.2" fill="#4a4a4a" text-anchor="start" font-weight="normal" style="white-space:pre">I2S_WS</text>
+<text x="49.50" y="83.40" font-family="Arial, Helvetica, sans-serif" font-size="1.2" fill="#4a4a4a" text-anchor="start" font-weight="normal" style="white-space:pre">I2S_SD</text>
+<text x="12.00" y="99.00" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">L/R tied to GND: left I2S slot.</text>
+<rect x="128.00" y="73.00" width="28.00" height="17.00" rx="1.2" fill="#151515" stroke="#111" stroke-width="0.35"/>
+<polyline points="128.00,75.00 125.00,75.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="125.00" cy="75.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="129.00" y="75.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">VDD</text>
+<polyline points="128.00,78.00 125.00,78.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="125.00" cy="78.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="129.00" y="78.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">GND</text>
+<polyline points="128.00,81.00 125.00,81.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="125.00" cy="81.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="129.00" y="81.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">SCK</text>
+<polyline points="128.00,84.00 125.00,84.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="125.00" cy="84.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="129.00" y="84.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">SDA</text>
+<rect x="134.50" y="75.00" width="19.00" height="12.00" rx="0" fill="#0b1b3c" stroke="#333" stroke-width="0.3"/>
+<text x="144.00" y="80.50" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#7fd3ff" text-anchor="middle" font-weight="normal" style="white-space:pre">128 x 64</text>
+<text x="144.00" y="83.00" font-family="Arial, Helvetica, sans-serif" font-size="1.2" fill="#7fd3ff" text-anchor="middle" font-weight="normal" style="white-space:pre">SH1106</text>
+<text x="142.00" y="70.50" font-family="Arial, Helvetica, sans-serif" font-size="2.3" fill="#b00000" text-anchor="middle" font-weight="bold" style="white-space:pre">OLED 1.3&quot; I2C</text>
+<text x="156.00" y="67.50" font-family="Arial, Helvetica, sans-serif" font-size="2.0" fill="#222222" text-anchor="end" font-weight="bold" style="white-space:pre">U4</text>
+<text x="108.00" y="80.40" font-family="Arial, Helvetica, sans-serif" font-size="1.2" fill="#4a4a4a" text-anchor="start" font-weight="normal" style="white-space:pre">OLED_SCL</text>
+<text x="108.00" y="83.40" font-family="Arial, Helvetica, sans-serif" font-size="1.2" fill="#4a4a4a" text-anchor="start" font-weight="normal" style="white-space:pre">OLED_SDA</text>
+<text x="128.00" y="94.00" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">I2C address 0x3C, 3.3 V</text>
+<rect x="122.00" y="106.00" width="28.00" height="14.00" rx="1.2" fill="#2350a8" stroke="#111" stroke-width="0.35"/>
+<polyline points="122.00,109.00 119.00,109.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="119.00" cy="109.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="123.00" y="109.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">VCC</text>
+<polyline points="122.00,112.00 119.00,112.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="119.00" cy="112.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="123.00" y="112.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">GND</text>
+<polyline points="122.00,115.00 119.00,115.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="119.00" cy="115.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="123.00" y="115.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">DO</text>
+<rect x="131.00" y="108.50" width="7.00" height="4.50" rx="2" fill="#d9d9d9" stroke="#555" stroke-width="0.3"/>
+<text x="134.50" y="111.60" font-family="Arial, Helvetica, sans-serif" font-size="1.0" fill="#333" text-anchor="middle" font-weight="normal" style="white-space:pre">SW-420</text>
+<rect x="141.00" y="108.50" width="3.50" height="3.50" rx="0" fill="#2a6be0" stroke="#111" stroke-width="0.2"/>
+<rect x="140.50" y="114.00" width="6.00" height="3.40" rx="0" fill="#1a1a1a" stroke="#111" stroke-width="0.2"/>
+<text x="136.00" y="103.50" font-family="Arial, Helvetica, sans-serif" font-size="2.3" fill="#b00000" text-anchor="middle" font-weight="bold" style="white-space:pre">VIBRATION SENSOR</text>
+<text x="122.00" y="100.50" font-family="Arial, Helvetica, sans-serif" font-size="2.0" fill="#222222" text-anchor="start" font-weight="bold" style="white-space:pre">U3</text>
+<text x="122.00" y="123.50" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">3-pin module, digital out only, 3.3 V</text>
+<polyline points="30.00,116.00 33.40,116.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="34.00" cy="116.00" r="0.6" fill="white" stroke="#222222" stroke-width="0.3"/>
+<polyline points="38.60,116.00 42.00,116.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="38.00" cy="116.00" r="0.6" fill="white" stroke="#222222" stroke-width="0.3"/>
+<polyline points="33.20,114.20 38.80,114.20" fill="none" stroke="#222222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="36.00,114.20 36.00,112.40" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="34.80,112.40 37.20,112.40" fill="none" stroke="#222222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="36.00" y="110.60" font-family="Arial, Helvetica, sans-serif" font-size="1.8" fill="#222222" text-anchor="middle" font-weight="bold" style="white-space:pre">SW1</text>
+<text x="36.00" y="119.60" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#222222" text-anchor="middle" font-weight="normal" style="white-space:pre">PANIC BUTTON</text>
+<text x="12.00" y="128.00" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">Tactile, normally open. GPIO7 internal pull-up.</text>
+<text x="12.00" y="130.40" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">Short press = PANIC, hold 0.7 s = next face, hold 3 s = PANIC.</text>
+<text x="56.00" y="104.50" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="middle" font-weight="normal" style="white-space:pre">ESP32-S3FH4R2: 4 MB flash, 2 MB PSRAM.</text>
+<text x="56.00" y="106.90" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="middle" font-weight="normal" style="white-space:pre">GPIO1 (L3) spare: analog-mic option.</text>
+<rect x="11.00" y="136.00" width="148.00" height="61.00" rx="1" fill="none" stroke="#b00000" stroke-width="0.35" stroke-dasharray="2,1.2"/>
+<text x="14.00" y="141.50" font-family="Arial, Helvetica, sans-serif" font-size="2.0" fill="#b00000" text-anchor="start" font-weight="bold" style="white-space:pre">PROPOSED: BAND BATTERY SUPPLY (not yet built or tested)</text>
+<polyline points="26.00,150.00 26.00,155.20" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="26.00,158.80 26.00,164.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="23.00,155.20 29.00,155.20" fill="none" stroke="#222222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="24.40,156.40 27.60,156.40" fill="none" stroke="#222222" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="23.00,157.60 29.00,157.60" fill="none" stroke="#222222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="24.40,158.80 27.60,158.80" fill="none" stroke="#222222" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="29.60" y="154.60" font-family="Arial, Helvetica, sans-serif" font-size="1.9" fill="#222222" text-anchor="middle" font-weight="bold" style="white-space:pre">+</text>
+<text x="22.00" y="156.40" font-family="Arial, Helvetica, sans-serif" font-size="1.8" fill="#222222" text-anchor="end" font-weight="bold" style="white-space:pre">BT1</text>
+<text x="22.00" y="158.60" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">3.7V 1S Li-ion</text>
+<text x="22.00" y="160.60" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">500-1000mAh</text>
+<rect x="40.00" y="148.00" width="24.00" height="18.00" rx="0.8" fill="#eadfc4" stroke="#6b5d3e" stroke-width="0.35"/>
+<polyline points="40.00,153.00 37.00,153.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="37.00" cy="153.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="41.00" y="153.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">B+</text>
+<polyline points="40.00,156.00 37.00,156.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="37.00" cy="156.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="41.00" y="156.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">B-</text>
+<polyline points="64.00,153.00 67.00,153.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="67.00" cy="153.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="63.00" y="153.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">OUT+</text>
+<polyline points="64.00,156.00 67.00,156.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="67.00" cy="156.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="63.00" y="156.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">OUT-</text>
+<polyline points="49.00,148.00 49.00,145.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="49.00" cy="145.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="49.50" y="149.20" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre" transform="rotate(-90 49.50 149.20)">IN+</text>
+<polyline points="55.00,148.00 55.00,145.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="55.00" cy="145.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="55.50" y="149.20" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre" transform="rotate(-90 55.50 149.20)">IN-</text>
+<circle cx="43.00" cy="151.00" r="1.1" fill="#cfc6ad" stroke="#6b5d3e" stroke-width="0.25"/>
+<polyline points="42.30,151.00 43.70,151.00" fill="none" stroke="#6b5d3e" stroke-width="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="61.00" cy="151.00" r="1.1" fill="#cfc6ad" stroke="#6b5d3e" stroke-width="0.25"/>
+<polyline points="60.30,151.00 61.70,151.00" fill="none" stroke="#6b5d3e" stroke-width="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="43.00" cy="163.00" r="1.1" fill="#cfc6ad" stroke="#6b5d3e" stroke-width="0.25"/>
+<polyline points="42.30,163.00 43.70,163.00" fill="none" stroke="#6b5d3e" stroke-width="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="61.00" cy="163.00" r="1.1" fill="#cfc6ad" stroke="#6b5d3e" stroke-width="0.25"/>
+<polyline points="60.30,163.00 61.70,163.00" fill="none" stroke="#6b5d3e" stroke-width="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="48.00" y="151.50" width="8.00" height="4.50" rx="0" fill="#1d1d1d" stroke="#111" stroke-width="0.2"/>
+<rect x="45.50" y="159.20" width="3.20" height="3.20" rx="0" fill="#2340b0" stroke="#111" stroke-width="0.2"/>
+<text x="52.00" y="159.20" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#7a0000" text-anchor="middle" font-weight="bold" style="white-space:pre">TP4056 CHARGER</text>
+<text x="64.00" y="146.50" font-family="Arial, Helvetica, sans-serif" font-size="2.0" fill="#222222" text-anchor="end" font-weight="bold" style="white-space:pre">U5</text>
+<polyline points="76.00,153.00 79.00,153.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="79.60" cy="153.00" r="0.6" fill="white" stroke="#222222" stroke-width="0.3"/>
+<polyline points="84.40,150.00 88.00,150.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="83.80" cy="150.00" r="0.6" fill="white" stroke="#222222" stroke-width="0.3"/>
+<polyline points="84.40,156.00 88.00,156.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="83.80" cy="156.00" r="0.6" fill="white" stroke="#222222" stroke-width="0.3"/>
+<polyline points="80.10,152.70 83.60,150.40" fill="none" stroke="#222222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="82.00" y="147.40" font-family="Arial, Helvetica, sans-serif" font-size="1.8" fill="#222222" text-anchor="middle" font-weight="bold" style="white-space:pre">SW2</text>
+<text x="82.00" y="160.00" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#222222" text-anchor="middle" font-weight="normal" style="white-space:pre">SLIDE SPDT</text>
+<polyline points="98.00,150.00 102.50,150.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="105.50,150.00 110.00,150.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="102.50,148.40 105.50,150.00 102.50,151.60 102.50,148.40" fill="#222" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="106.10,148.10 106.10,148.40 105.50,148.40 105.50,151.60 104.90,151.60 104.90,151.90" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="104.00" y="147.00" font-family="Arial, Helvetica, sans-serif" font-size="1.7" fill="#222222" text-anchor="middle" font-weight="bold" style="white-space:pre">D1</text>
+<text x="104.00" y="153.80" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="middle" font-weight="normal" style="white-space:pre">SS14</text>
+<polyline points="93.00,150.00 93.00,153.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="93.00,159.00 93.00,162.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="91.90" y="153.00" width="2.20" height="6.00" rx="0" fill="#d8cfb6" stroke="#222222" stroke-width="0.3"/>
+<text x="95.00" y="155.70" font-family="Arial, Helvetica, sans-serif" font-size="1.7" fill="#222222" text-anchor="start" font-weight="bold" style="white-space:pre">R1</text>
+<text x="95.00" y="157.90" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">100K</text>
+<polyline points="93.00,166.00 93.00,169.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="93.00,175.00 93.00,178.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="91.90" y="169.00" width="2.20" height="6.00" rx="0" fill="#d8cfb6" stroke="#222222" stroke-width="0.3"/>
+<text x="95.00" y="171.70" font-family="Arial, Helvetica, sans-serif" font-size="1.7" fill="#222222" text-anchor="start" font-weight="bold" style="white-space:pre">R2</text>
+<text x="95.00" y="173.90" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">100K</text>
+<text x="14.00" y="184.00" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">BT1: 1S Li-ion/LiPo with protection PCB. U5: TP4056 + DW01A module, charge from its USB-C (IN+/IN- pads unused).</text>
+<text x="14.00" y="186.60" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">U5 charges at 1 A (R_PROG 1.2k): for a cell under 1000 mAh fit R_PROG 3k (about 400 mA).</text>
+<text x="14.00" y="189.20" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">SW2 &gt;= 0.5 A. D1 stops USB 5 V back-feeding the battery. Runs to about 3.6 V cell.</text>
+<text x="14.00" y="191.80" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">R1/R2 (agreed, optional): battery sense. Fit both and set BAT_ADC_PIN 2 in Band_S3.ino.</text>
+<rect x="268.00" y="46.00" width="34.00" height="70.00" rx="1.2" fill="#1b1b1b" stroke="#111" stroke-width="0.35"/>
+<polyline points="268.00,64.00 265.00,64.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="265.00" cy="64.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="269.00" y="64.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">EN</text>
+<text x="264.00" y="63.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L1</text>
+<polyline points="268.00,67.00 265.00,67.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="265.00" cy="67.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="269.00" y="67.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">VP</text>
+<text x="264.00" y="66.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L2</text>
+<polyline points="268.00,70.00 265.00,70.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="265.00" cy="70.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="269.00" y="70.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">VN</text>
+<text x="264.00" y="69.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L3</text>
+<polyline points="268.00,73.00 265.00,73.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="265.00" cy="73.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="269.00" y="73.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">D34</text>
+<text x="264.00" y="72.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L4</text>
+<polyline points="268.00,76.00 265.00,76.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="265.00" cy="76.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="269.00" y="76.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">D35</text>
+<text x="264.00" y="75.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L5</text>
+<polyline points="268.00,79.00 265.00,79.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="265.00" cy="79.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="269.00" y="79.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">D32</text>
+<text x="264.00" y="78.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L6</text>
+<polyline points="268.00,82.00 265.00,82.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="265.00" cy="82.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="269.00" y="82.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">D33</text>
+<text x="264.00" y="81.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L7</text>
+<polyline points="268.00,85.00 265.00,85.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="265.00" cy="85.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="269.00" y="85.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">D25</text>
+<text x="264.00" y="84.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L8</text>
+<polyline points="268.00,88.00 265.00,88.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="265.00" cy="88.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="269.00" y="88.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">D26</text>
+<text x="264.00" y="87.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L9</text>
+<polyline points="268.00,91.00 265.00,91.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="265.00" cy="91.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="269.00" y="91.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">D27</text>
+<text x="264.00" y="90.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L10</text>
+<polyline points="268.00,94.00 265.00,94.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="265.00" cy="94.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="269.00" y="94.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">D14</text>
+<text x="264.00" y="93.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L11</text>
+<polyline points="268.00,97.00 265.00,97.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="265.00" cy="97.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="269.00" y="97.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">D12</text>
+<text x="264.00" y="96.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L12</text>
+<polyline points="268.00,100.00 265.00,100.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="265.00" cy="100.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="269.00" y="100.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">D13</text>
+<text x="264.00" y="99.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L13</text>
+<polyline points="268.00,103.00 265.00,103.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="265.00" cy="103.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="269.00" y="103.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">GND</text>
+<text x="264.00" y="102.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L14</text>
+<polyline points="268.00,106.00 265.00,106.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="265.00" cy="106.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="269.00" y="106.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">VIN</text>
+<text x="264.00" y="105.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="end" font-weight="normal" style="white-space:pre">L15</text>
+<polyline points="302.00,64.00 305.00,64.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="305.00" cy="64.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="301.00" y="64.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">D23</text>
+<text x="306.00" y="63.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R1</text>
+<polyline points="302.00,67.00 305.00,67.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="305.00" cy="67.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="301.00" y="67.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">D22</text>
+<text x="306.00" y="66.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R2</text>
+<polyline points="302.00,70.00 305.00,70.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="305.00" cy="70.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="301.00" y="70.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">TX0</text>
+<text x="306.00" y="69.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R3</text>
+<polyline points="302.00,73.00 305.00,73.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="305.00" cy="73.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="301.00" y="73.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">RX0</text>
+<text x="306.00" y="72.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R4</text>
+<polyline points="302.00,76.00 305.00,76.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="305.00" cy="76.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="301.00" y="76.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">D21</text>
+<text x="306.00" y="75.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R5</text>
+<polyline points="302.00,79.00 305.00,79.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="305.00" cy="79.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="301.00" y="79.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">D19</text>
+<text x="306.00" y="78.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R6</text>
+<polyline points="302.00,82.00 305.00,82.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="305.00" cy="82.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="301.00" y="82.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">D18</text>
+<text x="306.00" y="81.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R7</text>
+<polyline points="302.00,85.00 305.00,85.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="305.00" cy="85.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="301.00" y="85.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">D5</text>
+<text x="306.00" y="84.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R8</text>
+<polyline points="302.00,88.00 305.00,88.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="305.00" cy="88.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="301.00" y="88.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">TX2</text>
+<text x="306.00" y="87.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R9</text>
+<polyline points="302.00,91.00 305.00,91.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="305.00" cy="91.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="301.00" y="91.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">RX2</text>
+<text x="306.00" y="90.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R10</text>
+<polyline points="302.00,94.00 305.00,94.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="305.00" cy="94.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="301.00" y="94.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">D4</text>
+<text x="306.00" y="93.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R11</text>
+<polyline points="302.00,97.00 305.00,97.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="305.00" cy="97.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="301.00" y="97.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">D2</text>
+<text x="306.00" y="96.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R12</text>
+<polyline points="302.00,100.00 305.00,100.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="305.00" cy="100.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="301.00" y="100.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">D15</text>
+<text x="306.00" y="99.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R13</text>
+<polyline points="302.00,103.00 305.00,103.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="305.00" cy="103.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="301.00" y="103.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">GND</text>
+<text x="306.00" y="102.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R14</text>
+<polyline points="302.00,106.00 305.00,106.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="305.00" cy="106.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="301.00" y="106.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">3V3</text>
+<text x="306.00" y="105.10" font-family="Arial, Helvetica, sans-serif" font-size="1.05" fill="#8a8a8a" text-anchor="start" font-weight="normal" style="white-space:pre">R15</text>
+<polyline points="273.00,52.00 273.00,48.50 277.00,48.50 277.00,52.00 281.00,52.00 281.00,48.50 285.00,48.50 285.00,52.00 289.00,52.00 289.00,48.50 293.00,48.50 293.00,52.00 297.00,52.00" fill="none" stroke="#d4a017" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="277.00" y="54.50" width="16.00" height="26.00" rx="0.5" fill="#c4c4c4" stroke="#555" stroke-width="0.35"/>
+<text x="285.00" y="63.00" font-family="Arial, Helvetica, sans-serif" font-size="1.5" fill="#333" text-anchor="middle" font-weight="bold" style="white-space:pre">ESPRESSIF</text>
+<text x="285.00" y="66.00" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#333" text-anchor="middle" font-weight="normal" style="white-space:pre">ESP32-</text>
+<text x="285.00" y="68.20" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#333" text-anchor="middle" font-weight="normal" style="white-space:pre">WROOM-32</text>
+<rect x="281.00" y="71.00" width="8.00" height="6.00" rx="0" fill="none" stroke="#666" stroke-width="0.25"/>
+<text x="285.00" y="74.60" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#666" text-anchor="middle" font-weight="bold" style="white-space:pre">CE</text>
+<rect x="280.50" y="92.00" width="9.00" height="7.00" rx="0" fill="#222" stroke="#555" stroke-width="0.3"/>
+<text x="285.00" y="96.20" font-family="Arial, Helvetica, sans-serif" font-size="1.1" fill="#aaa" text-anchor="middle" font-weight="normal" style="white-space:pre">CP2102</text>
+<rect x="276.50" y="106.00" width="4.50" height="4.50" rx="0" fill="#888" stroke="#444" stroke-width="0.25"/>
+<circle cx="278.75" cy="108.25" r="1.2" fill="#444" stroke="#222" stroke-width="0.2"/>
+<rect x="289.00" y="106.00" width="4.50" height="4.50" rx="0" fill="#888" stroke="#444" stroke-width="0.25"/>
+<circle cx="291.25" cy="108.25" r="1.2" fill="#444" stroke="#222" stroke-width="0.2"/>
+<text x="278.75" y="113.20" font-family="Arial, Helvetica, sans-serif" font-size="1.2" fill="#fff" text-anchor="middle" font-weight="normal" style="white-space:pre">EN</text>
+<text x="291.25" y="113.20" font-family="Arial, Helvetica, sans-serif" font-size="1.2" fill="#fff" text-anchor="middle" font-weight="normal" style="white-space:pre">BOOT</text>
+<rect x="281.50" y="114.00" width="7.00" height="4.20" rx="0.6" fill="#c9c9c9" stroke="#555" stroke-width="0.3"/>
+<circle cx="276.00" cy="101.00" r="0.8" fill="#3a78ff" stroke="#111" stroke-width="0.2"/>
+<text x="276.00" y="103.40" font-family="Arial, Helvetica, sans-serif" font-size="0.9" fill="#aaa" text-anchor="middle" font-weight="normal" style="white-space:pre">GPIO2</text>
+<text x="285.00" y="42.00" font-family="Arial, Helvetica, sans-serif" font-size="2.3" fill="#b00000" text-anchor="middle" font-weight="bold" style="white-space:pre">ESP32 DEVKIT V1 (30-PIN)</text>
+<text x="268.00" y="39.00" font-family="Arial, Helvetica, sans-serif" font-size="2.0" fill="#222222" text-anchor="start" font-weight="bold" style="white-space:pre">U6</text>
+<text x="285.00" y="124.50" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="middle" font-weight="normal" style="white-space:pre">On-board BOOT (GPIO0) = HUB BUTTON: short = next LCD page / silence siren,</text>
+<text x="285.00" y="126.90" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="middle" font-weight="normal" style="white-space:pre">hold 2 s = acknowledge alert. TX0/RX0 = USB programming port, leave free.</text>
+<rect x="192.00" y="79.00" width="34.00" height="26.00" rx="1.2" fill="#1e1e1e" stroke="#111" stroke-width="0.35"/>
+<polyline points="192.00,84.00 189.00,84.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="189.00" cy="84.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="193.00" y="84.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">5V</text>
+<polyline points="192.00,87.00 189.00,87.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="189.00" cy="87.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="193.00" y="87.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">GND</text>
+<polyline points="192.00,90.00 189.00,90.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="189.00" cy="90.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="193.00" y="90.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">VBAT</text>
+<polyline points="192.00,93.00 189.00,93.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="189.00" cy="93.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="193.00" y="93.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">HST_TX</text>
+<polyline points="192.00,96.00 189.00,96.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="189.00" cy="96.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="193.00" y="96.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">HST_RX</text>
+<polyline points="226.00,88.00 229.00,88.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="229.00" cy="88.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="225.00" y="88.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">UTX</text>
+<polyline points="226.00,91.00 229.00,91.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="229.00" cy="91.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="225.00" y="91.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">URX</text>
+<rect x="204.00" y="81.50" width="11.00" height="10.00" rx="0" fill="#c4c4c4" stroke="#555" stroke-width="0.3"/>
+<text x="209.50" y="86.00" font-family="Arial, Helvetica, sans-serif" font-size="1.0" fill="#333" text-anchor="middle" font-weight="normal" style="white-space:pre">Ai-Thinker</text>
+<text x="209.50" y="88.60" font-family="Arial, Helvetica, sans-serif" font-size="2.0" fill="#333" text-anchor="middle" font-weight="bold" style="white-space:pre">A9</text>
+<circle cx="220.00" cy="83.50" r="1.4" fill="#d4a017" stroke="#6b5d00" stroke-width="0.25"/>
+<text x="220.00" y="86.90" font-family="Arial, Helvetica, sans-serif" font-size="1.0" fill="#ddd" text-anchor="middle" font-weight="normal" style="white-space:pre">ANT</text>
+<rect x="204.00" y="94.00" width="11.00" height="8.00" rx="0.5" fill="#7a7a7a" stroke="#444" stroke-width="0.3"/>
+<text x="209.50" y="98.80" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#eee" text-anchor="middle" font-weight="bold" style="white-space:pre">SIM</text>
+<rect x="217.00" y="98.00" width="3.20" height="3.20" rx="0" fill="#888" stroke="#444" stroke-width="0.2"/>
+<text x="218.60" y="104.00" font-family="Arial, Helvetica, sans-serif" font-size="0.9" fill="#ddd" text-anchor="middle" font-weight="normal" style="white-space:pre">PWR KEY</text>
+<text x="209.00" y="76.00" font-family="Arial, Helvetica, sans-serif" font-size="2.3" fill="#b00000" text-anchor="middle" font-weight="bold" style="white-space:pre">A9 GSM/GPRS BOARD</text>
+<text x="192.00" y="73.00" font-family="Arial, Helvetica, sans-serif" font-size="2.0" fill="#222222" text-anchor="start" font-weight="bold" style="white-space:pre">U7</text>
+<text x="232.00" y="87.40" font-family="Arial, Helvetica, sans-serif" font-size="1.2" fill="#4a4a4a" text-anchor="start" font-weight="normal" style="white-space:pre">A9_TX</text>
+<polyline points="242.00,91.00 245.00,91.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="251.00,91.00 254.00,91.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="245.00" y="89.90" width="6.00" height="2.20" rx="0" fill="#d8cfb6" stroke="#222222" stroke-width="0.3"/>
+<text x="248.00" y="94.60" font-family="Arial, Helvetica, sans-serif" font-size="1.7" fill="#222222" text-anchor="middle" font-weight="bold" style="white-space:pre">R3</text>
+<text x="248.00" y="96.80" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="middle" font-weight="normal" style="white-space:pre">1K</text>
+<text x="230.00" y="93.60" font-family="Arial, Helvetica, sans-serif" font-size="1.2" fill="#4a4a4a" text-anchor="start" font-weight="normal" style="white-space:pre">A9_RX</text>
+<polyline points="236.00,91.00 236.00,94.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="236.00,100.00 236.00,103.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="234.90" y="94.00" width="2.20" height="6.00" rx="0" fill="#d8cfb6" stroke="#222222" stroke-width="0.3"/>
+<text x="238.00" y="96.70" font-family="Arial, Helvetica, sans-serif" font-size="1.7" fill="#222222" text-anchor="start" font-weight="bold" style="white-space:pre">R4</text>
+<text x="238.00" y="98.90" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">2K</text>
+<polyline points="180.00,84.00 180.00,89.70" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="180.00,91.30 180.00,97.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="177.60,89.70 182.40,89.70" fill="none" stroke="#222222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 177.60 92.10 Q 180.00 90.90 182.40 92.10" fill="none" stroke="#222222" stroke-width="0.45"/>
+<text x="177.10" y="88.90" font-family="Arial, Helvetica, sans-serif" font-size="1.8" fill="#222222" text-anchor="middle" font-weight="bold" style="white-space:pre">+</text>
+<text x="176.60" y="92.10" font-family="Arial, Helvetica, sans-serif" font-size="1.7" fill="#222222" text-anchor="end" font-weight="bold" style="white-space:pre">C2</text>
+<text x="176.60" y="94.30" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">1000uF 16V</text>
+<text x="170.00" y="113.00" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">A9: 2G GSM/GPRS, no GPS. 5 V input to its on-board DC-DC.</text>
+<text x="170.00" y="115.40" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">UART 2.8 V: R3/R4 divide ESP32 TX 3.3 V to 2.2 V. A9 TX read directly.</text>
+<text x="170.00" y="117.80" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">Fit GSM antenna before power-up. SIM with PIN disabled.</text>
+<text x="170.00" y="120.20" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">Header positions vary by board: wire by silkscreen label.</text>
+<rect x="210.00" y="50.00" width="18.00" height="14.00" rx="1.2" fill="#2350a8" stroke="#111" stroke-width="0.35"/>
+<polyline points="210.00,53.00 207.00,53.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="207.00" cy="53.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="211.00" y="53.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">VCC</text>
+<polyline points="210.00,59.00 207.00,59.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="207.00" cy="59.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="211.00" y="59.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">GND</text>
+<polyline points="228.00,56.00 231.00,56.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="231.00" cy="56.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="227.00" y="56.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">I/O</text>
+<circle cx="220.00" cy="57.00" r="3.4" fill="#111" stroke="#000" stroke-width="0.3"/>
+<circle cx="220.00" cy="57.00" r="0.8" fill="#555" stroke="#000" stroke-width="0.2"/>
+<text x="219.00" y="47.50" font-family="Arial, Helvetica, sans-serif" font-size="2.3" fill="#b00000" text-anchor="middle" font-weight="bold" style="white-space:pre">ACTIVE BUZZER</text>
+<text x="210.00" y="44.50" font-family="Arial, Helvetica, sans-serif" font-size="2.0" fill="#222222" text-anchor="start" font-weight="bold" style="white-space:pre">U11</text>
+<text x="252.00" y="84.40" font-family="Arial, Helvetica, sans-serif" font-size="1.2" fill="#4a4a4a" text-anchor="start" font-weight="normal" style="white-space:pre">BUZZER</text>
+<text x="176.00" y="70.00" font-family="Arial, Helvetica, sans-serif" font-size="1.3" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">3.3 V module. If it sounds on LOW, set BUZZER_ACTIVE_LOW 1.</text>
+<rect x="346.00" y="83.00" width="30.00" height="16.00" rx="1.2" fill="#2350a8" stroke="#111" stroke-width="0.35"/>
+<polyline points="346.00,85.00 343.00,85.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="343.00" cy="85.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="347.00" y="85.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">VCC</text>
+<polyline points="346.00,88.00 343.00,88.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="343.00" cy="88.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="347.00" y="88.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">RX</text>
+<polyline points="346.00,91.00 343.00,91.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="343.00" cy="91.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="347.00" y="91.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">TX</text>
+<polyline points="346.00,94.00 343.00,94.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="343.00" cy="94.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="347.00" y="94.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">GND</text>
+<rect x="357.00" y="85.00" width="11.00" height="11.00" rx="0" fill="#d6b98a" stroke="#7a6338" stroke-width="0.3"/>
+<circle cx="362.50" cy="90.50" r="1.2" fill="#d9d9d9" stroke="#777" stroke-width="0.2"/>
+<text x="371.50" y="97.60" font-family="Arial, Helvetica, sans-serif" font-size="1.1" fill="#e8e8e8" text-anchor="middle" font-weight="normal" style="white-space:pre">AT6558</text>
+<text x="361.00" y="80.50" font-family="Arial, Helvetica, sans-serif" font-size="2.3" fill="#b00000" text-anchor="middle" font-weight="bold" style="white-space:pre">GPS MODULE</text>
+<text x="346.00" y="77.50" font-family="Arial, Helvetica, sans-serif" font-size="2.0" fill="#222222" text-anchor="start" font-weight="bold" style="white-space:pre">U8</text>
+<text x="318.00" y="87.40" font-family="Arial, Helvetica, sans-serif" font-size="1.2" fill="#4a4a4a" text-anchor="start" font-weight="normal" style="white-space:pre">GPS_RX</text>
+<text x="318.00" y="90.40" font-family="Arial, Helvetica, sans-serif" font-size="1.2" fill="#4a4a4a" text-anchor="start" font-weight="normal" style="white-space:pre">GPS_TX</text>
+<text x="346.00" y="104.00" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">Sold as NEO-6M (GY-GPS6MV2 type), chip AT6558:</text>
+<text x="346.00" y="106.40" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">GPS + BeiDou, 9600 baud. VCC 5 V to its</text>
+<text x="346.00" y="108.80" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">on-board 3.3 V regulator; UART 3.3 V.</text>
+<rect x="324.00" y="37.00" width="16.00" height="20.00" rx="1.2" fill="#b8352a" stroke="#111" stroke-width="0.35"/>
+<polyline points="324.00,40.00 321.00,40.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="321.00" cy="40.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="325.00" y="40.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">LV1</text>
+<polyline points="324.00,43.00 321.00,43.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="321.00" cy="43.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="325.00" y="43.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">LV2</text>
+<polyline points="324.00,46.00 321.00,46.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="321.00" cy="46.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="325.00" y="46.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">LV</text>
+<polyline points="324.00,49.00 321.00,49.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="321.00" cy="49.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="325.00" y="49.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">GND</text>
+<polyline points="324.00,52.00 321.00,52.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="321.00" cy="52.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="325.00" y="52.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">LV3</text>
+<polyline points="324.00,55.00 321.00,55.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="321.00" cy="55.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="325.00" y="55.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">LV4</text>
+<polyline points="340.00,40.00 343.00,40.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="343.00" cy="40.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="339.00" y="40.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">HV1</text>
+<polyline points="340.00,43.00 343.00,43.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="343.00" cy="43.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="339.00" y="43.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">HV2</text>
+<polyline points="340.00,46.00 343.00,46.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="343.00" cy="46.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="339.00" y="46.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">HV</text>
+<polyline points="340.00,49.00 343.00,49.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="343.00" cy="49.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="339.00" y="49.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">GND</text>
+<polyline points="340.00,52.00 343.00,52.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="343.00" cy="52.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="339.00" y="52.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">HV3</text>
+<polyline points="340.00,55.00 343.00,55.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="343.00" cy="55.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="339.00" y="55.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="end" font-weight="normal" style="white-space:pre">HV4</text>
+<rect x="330.60" y="39.20" width="2.80" height="2.00" rx="0" fill="#111" stroke="#000" stroke-width="0.15"/>
+<rect x="330.60" y="43.50" width="2.80" height="2.00" rx="0" fill="#111" stroke="#000" stroke-width="0.15"/>
+<rect x="330.60" y="47.80" width="2.80" height="2.00" rx="0" fill="#111" stroke="#000" stroke-width="0.15"/>
+<rect x="330.60" y="52.10" width="2.80" height="2.00" rx="0" fill="#111" stroke="#000" stroke-width="0.15"/>
+<text x="332.00" y="34.00" font-family="Arial, Helvetica, sans-serif" font-size="2.3" fill="#b00000" text-anchor="middle" font-weight="bold" style="white-space:pre">I2C LEVEL SHIFTER</text>
+<text x="324.00" y="31.00" font-family="Arial, Helvetica, sans-serif" font-size="2.0" fill="#222222" text-anchor="start" font-weight="bold" style="white-space:pre">U9</text>
+<rect x="358.00" y="36.00" width="7.00" height="16.00" rx="0.3" fill="#2350a8" stroke="#111" stroke-width="0.35"/>
+<polyline points="358.00,40.00 355.00,40.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="355.00" cy="40.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="359.00" y="40.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">SCL</text>
+<polyline points="358.00,43.00 355.00,43.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="355.00" cy="43.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="359.00" y="43.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">SDA</text>
+<polyline points="358.00,46.00 355.00,46.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="355.00" cy="46.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="359.00" y="46.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">VCC</text>
+<polyline points="358.00,49.00 355.00,49.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="355.00" cy="49.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="359.00" y="49.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#ffffff" text-anchor="start" font-weight="normal" style="white-space:pre">GND</text>
+<rect x="365.00" y="33.00" width="42.00" height="22.00" rx="0.6" fill="#cfd2c6" stroke="#333" stroke-width="0.4"/>
+<rect x="368.00" y="37.00" width="36.00" height="12.00" rx="0" fill="#3c6b3c" stroke="#1f3f1f" stroke-width="0.4"/>
+<text x="386.00" y="42.20" font-family="Courier New, monospace" font-size="2.0" fill="#cde8b4" text-anchor="middle" font-weight="normal" style="white-space:pre">SMART SAFETY</text>
+<text x="386.00" y="46.40" font-family="Courier New, monospace" font-size="2.0" fill="#cde8b4" text-anchor="middle" font-weight="normal" style="white-space:pre">9:41AM  ARMED</text>
+<text x="361.50" y="54.50" font-family="Arial, Helvetica, sans-serif" font-size="0.9" fill="#222222" text-anchor="middle" font-weight="normal" style="white-space:pre">PCF8574</text>
+<text x="386.00" y="53.20" font-family="Arial, Helvetica, sans-serif" font-size="1.2" fill="#333" text-anchor="middle" font-weight="normal" style="white-space:pre">LCD 16X2  (LM016L / HD44780)</text>
+<text x="390.00" y="30.50" font-family="Arial, Helvetica, sans-serif" font-size="2.3" fill="#b00000" text-anchor="middle" font-weight="bold" style="white-space:pre">LCD 16X2 + I2C BACKPACK</text>
+<text x="358.00" y="30.50" font-family="Arial, Helvetica, sans-serif" font-size="2.0" fill="#222222" text-anchor="start" font-weight="bold" style="white-space:pre">U10</text>
+<text x="365.00" y="59.50" font-family="Arial, Helvetica, sans-serif" font-size="1.3" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">LCD on the 5 V side only: its pull-ups</text>
+<text x="365.00" y="61.80" font-family="Arial, Helvetica, sans-serif" font-size="1.3" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">never reach the ESP32. I2C 0x27 / 0x3F.</text>
+<rect x="169.00" y="136.00" width="160.00" height="61.00" rx="1" fill="none" stroke="#b00000" stroke-width="0.35" stroke-dasharray="2,1.2"/>
+<text x="172.00" y="141.50" font-family="Arial, Helvetica, sans-serif" font-size="2.0" fill="#b00000" text-anchor="start" font-weight="bold" style="white-space:pre">PROPOSED: HUB BATTERY SUPPLY (not yet built or tested)</text>
+<polyline points="186.00,150.00 186.00,155.20" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="186.00,158.80 186.00,164.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="183.00,155.20 189.00,155.20" fill="none" stroke="#222222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="184.40,156.40 187.60,156.40" fill="none" stroke="#222222" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="183.00,157.60 189.00,157.60" fill="none" stroke="#222222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="184.40,158.80 187.60,158.80" fill="none" stroke="#222222" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="189.60" y="154.60" font-family="Arial, Helvetica, sans-serif" font-size="1.9" fill="#222222" text-anchor="middle" font-weight="bold" style="white-space:pre">+</text>
+<text x="182.00" y="156.40" font-family="Arial, Helvetica, sans-serif" font-size="1.8" fill="#222222" text-anchor="end" font-weight="bold" style="white-space:pre">BT2</text>
+<text x="182.00" y="158.60" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">18650 3.7V</text>
+<text x="182.00" y="160.60" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">&gt;=2500mAh</text>
+<rect x="200.00" y="148.00" width="24.00" height="18.00" rx="0.8" fill="#eadfc4" stroke="#6b5d3e" stroke-width="0.35"/>
+<polyline points="200.00,153.00 197.00,153.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="197.00" cy="153.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="201.00" y="153.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">B+</text>
+<polyline points="200.00,156.00 197.00,156.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="197.00" cy="156.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="201.00" y="156.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">B-</text>
+<polyline points="224.00,153.00 227.00,153.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="227.00" cy="153.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="223.00" y="153.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">OUT+</text>
+<polyline points="224.00,156.00 227.00,156.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="227.00" cy="156.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="223.00" y="156.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">OUT-</text>
+<polyline points="209.00,148.00 209.00,145.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="209.00" cy="145.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="209.50" y="149.20" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre" transform="rotate(-90 209.50 149.20)">IN+</text>
+<polyline points="215.00,148.00 215.00,145.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="215.00" cy="145.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="215.50" y="149.20" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre" transform="rotate(-90 215.50 149.20)">IN-</text>
+<circle cx="203.00" cy="151.00" r="1.1" fill="#cfc6ad" stroke="#6b5d3e" stroke-width="0.25"/>
+<polyline points="202.30,151.00 203.70,151.00" fill="none" stroke="#6b5d3e" stroke-width="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="221.00" cy="151.00" r="1.1" fill="#cfc6ad" stroke="#6b5d3e" stroke-width="0.25"/>
+<polyline points="220.30,151.00 221.70,151.00" fill="none" stroke="#6b5d3e" stroke-width="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="203.00" cy="163.00" r="1.1" fill="#cfc6ad" stroke="#6b5d3e" stroke-width="0.25"/>
+<polyline points="202.30,163.00 203.70,163.00" fill="none" stroke="#6b5d3e" stroke-width="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="221.00" cy="163.00" r="1.1" fill="#cfc6ad" stroke="#6b5d3e" stroke-width="0.25"/>
+<polyline points="220.30,163.00 221.70,163.00" fill="none" stroke="#6b5d3e" stroke-width="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="208.00" y="151.50" width="8.00" height="4.50" rx="0" fill="#1d1d1d" stroke="#111" stroke-width="0.2"/>
+<rect x="205.50" y="159.20" width="3.20" height="3.20" rx="0" fill="#2340b0" stroke="#111" stroke-width="0.2"/>
+<text x="212.00" y="159.20" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#7a0000" text-anchor="middle" font-weight="bold" style="white-space:pre">TP4056 CHARGER</text>
+<text x="224.00" y="146.50" font-family="Arial, Helvetica, sans-serif" font-size="2.0" fill="#222222" text-anchor="end" font-weight="bold" style="white-space:pre">U12</text>
+<polyline points="236.00,153.00 239.40,153.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="240.00" cy="153.00" r="0.6" fill="white" stroke="#222222" stroke-width="0.3"/>
+<polyline points="244.60,153.00 248.00,153.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="244.00" cy="153.00" r="0.6" fill="white" stroke="#222222" stroke-width="0.3"/>
+<polyline points="240.50,152.70 244.20,150.40" fill="none" stroke="#222222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="242.00" y="148.60" font-family="Arial, Helvetica, sans-serif" font-size="1.8" fill="#222222" text-anchor="middle" font-weight="bold" style="white-space:pre">SW3</text>
+<text x="242.00" y="156.60" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#222222" text-anchor="middle" font-weight="normal" style="white-space:pre">POWER SWITCH</text>
+<rect x="262.00" y="148.00" width="26.00" height="18.00" rx="0.8" fill="#eadfc4" stroke="#6b5d3e" stroke-width="0.35"/>
+<polyline points="262.00,153.00 259.00,153.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="259.00" cy="153.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="263.00" y="153.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">VIN+</text>
+<polyline points="262.00,156.00 259.00,156.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="259.00" cy="156.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="263.00" y="156.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">VIN-</text>
+<polyline points="288.00,153.00 291.00,153.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="291.00" cy="153.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="287.00" y="153.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">VOUT+</text>
+<polyline points="288.00,156.00 291.00,156.00" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="291.00" cy="156.00" r="0.55" fill="white" stroke="#222222" stroke-width="0.25"/>
+<text x="287.00" y="156.50" font-family="Arial, Helvetica, sans-serif" font-size="1.45" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">VOUT-</text>
+<circle cx="265.00" cy="151.00" r="1.1" fill="#cfc6ad" stroke="#6b5d3e" stroke-width="0.25"/>
+<polyline points="264.30,151.00 265.70,151.00" fill="none" stroke="#6b5d3e" stroke-width="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="285.00" cy="151.00" r="1.1" fill="#cfc6ad" stroke="#6b5d3e" stroke-width="0.25"/>
+<polyline points="284.30,151.00 285.70,151.00" fill="none" stroke="#6b5d3e" stroke-width="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="265.00" cy="163.00" r="1.1" fill="#cfc6ad" stroke="#6b5d3e" stroke-width="0.25"/>
+<polyline points="264.30,163.00 265.70,163.00" fill="none" stroke="#6b5d3e" stroke-width="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="285.00" cy="163.00" r="1.1" fill="#cfc6ad" stroke="#6b5d3e" stroke-width="0.25"/>
+<polyline points="284.30,163.00 285.70,163.00" fill="none" stroke="#6b5d3e" stroke-width="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="271.00" y="151.50" width="8.00" height="4.50" rx="0" fill="#1d1d1d" stroke="#111" stroke-width="0.2"/>
+<rect x="268.50" y="159.20" width="3.20" height="3.20" rx="0" fill="#2340b0" stroke="#111" stroke-width="0.2"/>
+<text x="275.00" y="159.20" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#7a0000" text-anchor="middle" font-weight="bold" style="white-space:pre">5V BOOST</text>
+<text x="288.00" y="146.50" font-family="Arial, Helvetica, sans-serif" font-size="2.0" fill="#222222" text-anchor="end" font-weight="bold" style="white-space:pre">U13</text>
+<text x="172.00" y="184.00" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">BT2: 18650 Li-ion, protected, high-drain (&gt;= 5 A). U12: TP4056 + DW01A, charge from its USB-C (IN+/IN- unused).</text>
+<text x="172.00" y="186.60" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">SW3 &gt;= 3 A DC. U13: 5 V boost, input 3.0-4.2 V, &gt;= 2.5 A (e.g. TPS61088-based). Load: A9 bursts 2 A + 0.4 A.</text>
+<text x="172.00" y="189.20" font-family="Arial, Helvetica, sans-serif" font-size="1.35" fill="#333" text-anchor="start" font-weight="normal" style="white-space:pre">DW01A trips near 3 A: keep C2 at the A9. Switch the battery off while the DevKit USB is plugged in.</text>
+<rect x="8.00" y="203.00" width="296.00" height="86.00" rx="1.5" fill="none" stroke="#9a9a9a" stroke-width="0.3"/>
+<text x="12.00" y="209.00" font-family="Arial, Helvetica, sans-serif" font-size="2.4" fill="#222222" text-anchor="start" font-weight="bold" style="white-space:pre">NOTES</text>
+<text x="12.00" y="215.40" font-family="Arial, Helvetica, sans-serif" font-size="1.85" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">1. The band and the hub are separate units with no wires between them. They link by radio (ESP-NOW).</text>
+<text x="12.00" y="221.80" font-family="Arial, Helvetica, sans-serif" font-size="1.85" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">   GND_BAND and GND_HUB are separate grounds. Names ending _BAND or _HUB exist only on that unit.</text>
+<text x="12.00" y="228.20" font-family="Arial, Helvetica, sans-serif" font-size="1.85" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">2. Terminals (small circles with a name), supply arrows and ground symbols with the same name are connected,</text>
+<text x="12.00" y="234.60" font-family="Arial, Helvetica, sans-serif" font-size="1.85" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">   as in Proteus. A green dot is a junction. Wires that cross without a dot are not connected.</text>
+<text x="12.00" y="241.00" font-family="Arial, Helvetica, sans-serif" font-size="1.85" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">3. U1 header: component side up, USB-C at top. L1-L9 = left column top to bottom, R1-R9 = right column.</text>
+<text x="12.00" y="247.40" font-family="Arial, Helvetica, sans-serif" font-size="1.85" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">   Silkscreen numbers are GPIO numbers. U6 header: antenna at top, L1 (EN) to L15 (VIN), R1 (D23) to R15 (3V3).</text>
+<text x="12.00" y="253.80" font-family="Arial, Helvetica, sans-serif" font-size="1.85" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">4. Small grey numbers beside U1 and U6 pins are header positions. Other modules: wire by the printed pin name.</text>
+<text x="12.00" y="260.20" font-family="Arial, Helvetica, sans-serif" font-size="1.85" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">   U4 OLED and U10 backpack pins are drawn on the side facing their wires; on the boards they sit along one edge.</text>
+<text x="12.00" y="266.60" font-family="Arial, Helvetica, sans-serif" font-size="1.85" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">5. All ESP32 GPIO are 3.3 V and not 5 V tolerant. Never power the A9 from the ESP32 3V3 pin or a GPIO.</text>
+<text x="12.00" y="273.00" font-family="Arial, Helvetica, sans-serif" font-size="1.85" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">6. X = pin left unconnected on purpose. Red dashed boxes = PROPOSED parts, not yet built or tested.</text>
+<text x="12.00" y="279.40" font-family="Arial, Helvetica, sans-serif" font-size="1.85" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">7. Same designators and connections as the KiCad sheet Rev A (netlist-checked). This sheet is checked the same way.</text>
+<rect x="308.00" y="203.00" width="104.00" height="50.00" rx="1.5" fill="none" stroke="#9a9a9a" stroke-width="0.3"/>
+<text x="311.00" y="209.00" font-family="Arial, Helvetica, sans-serif" font-size="2.0" fill="#222222" text-anchor="start" font-weight="bold" style="white-space:pre">SIGNAL MAP (firmware 1.2.0)</text>
+<text x="311.00" y="213.00" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">BAND  GPIO4 / 5 / 6   INMP441 SCK / WS / SD</text>
+<text x="311.00" y="217.00" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">BAND  GPIO7             panic button to GND</text>
+<text x="311.00" y="221.00" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">BAND  GPIO8             vibration DO</text>
+<text x="311.00" y="225.00" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">BAND  GPIO9 / 10       OLED SDA / SCK</text>
+<text x="311.00" y="229.00" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">BAND  GPIO2             battery sense (optional)</text>
+<text x="311.00" y="233.00" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">HUB   GPIO16 / 17     GPS TX / RX (UART2)</text>
+<text x="311.00" y="237.00" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">HUB   GPIO26 / 27     A9 TX / RX (UART1)</text>
+<text x="311.00" y="241.00" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">HUB   GPIO21 / 22     I2C SDA / SCL to U9</text>
+<text x="311.00" y="245.00" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">HUB   GPIO25           buzzer I/O</text>
+<text x="311.00" y="249.00" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">HUB   GPIO0             on-board BOOT button</text>
+<rect x="308.00" y="256.00" width="104.00" height="33.00" rx="0" fill="white" stroke="#333" stroke-width="0.4"/>
+<polyline points="308.00,264.00 412.00,264.00" fill="none" stroke="#333" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="308.00,272.00 412.00,272.00" fill="none" stroke="#333" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="308.00,280.00 412.00,280.00" fill="none" stroke="#333" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="360.00,272.00 360.00,289.00" fill="none" stroke="#333" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="310.00" y="261.50" font-family="Arial, Helvetica, sans-serif" font-size="2.6" fill="#b00000" text-anchor="start" font-weight="bold" style="white-space:pre">SMART SAFETY DEVICE</text>
+<text x="310.00" y="269.50" font-family="Arial, Helvetica, sans-serif" font-size="1.9" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">Circuit diagram: Band + Hub (Proteus style)</text>
+<text x="310.00" y="277.50" font-family="Arial, Helvetica, sans-serif" font-size="1.7" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">Rev A   Firmware 1.2.0</text>
+<text x="362.00" y="277.50" font-family="Arial, Helvetica, sans-serif" font-size="1.7" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">Date 2026-10-10</text>
+<text x="310.00" y="285.50" font-family="Arial, Helvetica, sans-serif" font-size="1.7" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">Sheet 1 of 1   A3</text>
+<text x="362.00" y="285.50" font-family="Arial, Helvetica, sans-serif" font-size="1.7" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">Matches KiCad Rev A</text>
+<polyline points="45.00,78.00 69.00,78.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="45.00,81.00 69.00,81.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="45.00,84.00 69.00,84.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="25.00,78.00 20.00,78.00 20.00,74.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="25.00,81.00 20.00,81.00 20.00,90.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="25.00,84.00 20.00,84.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="69.00,72.00 60.00,72.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="69.00,87.00 60.00,87.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="101.00,63.00 106.00,63.00 106.00,57.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="101.00,66.00 109.00,66.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="101.00,69.00 130.00,69.00 130.00,57.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="101.00,81.00 125.00,81.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="101.00,84.00 125.00,84.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="125.00,75.00 120.00,75.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="125.00,78.00 120.00,78.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="101.00,87.00 109.00,87.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="119.00,109.00 114.00,109.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="119.00,112.00 116.00,112.00 116.00,117.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="119.00,115.00 111.00,115.00 111.00,125.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="30.00,116.00 22.00,116.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="42.00,116.00 48.00,116.00 48.00,120.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="26.00,150.00 26.00,148.00 33.00,148.00 33.00,153.00 37.00,153.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="26.00,164.00 26.00,168.00 35.00,168.00 35.00,156.00 37.00,156.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="67.00,153.00 76.00,153.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="88.00,150.00 98.00,150.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="110.00,150.00 118.00,150.00 118.00,146.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="67.00,156.00 70.00,156.00 70.00,162.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="93.00,162.00 93.00,166.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="93.00,164.00 104.00,164.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="265.00,103.00 257.00,103.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="265.00,106.00 257.00,106.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="305.00,103.00 313.00,103.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="305.00,106.00 313.00,106.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="305.00,67.00 313.00,67.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="305.00,76.00 313.00,76.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="229.00,88.00 265.00,88.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="254.00,91.00 265.00,91.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="229.00,91.00 236.00,91.00 242.00,91.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="189.00,84.00 172.00,84.00 172.00,80.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="180.00,97.00 180.00,100.00 186.00,100.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="189.00,87.00 186.00,87.00 186.00,104.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="231.00,56.00 250.00,56.00 250.00,85.00 265.00,85.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="207.00,53.00 201.00,53.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="207.00,59.00 203.00,59.00 203.00,63.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="305.00,88.00 343.00,88.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="305.00,91.00 343.00,91.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="343.00,85.00 338.00,85.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="343.00,94.00 338.00,94.00 338.00,97.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="321.00,40.00 316.00,40.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="321.00,43.00 316.00,43.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="321.00,46.00 316.00,46.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="321.00,49.00 316.00,49.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="343.00,40.00 355.00,40.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="343.00,43.00 355.00,43.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="343.00,46.00 355.00,46.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="350.00,46.00 350.00,62.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="343.00,49.00 346.00,49.00 346.00,54.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="355.00,49.00 353.00,49.00 353.00,54.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="186.00,150.00 186.00,148.00 193.00,148.00 193.00,153.00 197.00,153.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="186.00,164.00 186.00,168.00 195.00,168.00 195.00,156.00 197.00,156.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="227.00,153.00 236.00,153.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="227.00,156.00 230.00,156.00 230.00,162.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="248.00,153.00 259.00,153.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="259.00,156.00 255.00,156.00 255.00,162.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="291.00,153.00 298.00,153.00 298.00,146.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="291.00,156.00 295.00,156.00 295.00,162.00" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="20" cy="84" r="0.75" fill="#1d6b2a"/>
+<circle cx="93" cy="150" r="0.75" fill="#1d6b2a"/>
+<circle cx="93" cy="164" r="0.75" fill="#1d6b2a"/>
+<circle cx="180" cy="84" r="0.75" fill="#1d6b2a"/>
+<circle cx="186" cy="100" r="0.75" fill="#1d6b2a"/>
+<circle cx="236" cy="91" r="0.75" fill="#1d6b2a"/>
+<circle cx="350" cy="46" r="0.75" fill="#1d6b2a"/>
+<polyline points="20.00,74.00 20.00,71.80" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="18.90,71.80 20.00,70.40 21.10,71.80 18.90,71.80" fill="white" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="20.00" y="69.60" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="middle" font-weight="normal" style="white-space:pre">+3V3_BAND</text>
+<polyline points="20.00,90.00 20.00,91.60" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="18.00,91.60 22.00,91.60" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="18.70,92.20 21.30,92.20" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="19.40,92.80 20.60,92.80" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="20.00" y="94.60" font-family="Arial, Helvetica, sans-serif" font-size="1.25" fill="#555555" text-anchor="middle" font-weight="normal" style="white-space:pre">GND_BAND</text>
+<circle cx="60.00" cy="72.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="58.60" y="72.55" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">BAT_SENSE</text>
+<circle cx="60.00" cy="87.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="58.60" y="87.55" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">PANIC_BTN</text>
+<polyline points="68.10,62.10 69.90,63.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="68.10,63.90 69.90,62.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="68.10,65.10 69.90,66.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="68.10,66.90 69.90,65.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="68.10,68.10 69.90,69.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="68.10,69.90 69.90,68.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="68.10,74.10 69.90,75.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="68.10,75.90 69.90,74.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="106.00,57.00 106.00,54.80" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="104.90,54.80 106.00,53.40 107.10,54.80 104.90,54.80" fill="white" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="106.00" y="52.60" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="middle" font-weight="normal" style="white-space:pre">+5V_BAND</text>
+<circle cx="109.00" cy="66.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="110.40" y="66.55" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">GND_BAND</text>
+<polyline points="130.00,57.00 130.00,54.80" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="128.90,54.80 130.00,53.40 131.10,54.80 128.90,54.80" fill="white" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="130.00" y="52.60" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="middle" font-weight="normal" style="white-space:pre">+3V3_BAND</text>
+<polyline points="100.10,71.10 101.90,72.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.10,72.90 101.90,71.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.10,74.10 101.90,75.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.10,75.90 101.90,74.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.10,77.10 101.90,78.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.10,78.90 101.90,77.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="120.00" cy="75.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="118.60" y="75.55" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">+3V3_BAND</text>
+<circle cx="120.00" cy="78.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="118.60" y="78.55" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">GND_BAND</text>
+<circle cx="109.00" cy="87.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="110.40" y="87.55" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">VIB_DO</text>
+<circle cx="114.00" cy="109.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="112.60" y="109.55" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">+3V3_BAND</text>
+<polyline points="116.00,117.00 116.00,118.60" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="114.00,118.60 118.00,118.60" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="114.70,119.20 117.30,119.20" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="115.40,119.80 116.60,119.80" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="111.00" cy="125.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="111.00" y="127.60" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#222222" text-anchor="middle" font-weight="normal" style="white-space:pre">VIB_DO</text>
+<circle cx="22.00" cy="116.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="20.60" y="116.55" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">PANIC_BTN</text>
+<polyline points="48.00,120.00 48.00,121.60" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="46.00,121.60 50.00,121.60" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="46.70,122.20 49.30,122.20" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="47.40,122.80 48.60,122.80" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="48.00" y="124.60" font-family="Arial, Helvetica, sans-serif" font-size="1.25" fill="#555555" text-anchor="middle" font-weight="normal" style="white-space:pre">GND_BAND</text>
+<polyline points="48.10,144.10 49.90,145.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="48.10,145.90 49.90,144.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="54.10,144.10 55.90,145.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="54.10,145.90 55.90,144.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="87.10,155.10 88.90,156.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="87.10,156.90 88.90,155.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="118.00,146.00 118.00,143.80" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="116.90,143.80 118.00,142.40 119.10,143.80 116.90,143.80" fill="white" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="118.00" y="141.60" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="middle" font-weight="normal" style="white-space:pre">+5V_BAND</text>
+<polyline points="70.00,162.00 70.00,163.60" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="68.00,163.60 72.00,163.60" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="68.70,164.20 71.30,164.20" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="69.40,164.80 70.60,164.80" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="70.00" y="166.60" font-family="Arial, Helvetica, sans-serif" font-size="1.25" fill="#555555" text-anchor="middle" font-weight="normal" style="white-space:pre">GND_BAND</text>
+<circle cx="104.00" cy="164.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="105.40" y="164.55" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">BAT_SENSE</text>
+<polyline points="93.00,178.00 93.00,179.60" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="91.00,179.60 95.00,179.60" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="91.70,180.20 94.30,180.20" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="92.40,180.80 93.60,180.80" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="93.00" y="182.60" font-family="Arial, Helvetica, sans-serif" font-size="1.25" fill="#555555" text-anchor="middle" font-weight="normal" style="white-space:pre">GND_BAND</text>
+<polyline points="264.10,63.10 265.90,64.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="264.10,64.90 265.90,63.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="264.10,66.10 265.90,67.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="264.10,67.90 265.90,66.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="264.10,69.10 265.90,70.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="264.10,70.90 265.90,69.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="264.10,72.10 265.90,73.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="264.10,73.90 265.90,72.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="264.10,75.10 265.90,76.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="264.10,76.90 265.90,75.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="264.10,78.10 265.90,79.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="264.10,79.90 265.90,78.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="264.10,81.10 265.90,82.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="264.10,82.90 265.90,81.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="264.10,93.10 265.90,94.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="264.10,94.90 265.90,93.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="264.10,96.10 265.90,97.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="264.10,97.90 265.90,96.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="264.10,99.10 265.90,100.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="264.10,100.90 265.90,99.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="304.10,63.10 305.90,64.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="304.10,64.90 305.90,63.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="304.10,69.10 305.90,70.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="304.10,70.90 305.90,69.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="304.10,72.10 305.90,73.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="304.10,73.90 305.90,72.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="304.10,78.10 305.90,79.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="304.10,79.90 305.90,78.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="304.10,81.10 305.90,82.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="304.10,82.90 305.90,81.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="304.10,84.10 305.90,85.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="304.10,85.90 305.90,84.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="304.10,93.10 305.90,94.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="304.10,94.90 305.90,93.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="304.10,96.10 305.90,97.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="304.10,97.90 305.90,96.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="304.10,99.10 305.90,100.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="304.10,100.90 305.90,99.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="257.00" cy="103.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="255.60" y="103.55" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">GND_HUB</text>
+<circle cx="257.00" cy="106.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="255.60" y="106.55" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">+5V_HUB</text>
+<circle cx="313.00" cy="103.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="314.40" y="103.55" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">GND_HUB</text>
+<circle cx="313.00" cy="106.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="314.40" y="106.55" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">+3V3_HUB</text>
+<circle cx="313.00" cy="67.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="314.40" y="67.55" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">SCL_3V3</text>
+<circle cx="313.00" cy="76.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="314.40" y="76.55" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="start" font-weight="normal" style="white-space:pre">SDA_3V3</text>
+<polyline points="188.10,89.10 189.90,90.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="188.10,90.90 189.90,89.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="188.10,92.10 189.90,93.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="188.10,93.90 189.90,92.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="188.10,95.10 189.90,96.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="188.10,96.90 189.90,95.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="236.00,103.00 236.00,104.60" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="234.00,104.60 238.00,104.60" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="234.70,105.20 237.30,105.20" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="235.40,105.80 236.60,105.80" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="236.00" y="107.60" font-family="Arial, Helvetica, sans-serif" font-size="1.25" fill="#555555" text-anchor="middle" font-weight="normal" style="white-space:pre">GND_HUB</text>
+<polyline points="172.00,80.00 172.00,77.80" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="170.90,77.80 172.00,76.40 173.10,77.80 170.90,77.80" fill="white" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="172.00" y="75.60" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="middle" font-weight="normal" style="white-space:pre">+5V_HUB</text>
+<polyline points="186.00,104.00 186.00,105.60" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="184.00,105.60 188.00,105.60" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="184.70,106.20 187.30,106.20" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="185.40,106.80 186.60,106.80" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="186.00" y="108.60" font-family="Arial, Helvetica, sans-serif" font-size="1.25" fill="#555555" text-anchor="middle" font-weight="normal" style="white-space:pre">GND_HUB</text>
+<circle cx="201.00" cy="53.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="199.60" y="53.55" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">+3V3_HUB</text>
+<polyline points="203.00,63.00 203.00,64.60" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="201.00,64.60 205.00,64.60" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="201.70,65.20 204.30,65.20" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="202.40,65.80 203.60,65.80" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="338.00" cy="85.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="336.60" y="85.55" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">+5V_HUB</text>
+<polyline points="338.00,97.00 338.00,98.60" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="336.00,98.60 340.00,98.60" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="336.70,99.20 339.30,99.20" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="337.40,99.80 338.60,99.80" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="316.00" cy="40.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="314.60" y="40.55" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">SCL_3V3</text>
+<circle cx="316.00" cy="43.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="314.60" y="43.55" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">SDA_3V3</text>
+<circle cx="316.00" cy="46.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="314.60" y="46.55" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">+3V3_HUB</text>
+<circle cx="316.00" cy="49.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="314.60" y="49.55" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#222222" text-anchor="end" font-weight="normal" style="white-space:pre">GND_HUB</text>
+<polyline points="320.10,51.10 321.90,52.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="320.10,52.90 321.90,51.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="320.10,54.10 321.90,55.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="320.10,55.90 321.90,54.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="342.10,51.10 343.90,52.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="342.10,52.90 343.90,51.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="342.10,54.10 343.90,55.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="342.10,55.90 343.90,54.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="350.00" cy="62.00" r="0.75" fill="white" stroke="#1d6b2a" stroke-width="0.3"/>
+<text x="350.00" y="64.60" font-family="Arial, Helvetica, sans-serif" font-size="1.4" fill="#222222" text-anchor="middle" font-weight="normal" style="white-space:pre">+5V_HUB</text>
+<polyline points="346.00,54.00 346.00,55.60" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="344.00,55.60 348.00,55.60" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="344.70,56.20 347.30,56.20" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="345.40,56.80 346.60,56.80" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="353.00,54.00 353.00,55.60" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="351.00,55.60 355.00,55.60" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="351.70,56.20 354.30,56.20" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="352.40,56.80 353.60,56.80" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="208.10,144.10 209.90,145.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="208.10,145.90 209.90,144.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="214.10,144.10 215.90,145.90" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="214.10,145.90 215.90,144.10" fill="none" stroke="#2a4fb0" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="230.00,162.00 230.00,163.60" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="228.00,163.60 232.00,163.60" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="228.70,164.20 231.30,164.20" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="229.40,164.80 230.60,164.80" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="230.00" y="166.60" font-family="Arial, Helvetica, sans-serif" font-size="1.25" fill="#555555" text-anchor="middle" font-weight="normal" style="white-space:pre">GND_HUB</text>
+<polyline points="255.00,162.00 255.00,163.60" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="253.00,163.60 257.00,163.60" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="253.70,164.20 256.30,164.20" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="254.40,164.80 255.60,164.80" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="255.00" y="166.60" font-family="Arial, Helvetica, sans-serif" font-size="1.25" fill="#555555" text-anchor="middle" font-weight="normal" style="white-space:pre">GND_HUB</text>
+<polyline points="298.00,146.00 298.00,143.80" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="296.90,143.80 298.00,142.40 299.10,143.80 296.90,143.80" fill="white" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="298.00" y="141.60" font-family="Arial, Helvetica, sans-serif" font-size="1.6" fill="#222222" text-anchor="middle" font-weight="normal" style="white-space:pre">+5V_HUB</text>
+<polyline points="295.00,162.00 295.00,163.60" fill="none" stroke="#1d6b2a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="293.00,163.60 297.00,163.60" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="293.70,164.20 296.30,164.20" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="294.40,164.80 295.60,164.80" fill="none" stroke="#222222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="295.00" y="166.60" font-family="Arial, Helvetica, sans-serif" font-size="1.25" fill="#555555" text-anchor="middle" font-weight="normal" style="white-space:pre">GND_HUB</text>
+</svg>

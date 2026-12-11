@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Safety Device</title>
+<meta name="theme-color" content="#0E1B2B">
+<meta name="description" content="Live status of your Smart Safety Device">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!--APP-START-->
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="icons/logo.svg" alt="" width="30" height="30">
+      <div class="brand-text">
+        <span class="brand-name" id="deviceName">Smart Safety Device</span>
+        <span class="brand-sub" id="brandSub">Personal safety monitor</span>
+      </div>
+    </div>
+    <div class="conn" id="connChip" role="status" aria-live="polite">
+      <span class="conn-dot" aria-hidden="true"></span><span id="connText">Connecting</span>
+    </div>
+  </header>
+
+  <div class="banner" id="offlineBanner" hidden>
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5-2.7m4 0a10 10 0 0 1 5 2.7M2 9.3a15 15 0 0 1 4.4-2.9m4.6-1.3A15 15 0 0 1 22 9.3M12 20h.01"/></svg>
+    <div><strong id="bannerTitle">Offline</strong><span id="bannerText">Last received --:--:--. Showing last known state.</span></div>
+  </div>
+
+  <main class="views">
+    <!-- ======================= DASHBOARD ======================= -->
+    <section class="view" id="view-dashboard" aria-labelledby="tab-dashboard">
+      <div class="status" id="statusPlate" data-status="SAFE">
+        <div class="status-top">
+          <span class="eyebrow">System status</span>
+          <span class="state-tag" id="stateTag">LIVE</span>
+        </div>
+        <div class="status-main">
+          <svg class="status-ico" id="statusIcon" viewBox="0 0 48 48" aria-hidden="true"></svg>
+          <h1 class="status-word" id="statusWord">SAFE</h1>
+        </div>
+        <p class="status-line" id="statusLine">Both pathways on standby.</p>
+        <div class="status-meta" id="statusMeta" hidden>
+          <div><span class="meta-k">Trigger</span><span class="meta-v" id="metaTrigger">-</span></div>
+          <div><span class="meta-k">Confirmed at</span><span class="meta-v mono" id="metaTime">--:--:--</span></div>
+          <div><span class="meta-k">Event</span><span class="meta-v mono" id="metaEvent">#0</span></div>
+        </div>
+        <div class="status-actions" id="statusActions" hidden>
+          <button class="btn btn-on-danger" id="ackBtn" type="button">Acknowledge alert</button>
+          <p class="fine">No emergency service is connected to this device. Acknowledging only clears the alert screen; the event stays in the history.</p>
+        </div>
+      </div>
+
+      <div class="both" id="bothBanner" hidden>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        Both pathways active
+      </div>
+
+      <div class="lanes">
+        <article class="lane" id="laneA" aria-labelledby="laneATitle">
+          <header class="lane-head">
+            <span class="lane-key">Path A</span>
+            <h2 id="laneATitle">Voice + vibration</h2>
+          </header>
+          <ul class="checks">
+            <li data-on="false" id="chkVoice"><span class="mark" aria-hidden="true"></span><span class="ck-label">Voice</span><span class="ck-val">Not detected</span></li>
+            <li data-on="false" id="chkVib"><span class="mark" aria-hidden="true"></span><span class="ck-label">Vibration</span><span class="ck-val">Not detected</span></li>
+          </ul>
+          <div class="lane-foot"><span class="meta-k">Pathway status</span><span class="pill" id="laneAStatus">Standby</span></div>
+          <p class="lane-note">Needs both, within <span id="windowNote">5 s</span> of each other.</p>
+        </article>
+
+        <article class="lane" id="laneB" aria-labelledby="laneBTitle">
+          <header class="lane-head">
+            <span class="lane-key">Path B</span>
+            <h2 id="laneBTitle">Manual button</h2>
+          </header>
+          <ul class="checks">
+            <li data-on="false" id="chkBtn"><span class="mark" aria-hidden="true"></span><span class="ck-label">Button</span><span class="ck-val">Not pressed</span></li>
+          </ul>
+          <div class="lane-foot"><span class="meta-k">Pathway status</span><span class="pill" id="laneBStatus">Standby</span></div>
+          <p class="lane-note">One press confirms danger on its own.</p>
+        </article>
+      </div>
+
+      <div class="strip">
+        <div><span class="meta-k">Sender</span><span class="meta-v" id="stripSender">-</span></div>
+        <div><span class="meta-k">Signal</span><span class="meta-v mono" id="stripSignal">-</span></div>
+        <div><span class="meta-k">Last packet</span><span class="meta-v mono" id="stripLast">-</span></div>
+      </div>
+
+      <section class="recent" aria-labelledby="recentTitle">
+        <div class="section-head"><h2 id="recentTitle">Recent events</h2><a href="#events" class="link" data-go="events">All events</a></div>
+        <ol class="timeline" id="recentList"></ol>
+      </section>
+    </section>
+
+    <!-- ======================= EVENTS ======================= -->
+    <section class="view" id="view-events" hidden aria-labelledby="tab-events">
+      <div class="section-head">
+        <h1 class="page-title">Event history</h1>
+        <label class="switch"><input type="checkbox" id="dangerOnly"><span>Danger only</span></label>
+      </div>
+      <p class="hint" id="eventsHint">Times marked ≈ were estimated from the receiver's uptime because its clock was not set yet.</p>
+      <ol class="timeline timeline-full" id="eventList"></ol>
+    </section>
+
+    <!-- ======================= DEVICE ======================= -->
+    <section class="view" id="view-device" hidden aria-labelledby="tab-device">
+      <h1 class="page-title">Device</h1>
+      <dl class="facts" id="deviceFacts"></dl>
+    </section>
+
+    <!-- ======================= SETTINGS ======================= -->
+    <section class="view" id="view-settings" hidden aria-labelledby="tab-settings">
+      <h1 class="page-title">Settings</h1>
+      <form class="settings" id="settingsForm" novalidate>
+        <fieldset>
+          <legend>Device</legend>
+          <label class="field"><span>Device name</span><input id="sDeviceName" name="deviceName" maxlength="31" autocomplete="off"></label>
+          <label class="field"><span>Watch face</span>
+            <select id="sFace" name="face"><option value="0">Minimal</option><option value="1">Safety monitor</option><option value="2">System monitor</option></select>
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>Detection</legend>
+          <label class="field range"><span>Voice sensitivity <output id="oVoice" class="mono"></output></span>
+            <input type="range" id="sVoice" name="voiceThresholdDb" min="6" max="40" step="1">
+            <small>Sound must rise this many dB above the background. Lower = more sensitive.</small></label>
+          <label class="field range"><span>Vibration sensitivity <output id="oVib" class="mono"></output></span>
+            <input type="range" id="sVib" name="vibMinPulses" min="1" max="10" step="1">
+            <small>Pulses needed within 0.25 s. Lower = more sensitive.</small></label>
+          <label class="field range"><span>Voice + vibration window <output id="oWin" class="mono"></output></span>
+            <input type="range" id="sWin" name="windowSec" min="2" max="15" step="1">
+            <small>How long one signal waits for the other.</small></label>
+          <label class="field range"><span>Emergency cooldown <output id="oCool" class="mono"></output></span>
+            <input type="range" id="sCool" name="cooldownSec" min="5" max="60" step="5">
+            <small>Pause for automatic detection after an alert. The button is never blocked for more than 2 s.</small></label>
+        </fieldset>
+        <details class="advanced">
+          <summary>Advanced timing</summary>
+          <label class="field"><span>Button debounce (ms)</span><input type="number" id="sDebounce" name="debounceMs" min="5" max="200" inputmode="numeric"></label>
+          <label class="field"><span>Long press for next watch face (ms)</span><input type="number" id="sLong" name="longPressMs" min="400" max="3000" step="50" inputmode="numeric"></label>
+          <label class="field"><span>Danger event duration (s)</span><input type="number" id="sHold" name="holdSec" min="5" max="60" inputmode="numeric"></label>
+        </details>
+        <fieldset>
+          <legend>This phone</legend>
+          <label class="field"><span>Theme</span>
+            <select id="sTheme"><option value="system">Match phone</option><option value="light">Light</option><option value="dark">Dark</option></select>
+          </label>
+          <div class="field">
+            <span>Danger notifications</span>
+            <button type="button" class="btn btn-quiet" id="notifyBtn">Allow notifications</button>
+            <small id="notifyNote">Checking what this browser supports…</small>
+          </div>
+        </fieldset>
+        <div class="save-row">
+          <button type="submit" class="btn btn-primary" id="saveBtn">Save to device</button>
+          <span class="save-msg" id="saveMsg" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Sections">
+    <a href="#dashboard" class="tab" id="tab-dashboard" data-go="dashboard">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/></svg><span>Status</span></a>
+    <a href="#events" class="tab" id="tab-events" data-go="events">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Events</span></a>
+    <a href="#device" class="tab" id="tab-device" data-go="device">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 17h4"/></svg><span>Device</span></a>
+    <a href="#settings" class="tab" id="tab-settings" data-go="settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></a>
+  </nav>
+</div>
+<!--APP-END-->
+<script src="transport.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Safety</title>
+<meta name="description" content="Live status, alerts, location history and data for your Smart Safety Device">
+<meta name="theme-color" content="#0A0F15">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!--APP-START-->
+<div class="shell" id="shell">
+  <aside class="rail" aria-label="Sections">
+    <div class="rail-brand"><img src="icons/logo.svg" alt="" width="28" height="28"><span>Smart Safety</span></div>
+    <nav class="rail-nav" id="railNav"></nav>
+  </aside>
+
+  <div class="main">
+    <header class="appbar">
+      <a class="brand" href="#status" data-go="status">
+        <img class="brand-logo" src="icons/logo.svg" alt="" width="32" height="32">
+        <span class="brand-text"><span class="brand-name" id="brandName">Smart Safety</span><span class="brand-sub" id="brandSub">Connecting…</span></span>
+      </a>
+      <div class="appbar-end">
+        <span class="link-chip" id="linkChip" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="linkText">Connecting</span></span>
+        <a class="icon-btn" href="#settings" data-go="settings" aria-label="Settings"><svg class="i"><use href="#i-settings"/></svg></a>
+      </div>
+    </header>
+
+    <div class="banner" id="banner" hidden role="alert">
+      <svg class="i"><use href="#i-wifi-off"/></svg>
+      <div><strong id="bannerTitle">Offline</strong> <span id="bannerText"></span></div>
+    </div>
+
+    <main class="views" id="views">
+      <!-- ====================== STATUS ====================== -->
+      <section class="view" id="view-status" aria-label="Status">
+        <article class="plate" id="plate" data-status="CONNECTING" aria-live="polite">
+          <div class="plate-top">
+            <span class="eyebrow" id="plateEyebrow">System status</span>
+            <span class="tag" id="plateTag">LIVE</span>
+          </div>
+          <div class="plate-main">
+            <svg class="plate-icon" id="plateIcon" aria-hidden="true"><use href="#i-shield"/></svg>
+            <h1 class="plate-word" id="plateWord">Connecting</h1>
+          </div>
+          <p class="plate-line" id="plateLine">Waiting for the secondary unit.</p>
+          <dl class="plate-facts" id="plateFacts" hidden>
+            <div><dt>Trigger</dt><dd id="pfTrigger">-</dd></div>
+            <div><dt>Confirmed</dt><dd class="num" id="pfTime">-</dd></div>
+            <div><dt>Location</dt><dd id="pfPlace">-</dd></div>
+            <div><dt>Contacts</dt><dd id="pfSms">-</dd></div>
+          </dl>
+          <div class="plate-actions" id="plateActions" hidden>
+            <button class="btn btn-solid-light" id="ackBtn" type="button"><svg class="i"><use href="#i-check-check"/></svg>Acknowledge</button>
+            <a class="btn btn-ghost-light" id="mapsBtn" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-external-link"/></svg>Open in Maps</a>
+            <button class="btn btn-ghost-light" id="falseBtn" type="button"><svg class="i"><use href="#i-ban"/></svg>False alarm</button>
+          </div>
+          <div class="confirm" id="falseConfirm" hidden>
+            <p>Mark this alert as a false alarm? It stays in the history as cancelled<span id="falseConfirmSms">, and your contacts get a short SMS saying so</span>.</p>
+            <div class="row-btns"><button class="btn btn-solid-light" id="falseYes" type="button">Yes, false alarm</button><button class="btn btn-ghost-light" id="falseNo" type="button">Keep the alert</button></div>
+          </div>
+          <p class="plate-fine" id="plateFine" hidden>No emergency service is connected to this device. Alerts go to the contacts saved in Settings.</p>
+        </article>
+
+        <ul class="essentials" id="essentials" aria-label="System checks"></ul>
+
+        <div class="lanes">
+          <article class="card lane" id="laneA">
+            <header><span class="kicker">Path A</span><h2>Voice + vibration</h2></header>
+            <ul class="signal-list">
+              <li id="sigVoice"><svg class="i"><use href="#i-mic"/></svg><span>Voice</span><b>Not detected</b></li>
+              <li id="sigVib"><svg class="i"><use href="#i-vibrate"/></svg><span>Vibration</span><b>Not detected</b></li>
+            </ul>
+            <footer><span class="pill" id="laneAPill">Standby</span><span class="hint" id="windowHint">Both within 5 s</span></footer>
+          </article>
+          <article class="card lane" id="laneB">
+            <header><span class="kicker">Path B</span><h2>Panic button</h2></header>
+            <ul class="signal-list">
+              <li id="sigBtn"><svg class="i"><use href="#i-circle-dot"/></svg><span>Button</span><b>Not pressed</b></li>
+            </ul>
+            <footer><span class="pill" id="laneBPill">Standby</span><span class="hint">Short press or 3 s hold</span></footer>
+          </article>
+        </div>
+
+        <div class="split">
+          <article class="card place-card" id="placeCard">
+            <header class="card-head"><h2>Location</h2><a class="link" href="#map" data-go="map">Map<svg class="i"><use href="#i-chevron-right"/></svg></a></header>
+            <div id="placeBody"></div>
+          </article>
+          <article class="card">
+            <header class="card-head"><h2>Recent events</h2><a class="link" href="#events" data-go="events">All<svg class="i"><use href="#i-chevron-right"/></svg></a></header>
+            <ol class="feed" id="recentFeed"></ol>
+          </article>
+        </div>
+      </section>
+
+      <!-- ====================== EVENTS ====================== -->
+      <section class="view" id="view-events" hidden aria-label="Event history">
+        <div class="view-head">
+          <h1>Event history</h1>
+          <button class="btn btn-primary" id="exportOpen" type="button"><svg class="i"><use href="#i-download"/></svg>Export data</button>
+        </div>
+        <div class="toolbar" role="group" aria-label="Filter events">
+          <div class="seg" id="evType">
+            <button type="button" data-v="all" aria-pressed="true">All</button>
+            <button type="button" data-v="alert" aria-pressed="false">Alerts</button>
+            <button type="button" data-v="signal" aria-pressed="false">Signals</button>
+            <button type="button" data-v="message" aria-pressed="false">SMS</button>
+            <button type="button" data-v="system" aria-pressed="false">System</button>
+          </div>
+          <div class="seg" id="evRange">
+            <button type="button" data-v="1" aria-pressed="false">24 h</button>
+            <button type="button" data-v="7" aria-pressed="true">7 days</button>
+            <button type="button" data-v="30" aria-pressed="false">30 days</button>
+            <button type="button" data-v="0" aria-pressed="false">All</button>
+          </div>
+        </div>
+        <p class="sync-note" id="syncNote"></p>
+        <div id="eventList" class="event-list"></div>
+      </section>
+
+      <!-- ====================== MAP ====================== -->
+      <section class="view" id="view-map" hidden aria-label="Location">
+        <div class="view-head">
+          <h1>Location</h1>
+          <div class="seg" id="mapRange">
+            <button type="button" data-v="1" aria-pressed="false">1 h</button>
+            <button type="button" data-v="24" aria-pressed="true">24 h</button>
+            <button type="button" data-v="168" aria-pressed="false">7 days</button>
+            <button type="button" data-v="0" aria-pressed="false">All</button>
+          </div>
+        </div>
+        <div class="map-wrap card">
+          <div class="map" id="mapCanvas" role="img" aria-label="Map of recorded positions"></div>
+          <div class="map-tools">
+            <button class="icon-btn" type="button" id="mapIn" aria-label="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button>
+            <button class="icon-btn" type="button" id="mapOut" aria-label="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button>
+            <button class="icon-btn" type="button" id="mapFit" aria-label="Fit all points"><svg class="i"><use href="#i-maximize-2"/></svg></button>
+          </div>
+          <ul class="map-legend" aria-label="Legend">
+            <li><span class="lg-live"></span>Position now (GPS)</li>
+            <li><span class="lg-old"></span>Last known</li>
+            <li><span class="lg-path"></span>Route, in time order</li>
+            <li><span class="lg-dot"></span>Recorded position</li>
+            <li><span class="lg-alert"></span>Alert</li>
+            <li><span class="lg-cell"></span>Approximate (cell)</li>
+            <li><span class="lg-zone"></span>Safe zone</li>
+            <li><span class="lg-place"></span>Saved place</li>
+          </ul>
+        </div>
+        <article class="card now-card">
+          <header class="card-head"><h2>Position now</h2><span class="hint" id="nowMeta"></span></header>
+          <div id="nowBody"></div>
+        </article>
+        <article class="card places-card" id="placesCard">
+          <header class="card-head"><h2>Places and safe zones</h2><span class="hint" id="placesMeta"></span></header>
+          <p class="help">Name the departments, faculties, halls and streets the wearer uses. When the position is inside a saved place, the LCD, the band, the SMS and this app use that name. A <b>safe zone</b> is a geofence: entering or leaving it is logged here, on the LCD and on the band. Zone changes do not send an SMS.</p>
+          <ul class="place-list" id="placeList"></ul>
+          <details class="place-add" id="placeAdd">
+            <summary><svg class="i"><use href="#i-plus"/></svg><span id="plFormTitle">Add a place</span></summary>
+            <div class="place-form settings">
+              <div class="row-btns"><button type="button" class="btn btn-quiet" id="plHere"><svg class="i"><use href="#i-locate-fixed"/></svg>Use position now</button><small class="help" id="plHereNote">Stand at the place with a GPS fix, or paste coordinates below.</small></div>
+              <label class="field"><span>Coordinates</span><input id="plCoords" autocomplete="off" placeholder="Paste from Google Maps, like 7.44430, 3.89960"><small class="help">In Google Maps, press and hold the spot. The coordinates appear at the top; tap them to copy. A Google Maps link also works.</small></label>
+              <label class="field"><span>Name</span><input id="plName" maxlength="31" autocomplete="off" placeholder="Department of Computer Science"></label>
+              <div class="grid-2">
+                <label class="field"><span>Short name (LCD and band)</span><input id="plShort" maxlength="13" autocomplete="off" placeholder="COMP. SCI."></label>
+                <label class="field"><span>Radius</span><select id="plRadius"><option value="25">25 m (a building)</option><option value="50">50 m</option><option value="100" selected>100 m</option><option value="150">150 m</option><option value="250">250 m</option><option value="400">400 m</option><option value="600">600 m</option><option value="1000">1 km (a neighbourhood)</option><option value="1500">1.5 km</option><option value="2500">2.5 km</option></select></label>
+              </div>
+              <label class="switch-row"><input type="checkbox" id="plZone"><span>Safe zone: log when the wearer enters or leaves it</span></label>
+              <div class="save-bar"><button type="button" class="btn btn-primary" id="plSave">Save place</button><button type="button" class="btn btn-quiet" id="plCancel" hidden>Cancel edit</button><span class="save-msg" id="plMsg" role="status" aria-live="polite"></span></div>
+            </div>
+          </details>
+          <div class="place-tools" id="placeTools">
+            <button type="button" class="btn btn-quiet" id="plImportBtn"><svg class="i"><use href="#i-upload"/></svg>Import list</button>
+            <input type="file" id="plFile" accept=".csv,.txt,text/csv,text/plain" hidden>
+            <button type="button" class="btn btn-quiet" id="plTemplate"><svg class="i"><use href="#i-download"/></svg>Starter list (CSV)</button>
+            <button type="button" class="btn btn-quiet" id="plExport"><svg class="i"><use href="#i-file-spreadsheet"/></svg>Export list</button>
+          </div>
+        </article>
+        <article class="card">
+          <header class="card-head"><h2>Route</h2><span class="hint" id="routeMeta"></span></header>
+          <ol class="route" id="route"></ol>
+        </article>
+      </section>
+
+      <!-- ====================== INSIGHTS ====================== -->
+      <section class="view" id="view-insights" hidden aria-label="Insights">
+        <div class="view-head">
+          <h1>Insights</h1>
+          <div class="seg" id="insRange">
+            <button type="button" data-v="7" aria-pressed="false">7 days</button>
+            <button type="button" data-v="30" aria-pressed="true">30 days</button>
+            <button type="button" data-v="0" aria-pressed="false">All</button>
+          </div>
+        </div>
+        <div class="tiles" id="tiles"></div>
+        <article class="card chart-card">
+          <header class="card-head"><h2>Confirmed alerts per day</h2><span class="hint">Last 14 days</span></header>
+          <div class="chart" id="chartDays"></div>
+          <details class="table-view"><summary>Show as table</summary><div id="tableDays"></div></details>
+        </article>
+        <div class="split">
+          <article class="card chart-card">
+            <header class="card-head"><h2>When alerts happen</h2><span class="hint">By hour of day</span></header>
+            <div class="chart" id="chartHours"></div>
+            <details class="table-view"><summary>Show as table</summary><div id="tableHours"></div></details>
+          </article>
+          <article class="card">
+            <header class="card-head"><h2>Where alerts happen</h2><span class="hint">Nearest town</span></header>
+            <ol class="rank" id="places"></ol>
+          </article>
+        </div>
+      </section>
+
+      <!-- ====================== DEVICE ====================== -->
+      <section class="view" id="view-device" hidden aria-label="Device">
+        <div class="view-head"><h1>Devices</h1></div>
+        <div class="hw-grid" id="hwGrid"></div>
+        <article class="card gps-check" id="gpsCheck" hidden>
+          <header class="card-head"><h2>GPS check</h2><span class="hint" id="gpsCheckMeta">Live from the GPS module</span></header>
+          <div id="gpsCheckBody"></div>
+        </article>
+      </section>
+
+      <!-- ====================== SETTINGS ====================== -->
+      <section class="view" id="view-settings" hidden aria-label="Settings">
+        <div class="view-head"><h1>Settings</h1></div>
+        <p class="ro-note" id="roNote" hidden><svg class="i"><use href="#i-info"/></svg><span>You are viewing from the cloud. Device settings can only be changed on the secondary unit's Wi-Fi or your local network.</span></p>
+        <form class="settings" id="settingsForm" novalidate>
+          <fieldset class="card">
+            <legend>Device</legend>
+            <label class="field"><span>Wearer (registered user)</span><input id="sOwner" name="owner" maxlength="19" autocomplete="name" placeholder="Full name of the person wearing the band"><small class="help">Shown in this app, on the band, on the secondary unit's LCD and in every SMS. Up to 19 characters.</small></label>
+            <label class="field"><span>Device name</span><input id="sDeviceName" name="deviceName" maxlength="31" autocomplete="off"><small class="help">Used in SMS only when no wearer is registered.</small></label>
+            <label class="field"><span>Watch face on the band</span>
+              <select id="sFace" name="face"><option value="0">Digital</option><option value="1">Buddy (animated face)</option><option value="2">Analog</option><option value="3">Guardian (safety status)</option><option value="4">Navigator (location)</option><option value="5">Profile (wearer)</option></select></label>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend>Alert contacts (SMS)</legend>
+            <label class="switch-row"><input type="checkbox" id="sSms" name="smsEnabled"><span>Send an SMS to these contacts when danger is confirmed</span></label>
+            <label class="field"><span>Contact 1</span><input id="sC0" name="contact0" inputmode="tel" placeholder="+2348031234567" autocomplete="off"></label>
+            <label class="field"><span>Contact 2</span><input id="sC1" name="contact1" inputmode="tel" placeholder="optional" autocomplete="off"></label>
+            <label class="field"><span>Contact 3</span><input id="sC2" name="contact2" inputmode="tel" placeholder="optional" autocomplete="off"></label>
+            <label class="switch-row"><input type="checkbox" id="sCancelSms" name="smsCancelNotice"><span>Tell contacts by SMS when an alert is marked as a false alarm</span></label>
+            <label class="switch-row"><input type="checkbox" id="sSmsCmd" name="smsCommands"><span>Reply to <b>WHERE</b> and <b>STATUS</b> texts from these contacts with the location (the last known one when there is no GPS fix)</span></label>
+            <label class="switch-row"><input type="checkbox" id="sCallLoc" name="callLocate"><span>When one of these contacts calls, reject the call and send the location by SMS</span></label>
+            <p class="help">Each reply is one SMS paid from the secondary unit's SIM. At most one reply per contact per minute; other numbers get no reply. "Delivered" is shown only when the network sends a delivery report.</p>
+            <div class="inline-action">
+              <input id="sTestTo" inputmode="tel" placeholder="+234… number for a test" aria-label="Test SMS number" autocomplete="off">
+              <button class="btn btn-quiet" type="button" id="smsTestBtn"><svg class="i"><use href="#i-send"/></svg>Send test SMS</button>
+            </div>
+            <small class="help">Numbers in international format. The SMS contains the trigger, time and a map link. It says "approximate" when the position comes from cell towers.</small>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend>Detection</legend>
+            <label class="field range"><span>Voice sensitivity <output id="oVoice"></output></span><input type="range" id="sVoice" name="voiceThresholdDb" min="6" max="40" step="1"><small class="help">How far above the room's background noise a sound must rise. Lower is more sensitive.</small></label>
+            <label class="field range"><span>Vibration sensitivity <output id="oVib"></output></span><input type="range" id="sVib" name="vibMinPulses" min="1" max="10" step="1"><small class="help">Pulses needed within 0.25 s. Lower is more sensitive.</small></label>
+            <label class="field range"><span>Voice + vibration window <output id="oWin"></output></span><input type="range" id="sWin" name="windowS" min="2" max="15" step="1"><small class="help">How long one signal waits for the other before both count as one danger.</small></label>
+            <label class="field range"><span>Cooldown after an alert <output id="oCool"></output></span><input type="range" id="sCool" name="cooldownS" min="5" max="60" step="5"><small class="help">Pauses voice + vibration only. The panic button is never blocked for more than 2 s.</small></label>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend>Panic button</legend>
+            <label class="field range"><span>Hold for next watch face <output id="oFace"></output></span><input type="range" id="sFaceHold" name="faceHoldMs" min="400" max="1500" step="100"><small class="help">A quicker press than this is a panic press.</small></label>
+            <label class="field range"><span>Hold for emergency <output id="oSos"></output></span><input type="range" id="sSosHold" name="sosHoldMs" min="2000" max="8000" step="500"><small class="help">Holding this long always raises the alarm, even if a face change was intended.</small></label>
+            <details class="advanced"><summary>Advanced timing</summary>
+              <label class="field"><span>Button debounce (ms)</span><input type="number" id="sDebounce" name="debounceMs" min="5" max="200" inputmode="numeric"></label>
+              <label class="field"><span>Alert stays active for (s)</span><input type="number" id="sHold" name="holdS" min="5" max="60" inputmode="numeric"></label>
+            </details>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend>Location</legend>
+            <label class="switch-row"><input type="checkbox" id="sCell" name="cellLocation"><span>Use cell towers for an approximate position when GPS has no fix</span></label>
+            <label class="field"><span>Mobile data APN</span><input id="sApn" name="apn" autocomplete="off" placeholder="web.gprs.mtnnigeria.net"><small class="help">Needed only for the cell-tower position. Use your SIM provider's APN.</small></label>
+            <label class="field"><span>Record a history point at most every</span>
+              <select id="sTrack" name="trackIntervalS"><option value="60">1 minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option><option value="600">10 minutes</option></select></label>
+            <div class="field"><span>Location history on the secondary unit</span><button class="btn btn-quiet" type="button" id="trackClear"><svg class="i"><use href="#i-map-pin-off"/></svg>Delete location history</button><small class="help" id="trackClearNote">Deletes every saved location point on the secondary unit and this phone's copy of them. Events and alerts are kept.</small></div>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend>Internet and Google Sheets</legend>
+            <label class="field"><span>Wi-Fi network for the secondary unit</span><input id="sSsid" name="wifiSsid" autocomplete="off" placeholder="Network name"></label>
+            <label class="field"><span>Wi-Fi password</span><input id="sWifiPass" name="wifiPass" type="password" autocomplete="new-password" placeholder="Unchanged"></label>
+            <label class="field"><span>Apps Script web app URL</span><input id="sSheetsUrl" name="sheetsUrl" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label>
+            <label class="field"><span>Device key</span><input id="sSheetsKey" name="sheetsKey" type="password" autocomplete="off" placeholder="Unchanged"><small class="help">Stored on the secondary unit only. The app never reads it back.</small></label>
+            <label class="field"><span>Secondary unit hotspot password</span><input id="sApPass" name="apPass" type="password" autocomplete="new-password" placeholder="Unchanged (8+ characters)"></label>
+          </fieldset>
+
+          <div class="save-bar">
+            <button type="submit" class="btn btn-primary" id="saveBtn">Save to device</button>
+            <span class="save-msg" id="saveMsg" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+
+        <form class="settings" id="phoneForm" novalidate>
+          <fieldset class="card">
+            <legend>This phone</legend>
+            <label class="field"><span>Theme</span><select id="pTheme"><option value="system">Match phone</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+            <div class="field"><span>Alert notifications</span><button class="btn btn-quiet" type="button" id="notifyBtn"><svg class="i"><use href="#i-bell"/></svg>Allow notifications</button><small class="help" id="notifyNote"></small></div>
+            <label class="field"><span>Cloud viewing: web app URL</span><input id="pCloudUrl" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label>
+            <label class="field"><span>Cloud viewing: read key</span><input id="pCloudKey" type="password" autocomplete="off"><small class="help">Lets this app show your data from anywhere when it is opened from its HTTPS address. Kept on this phone only.</small></label>
+            <div class="save-bar"><button type="submit" class="btn btn-quiet" id="phoneSave">Save on this phone</button><span class="save-msg" id="phoneMsg" role="status"></span></div>
+            <p class="help">Local history on this phone: <span id="localCount">0</span> events. <button class="link-btn" type="button" id="clearLocal">Clear local copy</button> <button class="link-btn" type="button" id="leaveDemo" hidden>Leave demo</button></p>
+          </fieldset>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <nav class="tabbar" id="tabbar" aria-label="Sections"></nav>
+</div>
+
+<!-- ====================== WELCOME (not on the secondary unit, no cloud set up) ====================== -->
+<div class="welcome" id="welcome" hidden>
+  <div class="welcome-card">
+    <img src="icons/logo.svg" alt="" width="56" height="56">
+    <h1>Smart Safety</h1>
+    <p>Connect this app to your device.</p>
+    <ol class="steps">
+      <li><b>On the secondary unit's Wi-Fi.</b> Join <span class="num">SmartSafety-XXXX</span>, then open <span class="num">http://192.168.4.1</span>.</li>
+      <li><b>From anywhere.</b> Add the Google Sheets web app URL and read key below.</li>
+    </ol>
+    <form id="welcomeCloud" class="settings" novalidate>
+      <label class="field"><span>Web app URL</span><input id="wUrl" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label>
+      <label class="field"><span>Read key</span><input id="wKey" type="password" autocomplete="off"></label>
+      <button class="btn btn-primary" type="submit">Connect to cloud data</button>
+      <p class="save-msg" id="wMsg" role="status"></p>
+    </form>
+    <button class="link-btn" type="button" id="tryDemo">Explore with demo data</button>
+  </div>
+</div>
+
+<!-- ====================== EXPORT ====================== -->
+<div class="sheet-backdrop" id="exportSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <header class="sheet-head"><h2 id="exportTitle">Export data</h2><button class="icon-btn" type="button" id="exportClose" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></header>
+    <div class="sheet-body">
+      <div class="grid-2">
+        <label class="field"><span>From</span><input type="date" id="xFrom"></label>
+        <label class="field"><span>To</span><input type="date" id="xTo"></label>
+      </div>
+      <label class="field"><span>Events</span>
+        <select id="xType"><option value="all">All events</option><option value="alert">Alerts only</option><option value="signal">Signals (voice, vibration, button)</option><option value="message">SMS</option><option value="system">System and connection</option></select></label>
+      <div class="grid-2">
+        <label class="field"><span>Trigger</span><select id="xTrigger"><option value="all">Any</option><option value="BUTTON">Panic button</option><option value="VOICE_VIBRATION">Voice + vibration</option><option value="BOTH">Both pathways</option></select></label>
+        <label class="field"><span>Alert status</span><select id="xStatus"><option value="all">Any</option><option value="CONFIRMED">Confirmed</option><option value="ACKNOWLEDGED">Acknowledged</option><option value="CANCELLED">False alarm</option></select></label>
+      </div>
+      <label class="switch-row"><input type="checkbox" id="xTrack" checked><span>Include location history</span></label>
+      <p class="export-count" id="xCount"></p>
+      <div class="export-actions">
+        <button class="btn btn-primary" type="button" id="xCsv"><svg class="i"><use href="#i-file-spreadsheet"/></svg>CSV</button>
+        <button class="btn btn-quiet" type="button" id="xJson"><svg class="i"><use href="#i-file-json"/></svg>JSON</button>
+        <button class="btn btn-quiet" type="button" id="xPrint"><svg class="i"><use href="#i-printer"/></svg>Report</button>
+      </div>
+      <p class="help" id="xHubLink" hidden>Complete raw log straight from the secondary unit: <a href="/api/log?kind=events">events</a> · <a href="/api/log?kind=track">locations</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== REGISTRATION (first run on the secondary unit) ====================== -->
+<div class="sheet-backdrop" id="regSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="regTitle">
+    <header class="sheet-head"><h2 id="regTitle">Register the wearer</h2><button class="icon-btn" type="button" id="regClose" aria-label="Later"><svg class="i"><use href="#i-x"/></svg></button></header>
+    <form class="sheet-body settings" id="regForm" novalidate>
+      <p class="help">The name appears in this app, on the band, on the secondary unit's LCD and in every SMS to the contacts. It is saved on the secondary unit, so every phone that opens the app sees it.</p>
+      <label class="field"><span>Full name of the wearer</span><input id="regName" maxlength="19" autocomplete="name" placeholder="Up to 19 characters"></label>
+      <label class="field"><span>First emergency contact (optional)</span><input id="regC0" inputmode="tel" autocomplete="off" placeholder="+2348031234567"><small class="help">More contacts, and the SMS switches, are in Settings.</small></label>
+      <div class="save-bar"><button class="btn btn-primary" type="submit" id="regSave"><svg class="i"><use href="#i-user"/></svg>Register</button><span class="save-msg" id="regMsg" role="status" aria-live="polite"></span></div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="print-report" id="printReport" aria-hidden="true"></div>
+<!--APP-END-->
+<script src="js/icons.js"></script>
+<script src="js/store.js"></script>
+<script src="js/transport.js"></script>
+<script src="vendor/leaflet.js"></script>
+<script src="js/map.js"></script>
+<script src="js/insights.js"></script>
+<script src="js/export.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

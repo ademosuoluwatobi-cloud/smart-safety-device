@@ -1,0 +1,25 @@
+# Smart Safety places, University of Ibadan and environs. Import with Map > Places and safe zones > Import list.
+# Rows with coordinates come from the sources in ui_ibadan_places_sources.csv. Rows without coordinates are skipped on import:
+# capture them on site with 'Use position now' (no coordinates are guessed).
+name,short,latitude,longitude,radius_m,safe_zone
+University of Ibadan campus,UI CAMPUS,7.443300,3.900300,1500,yes
+Anchorage Hostel,ANCHORAGE,7.443019,3.907616,100,yes
+Agbowo,AGBOWO,7.446534,3.913799,600,no
+Orogun,OROGUN,7.456052,3.906486,600,no
+Ojoo,OJOO,7.465830,3.913060,800,no
+Old Bodija,BODIJA,7.417681,3.897010,800,no
+Sango (bus stop),SANGO,7.424100,3.898930,400,no
+Mokola (Alafia Hospital area),MOKOLA,7.398830,3.888290,600,no
+University College Hospital,UCH,7.402053,3.902249,400,no
+Department of Computer Science,COMP. SCI.,,,100,no
+Faculty of Computing,COMPUTING,,,250,no
+Faculty of Science,FAC. SCI.,,,250,no
+Faculty of Technology,FAC. TECH.,,,250,no
+Faculty of Arts,FAC. ARTS,,,250,no
+Faculty of Social Sciences,SOC. SCI.,,,250,no
+Faculty of Education,FAC. EDU.,,,250,no
+Faculty of Law,FAC. LAW,,,250,no
+Faculty of Agriculture,FAC. AGRIC.,,,250,no
+Kenneth Dike Library,KDL LIBRARY,,,100,no
+UI Main Gate,UI MAIN GATE,,,100,no
+Trenchard Hall,TRENCHARD,,,100,no

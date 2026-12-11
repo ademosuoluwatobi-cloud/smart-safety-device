@@ -1,0 +1,888 @@
+<title>Smart Safety Device</title>
+<style>
+/* Layout: one dominant status plate, two pathway lanes side by side (stacked on phones), quiet detail below, tab bar at the bottom.
+   Fonts are system faces on purpose: the phone is on the device's own hotspot with no internet, so web fonts cannot load. */
+:root {
+  --bg: #EDF1F5;
+  --surface: #FFFFFF;
+  --surface-2: #F5F8FA;
+  --ink: #0E1726;
+  --muted: #56667A;
+  --line: #D4DCE5;
+  --brand: #0B8F82;
+  --brand-ink: #FFFFFF;
+  --safe: #0F7A55;
+  --safe-bg: #E1F3EA;
+  --wait: #9A4A06;
+  --wait-bg: #FCEFD9;
+  --danger: #B91C1C;
+  --danger-bg: #FDE6E3;
+  --danger-plate: #A31919;
+  --danger-plate-ink: #FFFFFF;
+  --shadow: 0 1px 2px rgba(14, 23, 38, .06), 0 6px 18px rgba(14, 23, 38, .06);
+  --font-ui: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "SF Pro Display", "Segoe UI Variable Display", "Roboto Flex", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  --r: 14px;
+  --gutter: 16px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A1019; --surface: #121B27; --surface-2: #17212F; --ink: #E6ECF3; --muted: #93A3B7; --line: #233144;
+    --brand: #2CC4B1; --brand-ink: #062320;
+    --safe: #45D594; --safe-bg: #10291F; --wait: #F4B259; --wait-bg: #2E2210; --danger: #FF7468; --danger-bg: #331614;
+    --danger-plate: #8E1616; --danger-plate-ink: #FFFFFF;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A1019; --surface: #121B27; --surface-2: #17212F; --ink: #E6ECF3; --muted: #93A3B7; --line: #233144;
+  --brand: #2CC4B1; --brand-ink: #062320;
+  --safe: #45D594; --safe-bg: #10291F; --wait: #F4B259; --wait-bg: #2E2210; --danger: #FF7468; --danger-bg: #331614;
+  --danger-plate: #8E1616; --danger-plate-ink: #FFFFFF;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .25);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 15px/1.45 var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
+
+.app { max-width: 880px; margin: 0 auto; padding-inline: var(--gutter); padding-block: 0 calc(84px + env(safe-area-inset-bottom, 0px)); }
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-block: 14px 12px; background: var(--bg);
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-logo { flex: none; }
+.brand-text { display: flex; flex-direction: column; min-width: 0; }
+.brand-name { font: 650 16px/1.15 var(--font-display); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: 12px; color: var(--muted); }
+.conn {
+  flex: none; display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+  font-size: 12.5px; font-weight: 600; letter-spacing: .02em;
+}
+.conn-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.conn[data-state="live"] .conn-dot { background: var(--safe); box-shadow: 0 0 0 0 var(--safe); animation: ping 2s infinite; }
+.conn[data-state="sender-lost"] .conn-dot { background: var(--wait); }
+.conn[data-state="offline"] .conn-dot { background: transparent; border: 2px solid var(--danger); }
+.conn[data-state="demo"] .conn-dot { background: var(--brand); }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--safe) 55%, transparent); } 80%, 100% { box-shadow: 0 0 0 7px transparent; } }
+
+.banner {
+  display: flex; gap: 10px; align-items: flex-start;
+  margin-block: 0 12px; padding: 12px 14px; border-radius: var(--r);
+  background: var(--wait-bg); color: var(--ink); border: 1px solid color-mix(in srgb, var(--wait) 35%, transparent);
+}
+.banner strong { display: block; color: var(--wait); letter-spacing: .04em; }
+.banner span { font-size: 13.5px; }
+.ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.banner .ico { color: var(--wait); margin-top: 2px; }
+
+.views { display: grid; gap: 16px; }
+.view { display: grid; gap: 14px; min-width: 0; }
+.page-title { font: 700 24px/1.2 var(--font-display); letter-spacing: -.02em; margin: 6px 0 2px; text-wrap: balance; }
+.eyebrow, .meta-k, .lane-key {
+  font-size: 11.5px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; color: var(--muted);
+}
+
+/* ---------- status plate ---------- */
+.status {
+  border-radius: 20px; padding: 18px 20px 20px; background: var(--surface); box-shadow: var(--shadow);
+  border: 1px solid var(--line); display: grid; gap: 8px; transition: background .3s, color .3s, border-color .3s;
+}
+.status-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.state-tag { font: 600 11px/1 var(--font-mono); letter-spacing: .08em; padding: 5px 8px; border-radius: 6px; border: 1px solid currentColor; opacity: .8; }
+.status-main { display: flex; align-items: center; gap: 14px; }
+.status-ico { width: 52px; height: 52px; flex: none; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.status-word { margin: 0; font: 800 clamp(34px, 9vw, 54px)/1 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+.status-line { margin: 0; font-size: 15.5px; max-width: 60ch; }
+.status-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 6px; padding-top: 12px; border-top: 1px solid currentColor; border-top-color: color-mix(in srgb, currentColor 30%, transparent); }
+.status-meta > div { display: grid; gap: 2px; min-width: 0; }
+.meta-v { font-weight: 650; overflow-wrap: anywhere; }
+.status-actions { display: grid; gap: 8px; margin-top: 8px; }
+.fine { margin: 0; font-size: 12.5px; opacity: .85; max-width: 62ch; }
+
+.status[data-status="SAFE"] { color: var(--safe); }
+.status[data-status="SAFE"] .status-line, .status[data-status="SAFE"] .meta-v { color: var(--ink); }
+.status[data-status="WAITING"] { background: var(--wait-bg); color: var(--wait); border-color: color-mix(in srgb, var(--wait) 30%, transparent); }
+.status[data-status="WAITING"] .status-line { color: var(--ink); }
+.status[data-status="DANGER"] { background: var(--danger-plate); color: var(--danger-plate-ink); border-color: var(--danger-plate); }
+.status[data-status="DANGER"] .eyebrow, .status[data-status="DANGER"] .meta-k { color: var(--danger-plate-ink); opacity: .85; }
+.status[data-status="DANGER"] .status-ico { animation: pulse 1.2s ease-in-out infinite; }
+.status[data-status="NO LINK"], .status[data-status="UNKNOWN"] { color: var(--muted); }
+.status[data-status="NO LINK"] .status-line { color: var(--ink); }
+.status.stale { filter: saturate(.35); opacity: .78; }
+@keyframes pulse { 50% { transform: scale(1.08); } }
+
+.both {
+  display: flex; align-items: center; gap: 8px; justify-content: center;
+  padding: 10px 14px; border-radius: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: 13px;
+  background: var(--danger-bg); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+}
+
+/* ---------- pathway lanes ---------- */
+.lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.lane { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.lane-head { display: grid; gap: 2px; }
+.lane-head h2 { margin: 0; font: 680 18px/1.25 var(--font-display); letter-spacing: -.01em; }
+.lane[data-state="confirmed"] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger) inset; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.checks li { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); }
+.ck-label { font-weight: 600; }
+.ck-val { font-size: 13px; color: var(--muted); }
+.mark { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--muted); position: relative; }
+.checks li[data-on="true"] .mark { border-color: var(--danger); background: var(--danger); }
+.checks li[data-on="true"] .mark::after {
+  content: ""; position: absolute; left: 6px; top: 2px; width: 6px; height: 11px;
+  border: solid var(--surface); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+}
+.checks li[data-on="true"] .ck-val { color: var(--danger); font-weight: 650; }
+.lane-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+.pill { font-size: 12.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+.pill[data-kind="partial"] { background: var(--wait-bg); color: var(--wait); border-color: transparent; }
+.pill[data-kind="confirmed"] { background: var(--danger); color: var(--surface); border-color: transparent; }
+.lane-note { margin: 0; font-size: 13px; color: var(--muted); }
+
+.strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 12px 14px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); }
+.strip > div { display: grid; gap: 2px; min-width: 0; }
+.strip .meta-v { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- timeline ---------- */
+.section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.section-head h2 { margin: 0; font: 680 17px/1.2 var(--font-display); }
+.link { color: var(--brand); font-weight: 600; text-decoration: none; font-size: 14px; }
+.hint { margin: 0; font-size: 13px; color: var(--muted); }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; }
+.tl { display: grid; grid-template-columns: 74px 18px 1fr; gap: 10px; padding-block: 9px; min-width: 0; }
+.tl-time { font: 500 13px/1.3 var(--font-mono); color: var(--muted); text-align: right; padding-top: 2px; font-variant-numeric: tabular-nums; }
+.tl-rail { position: relative; }
+.tl-rail::before { content: ""; position: absolute; left: 8px; top: 0; bottom: -18px; width: 2px; background: var(--line); }
+.tl:last-child .tl-rail::before { display: none; }
+.tl-dot { position: absolute; left: 3px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--muted); }
+.tl[data-kind="danger"] .tl-dot { background: var(--danger); border-color: var(--danger); }
+.tl[data-kind="signal"] .tl-dot { border-color: var(--wait); }
+.tl[data-kind="link"] .tl-dot { border-color: var(--brand); }
+.tl-body { min-width: 0; }
+.tl-title { font-weight: 650; }
+.tl[data-kind="danger"] .tl-title { color: var(--danger); letter-spacing: .02em; }
+.tl-sub { font-size: 13px; color: var(--muted); }
+.empty { padding: 18px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--r); }
+
+/* ---------- device facts ---------- */
+.facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 3px; min-width: 0; }
+.fact dt { font-size: 11.5px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.fact dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.fact dd small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+.bars { display: inline-flex; gap: 2px; align-items: flex-end; height: 14px; margin-right: 6px; vertical-align: -1px; }
+.bars i { width: 4px; background: var(--line); border-radius: 1px; }
+.bars i.on { background: var(--brand); }
+
+/* ---------- settings ---------- */
+.settings { display: grid; gap: 14px; }
+fieldset, .advanced { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); padding: 14px 16px 16px; margin: 0; display: grid; gap: 14px; min-width: 0; }
+legend { padding: 0 6px; font-size: 11.5px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.advanced summary { cursor: pointer; font-weight: 650; }
+.field { display: grid; gap: 6px; }
+.field > span { font-weight: 600; display: flex; justify-content: space-between; gap: 8px; }
+.field small { color: var(--muted); font-size: 12.5px; }
+.field input:not([type="range"]), .field select {
+  width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2);
+}
+input[type="range"] { width: 100%; accent-color: var(--brand); }
+output { color: var(--brand); font-weight: 650; }
+.btn { border: 0; border-radius: 12px; padding: 12px 18px; font-weight: 700; cursor: pointer; }
+.btn-primary { background: var(--brand); color: var(--brand-ink); }
+.btn-quiet { background: var(--surface-2); border: 1px solid var(--line); justify-self: start; }
+.btn-on-danger { background: var(--danger-plate-ink); color: var(--danger-plate); justify-self: start; }
+.btn:disabled { opacity: .55; cursor: default; }
+.save-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.save-msg { font-size: 14px; color: var(--muted); }
+.switch { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; font-size: 14px; }
+.switch input { width: 18px; height: 18px; accent-color: var(--brand); }
+
+/* ---------- bottom tabs ---------- */
+.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--surface); border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.tab { display: grid; justify-items: center; gap: 3px; padding: 9px 4px 10px; text-decoration: none; color: var(--muted); font-size: 11.5px; font-weight: 600; }
+.tab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tab[aria-current="page"] { color: var(--brand); }
+
+@media (min-width: 720px) {
+  .status { padding: 24px 28px 26px; }
+  .tabs { max-width: 880px; margin: 0 auto; border: 1px solid var(--line); border-bottom: 0; border-radius: 16px 16px 0 0; }
+}
+@media (max-width: 420px) {
+  .status-meta { grid-template-columns: 1fr 1fr; }
+  .strip { grid-template-columns: 1fr 1fr; }
+  .strip > div:last-child { grid-column: span 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+</style>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTbWFydCBTYWZldHkgRGV2aWNlIGxvZ28iPgogIDxwYXRoIGQ9Ik0zMiA1IEw1MyAxMyBWMzAgQzUzIDQ0LjUgNDQgNTQuNSAzMiA1OSBDMjAgNTQuNSAxMSA0NC41IDExIDMwIFYxMyBaIiBmaWxsPSIjMTRCOEE2Ii8+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMjQuOTMgMzEuOTMgQTEwIDEwIDAgMCAxIDM5LjA3IDMxLjkzIi8+CiAgICA8cGF0aCBkPSJNMTkuOTggMjYuOTggQTE3IDE3IDAgMCAxIDQ0LjAyIDI2Ljk4Ii8+CiAgPC9nPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzkiIHI9IjQuNSIgZmlsbD0iI0ZGRkZGRiIvPgo8L3N2Zz4K" alt="" width="30" height="30">
+      <div class="brand-text">
+        <span class="brand-name" id="deviceName">Smart Safety Device</span>
+        <span class="brand-sub" id="brandSub">Personal safety monitor</span>
+      </div>
+    </div>
+    <div class="conn" id="connChip" role="status" aria-live="polite">
+      <span class="conn-dot" aria-hidden="true"></span><span id="connText">Connecting</span>
+    </div>
+  </header>
+
+  <div class="banner" id="offlineBanner" hidden>
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5-2.7m4 0a10 10 0 0 1 5 2.7M2 9.3a15 15 0 0 1 4.4-2.9m4.6-1.3A15 15 0 0 1 22 9.3M12 20h.01"/></svg>
+    <div><strong id="bannerTitle">Offline</strong><span id="bannerText">Last received --:--:--. Showing last known state.</span></div>
+  </div>
+
+  <main class="views">
+    <!-- ======================= DASHBOARD ======================= -->
+    <section class="view" id="view-dashboard" aria-labelledby="tab-dashboard">
+      <div class="status" id="statusPlate" data-status="SAFE">
+        <div class="status-top">
+          <span class="eyebrow">System status</span>
+          <span class="state-tag" id="stateTag">LIVE</span>
+        </div>
+        <div class="status-main">
+          <svg class="status-ico" id="statusIcon" viewBox="0 0 48 48" aria-hidden="true"></svg>
+          <h1 class="status-word" id="statusWord">SAFE</h1>
+        </div>
+        <p class="status-line" id="statusLine">Both pathways on standby.</p>
+        <div class="status-meta" id="statusMeta" hidden>
+          <div><span class="meta-k">Trigger</span><span class="meta-v" id="metaTrigger">-</span></div>
+          <div><span class="meta-k">Confirmed at</span><span class="meta-v mono" id="metaTime">--:--:--</span></div>
+          <div><span class="meta-k">Event</span><span class="meta-v mono" id="metaEvent">#0</span></div>
+        </div>
+        <div class="status-actions" id="statusActions" hidden>
+          <button class="btn btn-on-danger" id="ackBtn" type="button">Acknowledge alert</button>
+          <p class="fine">No emergency service is connected to this device. Acknowledging only clears the alert screen; the event stays in the history.</p>
+        </div>
+      </div>
+
+      <div class="both" id="bothBanner" hidden>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        Both pathways active
+      </div>
+
+      <div class="lanes">
+        <article class="lane" id="laneA" aria-labelledby="laneATitle">
+          <header class="lane-head">
+            <span class="lane-key">Path A</span>
+            <h2 id="laneATitle">Voice + vibration</h2>
+          </header>
+          <ul class="checks">
+            <li data-on="false" id="chkVoice"><span class="mark" aria-hidden="true"></span><span class="ck-label">Voice</span><span class="ck-val">Not detected</span></li>
+            <li data-on="false" id="chkVib"><span class="mark" aria-hidden="true"></span><span class="ck-label">Vibration</span><span class="ck-val">Not detected</span></li>
+          </ul>
+          <div class="lane-foot"><span class="meta-k">Pathway status</span><span class="pill" id="laneAStatus">Standby</span></div>
+          <p class="lane-note">Needs both, within <span id="windowNote">5 s</span> of each other.</p>
+        </article>
+
+        <article class="lane" id="laneB" aria-labelledby="laneBTitle">
+          <header class="lane-head">
+            <span class="lane-key">Path B</span>
+            <h2 id="laneBTitle">Manual button</h2>
+          </header>
+          <ul class="checks">
+            <li data-on="false" id="chkBtn"><span class="mark" aria-hidden="true"></span><span class="ck-label">Button</span><span class="ck-val">Not pressed</span></li>
+          </ul>
+          <div class="lane-foot"><span class="meta-k">Pathway status</span><span class="pill" id="laneBStatus">Standby</span></div>
+          <p class="lane-note">One press confirms danger on its own.</p>
+        </article>
+      </div>
+
+      <div class="strip">
+        <div><span class="meta-k">Sender</span><span class="meta-v" id="stripSender">-</span></div>
+        <div><span class="meta-k">Signal</span><span class="meta-v mono" id="stripSignal">-</span></div>
+        <div><span class="meta-k">Last packet</span><span class="meta-v mono" id="stripLast">-</span></div>
+      </div>
+
+      <section class="recent" aria-labelledby="recentTitle">
+        <div class="section-head"><h2 id="recentTitle">Recent events</h2><a href="#events" class="link" data-go="events">All events</a></div>
+        <ol class="timeline" id="recentList"></ol>
+      </section>
+    </section>
+
+    <!-- ======================= EVENTS ======================= -->
+    <section class="view" id="view-events" hidden aria-labelledby="tab-events">
+      <div class="section-head">
+        <h1 class="page-title">Event history</h1>
+        <label class="switch"><input type="checkbox" id="dangerOnly"><span>Danger only</span></label>
+      </div>
+      <p class="hint" id="eventsHint">Times marked ≈ were estimated from the receiver's uptime because its clock was not set yet.</p>
+      <ol class="timeline timeline-full" id="eventList"></ol>
+    </section>
+
+    <!-- ======================= DEVICE ======================= -->
+    <section class="view" id="view-device" hidden aria-labelledby="tab-device">
+      <h1 class="page-title">Device</h1>
+      <dl class="facts" id="deviceFacts"></dl>
+    </section>
+
+    <!-- ======================= SETTINGS ======================= -->
+    <section class="view" id="view-settings" hidden aria-labelledby="tab-settings">
+      <h1 class="page-title">Settings</h1>
+      <form class="settings" id="settingsForm" novalidate>
+        <fieldset>
+          <legend>Device</legend>
+          <label class="field"><span>Device name</span><input id="sDeviceName" name="deviceName" maxlength="31" autocomplete="off"></label>
+          <label class="field"><span>Watch face</span>
+            <select id="sFace" name="face"><option value="0">Minimal</option><option value="1">Safety monitor</option><option value="2">System monitor</option></select>
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>Detection</legend>
+          <label class="field range"><span>Voice sensitivity <output id="oVoice" class="mono"></output></span>
+            <input type="range" id="sVoice" name="voiceThresholdDb" min="6" max="40" step="1">
+            <small>Sound must rise this many dB above the background. Lower = more sensitive.</small></label>
+          <label class="field range"><span>Vibration sensitivity <output id="oVib" class="mono"></output></span>
+            <input type="range" id="sVib" name="vibMinPulses" min="1" max="10" step="1">
+            <small>Pulses needed within 0.25 s. Lower = more sensitive.</small></label>
+          <label class="field range"><span>Voice + vibration window <output id="oWin" class="mono"></output></span>
+            <input type="range" id="sWin" name="windowSec" min="2" max="15" step="1">
+            <small>How long one signal waits for the other.</small></label>
+          <label class="field range"><span>Emergency cooldown <output id="oCool" class="mono"></output></span>
+            <input type="range" id="sCool" name="cooldownSec" min="5" max="60" step="5">
+            <small>Pause for automatic detection after an alert. The button is never blocked for more than 2 s.</small></label>
+        </fieldset>
+        <details class="advanced">
+          <summary>Advanced timing</summary>
+          <label class="field"><span>Button debounce (ms)</span><input type="number" id="sDebounce" name="debounceMs" min="5" max="200" inputmode="numeric"></label>
+          <label class="field"><span>Long press for next watch face (ms)</span><input type="number" id="sLong" name="longPressMs" min="400" max="3000" step="50" inputmode="numeric"></label>
+          <label class="field"><span>Danger event duration (s)</span><input type="number" id="sHold" name="holdSec" min="5" max="60" inputmode="numeric"></label>
+        </details>
+        <fieldset>
+          <legend>This phone</legend>
+          <label class="field"><span>Theme</span>
+            <select id="sTheme"><option value="system">Match phone</option><option value="light">Light</option><option value="dark">Dark</option></select>
+          </label>
+          <div class="field">
+            <span>Danger notifications</span>
+            <button type="button" class="btn btn-quiet" id="notifyBtn">Allow notifications</button>
+            <small id="notifyNote">Checking what this browser supports…</small>
+          </div>
+        </fieldset>
+        <div class="save-row">
+          <button type="submit" class="btn btn-primary" id="saveBtn">Save to device</button>
+          <span class="save-msg" id="saveMsg" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Sections">
+    <a href="#dashboard" class="tab" id="tab-dashboard" data-go="dashboard">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/></svg><span>Status</span></a>
+    <a href="#events" class="tab" id="tab-events" data-go="events">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Events</span></a>
+    <a href="#device" class="tab" id="tab-device" data-go="device">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 17h4"/></svg><span>Device</span></a>
+    <a href="#settings" class="tab" id="tab-settings" data-go="settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></a>
+  </nav>
+</div>
+
+<script>
+/* Communication layer. The app only talks to a "transport" object, so the link can change later
+   (Wi-Fi to a cloud server, Bluetooth, LoRa gateway...) without touching the UI code.
+
+   Interface every transport implements:
+     start(onState, onLink)   onState(stateJson) on every update, onLink("live" | "offline")
+     events(afterSeq)         -> Promise<{events: [...], receiverUptimeMs}>
+     getSettings() / saveSettings(obj) -> Promise<settings>
+     acknowledge()            -> Promise<{ok}>
+     setClock()               -> Promise
+     kind                     "device" | "demo"
+*/
+(function () {
+  const POLL_MS = 1000;      // state poll period
+  const TIMEOUT_MS = 2500;   // a request slower than this counts as a failure
+  const FAILS_OFFLINE = 2;   // consecutive failures before we say OFFLINE
+
+  async function req(path, opts = {}) {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), TIMEOUT_MS);
+    try {
+      const r = await fetch(path, { cache: "no-store", ...opts, signal: ctl.signal });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return await r.json();
+    } finally { clearTimeout(t); }
+  }
+  const form = (obj) => ({ method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(obj).toString() });
+
+  /* ---------- the real receiver, served from http://192.168.4.1 ---------- */
+  class HttpTransport {
+    constructor(base = "") { this.base = base; this.kind = "device"; this.fails = 0; this.link = null; }
+    start(onState, onLink) {
+      const tick = async () => {
+        try {
+          const s = await req(this.base + "/api/state");
+          this.fails = 0;
+          if (this.link !== "live") { this.link = "live"; onLink("live"); }
+          onState(s);
+        } catch (e) {
+          this.fails++;
+          if (this.fails >= FAILS_OFFLINE && this.link !== "offline") { this.link = "offline"; onLink("offline"); }
+        }
+        this.timer = setTimeout(tick, POLL_MS);
+      };
+      tick();
+    }
+    events(after) { return req(this.base + "/api/events?after=" + after); }
+    getSettings() { return req(this.base + "/api/settings"); }
+    saveSettings(obj) { return req(this.base + "/api/settings", form(obj)); }
+    acknowledge() { return req(this.base + "/api/ack", form({})); }
+    setClock() {
+      return req(this.base + "/api/time", form({ epoch: Math.floor(Date.now() / 1000), tz: -new Date().getTimezoneOffset() }));
+    }
+  }
+
+  /* ---------- demo: a simulated device, used when the app is not opened from the receiver ---------- */
+  class DemoTransport {
+    constructor() {
+      this.kind = "demo";
+      this.t0 = Date.now();
+      this.evs = [];
+      this.seq = 0;
+      this.settings = { deviceName: "Smart Safety Device", face: 1, longPressMs: 800, voiceThresholdDb: 18, vibMinPulses: 3,
+        windowMs: 5000, debounceMs: 30, cooldownMs: 10000, dangerHoldMs: 30000, tzOffsetMin: 60 };
+      this.acked = 0;
+      this.lastPhase = "";
+      this.log("SYSTEM_STARTED"); this.log("CLOCK_SET"); this.log("SENDER_CONNECTED");
+    }
+    log(type, source = "NONE", confirmed = false) {
+      this.evs.push({ seq: ++this.seq, epoch: Math.floor(Date.now() / 1000), upMs: Date.now() - this.t0, type, source, confirmed });
+    }
+    // A 64-second story that loops: voice+vibration alarm, a quiet spell, a button alarm upgraded to BOTH.
+    snapshot() {
+      const s = ((Date.now() - this.t0) / 1000) % 64;
+      let p = { phase: "idle", voice: false, vib: false, btn: false, danger: false, trig: "NONE", state: "IDLE", ev: 0 };
+      if (s >= 5 && s < 8) p = { ...p, phase: "voice", voice: true, state: "VOICE_DETECTED/WAITING_FOR_VIBRATION" };
+      else if (s >= 8 && s < 22) p = { ...p, phase: "dangerA", voice: true, vib: true, danger: true, trig: "VOICE_VIBRATION", state: s < 9 ? "DANGER_CONFIRMED" : "ALERT_SENT", ev: 1 };
+      else if (s >= 22 && s < 30) p = { ...p, phase: "cool", state: "COOLDOWN" };
+      else if (s >= 36 && s < 41) p = { ...p, phase: "dangerB", btn: true, danger: true, trig: "BUTTON", state: "ALERT_SENT", ev: 2 };
+      else if (s >= 41 && s < 52) p = { ...p, phase: "dangerBoth", voice: true, vib: true, btn: true, danger: true, trig: "BOTH", state: "ALERT_SENT", ev: 2 };
+      else if (s >= 52 && s < 60) p = { ...p, phase: "cool2", state: "COOLDOWN" };
+      if (p.phase !== this.lastPhase) {
+        const prev = this.lastPhase;
+        if (p.phase === "voice") this.log("VOICE_DETECTED");
+        if (p.phase === "dangerA") { this.log("VIBRATION_DETECTED"); this.log("DANGER_CONFIRMED", "VOICE_VIBRATION", true); this.log("ALERT_RECEIVED_BY_RECEIVER", "VOICE_VIBRATION", true); }
+        if (p.phase === "dangerB") { this.log("BUTTON_PRESSED"); this.log("DANGER_CONFIRMED", "BUTTON", true); this.log("ALERT_RECEIVED_BY_RECEIVER", "BUTTON", true); }
+        if (p.phase === "dangerBoth") { this.log("VOICE_DETECTED"); this.log("VIBRATION_DETECTED"); this.log("BOTH_PATHWAYS_CONFIRMED", "BOTH", true); }
+        if ((p.phase === "cool" || p.phase === "cool2") && prev) this.log("DANGER_EVENT_ENDED", prev === "dangerA" ? "VOICE_VIBRATION" : "BOTH", true);
+        if (p.danger && !String(prev).startsWith("danger")) this.emStart = Date.now();
+        this.lastPhase = p.phase;
+      }
+      const emActive = p.danger ? this.acked !== p.ev : (this.emLatched && this.acked !== this.emLatched);
+      if (p.danger) this.emLatched = p.ev;
+      const emTrig = p.danger ? p.trig : (this.emLatched === 1 ? "VOICE_VIBRATION" : "BOTH");
+      const system = p.danger ? "DANGER" : p.phase === "voice" ? "WAITING" : "SAFE";
+      return {
+        device: this.settings.deviceName, firmware: "0.4.0 (demo)", link: "CONNECTED", everLinked: true,
+        lastPacketAgoMs: 120 + Math.round(Math.random() * 500), rssi: -38 - Math.round(Math.random() * 6),
+        system, voice: p.voice, vibration: p.vib, button: p.btn, danger: p.danger, trigger: p.trig,
+        emergency: { active: emActive && !!this.emLatched, live: p.danger, eventId: this.emLatched || 0, trigger: emTrig,
+          voice: emTrig !== "BUTTON", vibration: emTrig !== "BUTTON", button: emTrig !== "VOICE_VIBRATION",
+          epoch: Math.floor((this.emStart || Date.now()) / 1000), agoMs: Date.now() - (this.emStart || Date.now()) },
+        sender: { state: p.state, uptimeMs: Date.now() - this.t0 + 42000, micDb: -58 + (p.voice ? 22 : Math.random() * 3), battery: null,
+          micOk: true, vibrationOk: true, buttonOk: true, settingsSynced: true, packets: Math.floor((Date.now() - this.t0) / 1000) },
+        receiver: { uptimeMs: Date.now() - this.t0 + 61000, freeHeap: 182344, face: this.settings.face, clockSet: true, clients: 1, battery: null },
+        epoch: Math.floor(Date.now() / 1000), lastEventSeq: this.seq
+      };
+    }
+    start(onState, onLink) {
+      onLink("live");
+      const tick = () => { onState(this.snapshot()); this.timer = setTimeout(tick, 1000); };
+      tick();
+    }
+    async events(after) { return { events: this.evs.filter((e) => e.seq > after), receiverUptimeMs: Date.now() - this.t0 }; }
+    async getSettings() { return { ...this.settings }; }
+    async saveSettings(obj) {
+      for (const k of Object.keys(obj)) this.settings[k] = k === "deviceName" ? String(obj[k]) : Number(obj[k]);
+      this.log("SETTINGS_CHANGED");
+      return { ...this.settings };
+    }
+    async acknowledge() { this.acked = this.emLatched || 0; this.log("ALERT_ACKNOWLEDGED", "NONE", true); return { ok: true }; }
+    async setClock() { return { ok: true }; }
+  }
+
+  window.SSDTransport = {
+    create() {
+      const h = location.hostname;
+      const onDevice = h === "192.168.4.1" || h === "safety.local" || new URLSearchParams(location.search).has("device");
+      return onDevice ? new HttpTransport("") : new DemoTransport();
+    }
+  };
+})();
+
+/* Smart Safety Device PWA. Renders the receiver's state; never invents a "connected" or "delivered" status. */
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const store = {   // localStorage can be missing or blocked: every access is guarded
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* not available */ } }
+  };
+
+  const T = window.SSDTransport.create();
+  const S = {
+    state: store.get("ssd-state", null),          // last state received (shown as LAST KNOWN when offline)
+    lastLiveAt: store.get("ssd-lastLiveAt", 0),   // phone time of the last good response
+    link: null,                                   // "live" | "offline"
+    events: store.get("ssd-events", []),
+    lastSeq: 0,
+    clockSent: false,
+    settingsLoaded: false,
+    notifiedSeq: 0
+  };
+
+  /* ---------------- wording ---------------- */
+  const TRIG = { VOICE_VIBRATION: "Voice + vibration", BUTTON: "Manual button", BOTH: "Both pathways", NONE: "None" };
+  const SENDER = {
+    "IDLE": "Idle", "VOICE_DETECTED/WAITING_FOR_VIBRATION": "Voice heard, waiting for vibration",
+    "VIBRATION_DETECTED/WAITING_FOR_VOICE": "Vibration felt, waiting for voice", "DANGER_CONFIRMED": "Danger confirmed",
+    "ALERT_SENT": "Alert delivered to receiver", "COOLDOWN": "Cooldown", "UNKNOWN": "Unknown"
+  };
+  const EV = {
+    SYSTEM_STARTED: ["Receiver started", "info"], SENDER_CONNECTED: ["Sender connected", "link"],
+    SENDER_DISCONNECTED: ["Sender disconnected", "link"], VOICE_DETECTED: ["Voice detected", "signal"],
+    VIBRATION_DETECTED: ["Vibration detected", "signal"], BUTTON_PRESSED: ["Button pressed", "signal"],
+    DANGER_CONFIRMED: ["DANGER CONFIRMED", "danger"], BOTH_PATHWAYS_CONFIRMED: ["BOTH PATHWAYS CONFIRMED", "danger"],
+    ALERT_RECEIVED_BY_RECEIVER: ["Alert received by receiver", "info"], DANGER_EVENT_ENDED: ["Danger event ended", "info"],
+    ALERT_ACKNOWLEDGED: ["Alert acknowledged", "info"], SETTINGS_CHANGED: ["Settings changed", "info"],
+    STATE_MISMATCH: ["Sender and receiver disagreed", "signal"], CLOCK_SET: ["Clock set from phone", "info"]
+  };
+  const ICONS = {
+    SAFE: '<path d="M24 5l15 6v10c0 9.5-6.4 17.2-15 19-8.6-1.8-15-9.5-15-19V11z"/><path d="M17 24l5 5 9-10"/>',
+    WAITING: '<circle cx="24" cy="24" r="17"/><path d="M24 14v11l7 4"/>',
+    DANGER: '<path d="M24 6L44 41H4z"/><path d="M24 19v10"/><path d="M24 35v.5"/>',
+    "NO LINK": '<path d="M8 18a24 24 0 0 1 32 0"/><path d="M14 25a15 15 0 0 1 20 0"/><path d="M20 32a6 6 0 0 1 8 0"/><path d="M6 6l36 36"/>'
+  };
+
+  const pad = (n) => String(n).padStart(2, "0");
+  const clock = (ms) => { const d = new Date(ms); return pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()); };
+  const dur = (ms) => {
+    if (ms < 0) return "-";
+    const s = Math.floor(ms / 1000);
+    if (s < 60) return s + " s";
+    if (s < 3600) return Math.floor(s / 60) + " min " + (s % 60) + " s";
+    return Math.floor(s / 3600) + " h " + Math.floor((s % 3600) / 60) + " min";
+  };
+  const signalWord = (r) => (r === 0 ? "-" : r > -55 ? "Strong" : r > -70 ? "Good" : r > -82 ? "Weak" : "Very weak");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  /* ---------------- connection chip + banner ---------------- */
+  function renderLink() {
+    const chip = $("connChip"), txt = $("connText"), st = S.state;
+    let mode, label;
+    if (S.link === "offline") { mode = "offline"; label = "Offline"; }
+    else if (!st) { mode = "connecting"; label = "Connecting"; }
+    else if (st.link !== "CONNECTED") { mode = "sender-lost"; label = "Sender lost"; }
+    else { mode = T.kind === "demo" ? "demo" : "live"; label = "Connected"; }
+    chip.dataset.state = mode;
+    txt.textContent = label;
+
+    const offline = S.link === "offline";
+    $("offlineBanner").hidden = !offline;
+    if (offline) {
+      $("bannerTitle").textContent = "OFFLINE";
+      $("bannerText").textContent = S.lastLiveAt
+        ? " Last received " + clock(S.lastLiveAt) + ". Showing the last known state. Check that this phone is on the SmartSafety Wi-Fi."
+        : " Nothing received yet. Join the SmartSafety Wi-Fi, then open http://192.168.4.1";
+    }
+    $("stateTag").textContent = offline ? "LAST KNOWN STATE" : T.kind === "demo" ? "DEMO DATA" : "LIVE";
+    $("statusPlate").classList.toggle("stale", offline);
+    $("brandSub").textContent = T.kind === "demo" ? "Demo: simulated device" : "Personal safety monitor";
+  }
+
+  /* ---------------- dashboard ---------------- */
+  function setCheck(id, on, onText, offText) {
+    const li = $(id);
+    li.dataset.on = on ? "true" : "false";
+    li.querySelector(".ck-val").textContent = on ? onText : offText;
+  }
+  function setPill(id, kind, text) { const p = $(id); p.dataset.kind = kind; p.textContent = text; }
+
+  function renderDashboard() {
+    const st = S.state;
+    if (!st) return;
+    $("deviceName").textContent = st.device;
+    document.title = st.device;
+    const em = st.emergency || {};
+    const showDanger = st.danger || em.active;
+    let status = st.link !== "CONNECTED" && !em.active ? "NO LINK" : showDanger ? "DANGER" : st.system;
+    if (!ICONS[status]) status = "SAFE";
+    const plate = $("statusPlate");
+    plate.dataset.status = status;
+    $("statusIcon").innerHTML = ICONS[status];
+
+    let word = status, line = "";
+    if (status === "SAFE") line = "Both pathways on standby. Nothing detected.";
+    if (status === "WAITING") {
+      word = "WAITING";
+      line = st.voice && !st.vibration ? "Voice detected. Waiting for vibration to confirm."
+           : st.vibration && !st.voice ? "Vibration detected. Waiting for voice to confirm."
+           : "One signal detected. Waiting for confirmation.";
+    }
+    if (status === "NO LINK") {
+      word = "NO LINK";
+      line = st.everLinked ? "The receiver is on, but the sender has not reported for " + dur(st.lastPacketAgoMs) + ". Sensor states are unknown."
+                           : "The receiver is on, but the sender has not connected yet.";
+    }
+    const trig = em.active ? em.trigger : st.trigger;
+    if (status === "DANGER") {
+      word = "DANGER CONFIRMED";
+      line = "Source: " + TRIG[trig] + ".";
+      if (em.active && !em.live) line += " The sender has ended this event. Acknowledge to clear the alert screen.";
+      else if (!em.active) line += " Alert acknowledged. The sender still reports danger.";
+    }
+    $("statusWord").textContent = word;
+    $("statusLine").textContent = line;
+    $("statusMeta").hidden = status !== "DANGER";
+    if (status === "DANGER") {
+      $("metaTrigger").textContent = TRIG[trig];
+      $("metaTime").textContent = em.epoch ? clock(em.epoch * 1000) : em.agoMs >= 0 ? dur(em.agoMs) + " ago" : "--:--:--";
+      $("metaEvent").textContent = "#" + (em.eventId || 0);
+    }
+    $("statusActions").hidden = !(em.active && S.link === "live");
+
+    // Pathway lanes: each pathway separately
+    const vc = st.voice, vb = st.vibration, bt = st.button;
+    setCheck("chkVoice", vc, "Detected", "Not detected");
+    setCheck("chkVib", vb, "Detected", "Not detected");
+    setCheck("chkBtn", bt, "Pressed", "Not pressed");
+    const aConfirmed = vc && vb, aPartial = (vc || vb) && !aConfirmed;
+    setPill("laneAStatus", aConfirmed ? "confirmed" : aPartial ? "partial" : "standby", aConfirmed ? "Confirmed" : aPartial ? "Waiting" : "Standby");
+    setPill("laneBStatus", bt ? "confirmed" : "standby", bt ? "Confirmed" : "Standby");
+    $("laneA").dataset.state = aConfirmed ? "confirmed" : "";
+    $("laneB").dataset.state = bt ? "confirmed" : "";
+    $("bothBanner").hidden = !(aConfirmed && bt);
+
+    $("stripSender").textContent = st.link === "CONNECTED" ? (SENDER[st.sender.state] || st.sender.state) : "Not connected";
+    $("stripSignal").textContent = st.link === "CONNECTED" ? st.rssi + " dBm · " + signalWord(st.rssi) : "-";
+    $("stripLast").textContent = st.lastPacketAgoMs >= 0 ? (st.lastPacketAgoMs / 1000).toFixed(1) + " s ago" : "never";
+  }
+
+  /* ---------------- events ---------------- */
+  function eventTime(e) {
+    if (e.epoch > 0) return { text: clock(e.epoch * 1000), approx: false };
+    if (e.estMs) return { text: clock(e.estMs), approx: true };
+    return { text: "--:--:--", approx: true };
+  }
+  function eventItem(e) {
+    const [title, kind] = EV[e.type] || [e.type, "info"];
+    const t = eventTime(e);
+    const danger = e.type === "DANGER_CONFIRMED" || e.type === "BOTH_PATHWAYS_CONFIRMED";
+    const sub = danger || e.source !== "NONE"
+      ? TRIG[e.source] + (e.confirmed ? " · Confirmed" : " · Not confirmed")
+      : "Not a danger event";
+    return '<li class="tl" data-kind="' + kind + '"><span class="tl-time">' + (t.approx ? "≈" : "") + t.text +
+      '</span><span class="tl-rail"><span class="tl-dot"></span></span><div class="tl-body"><div class="tl-title">' +
+      esc(title) + '</div><div class="tl-sub">' + esc(sub) + "</div></div></li>";
+  }
+  function renderEvents() {
+    const list = S.events.slice().reverse();
+    $("recentList").innerHTML = list.length ? list.slice(0, 5).map(eventItem).join("") : '<li class="empty">No events yet.</li>';
+    const onlyDanger = $("dangerOnly").checked;
+    const full = onlyDanger ? list.filter((e) => e.type === "DANGER_CONFIRMED" || e.type === "BOTH_PATHWAYS_CONFIRMED") : list;
+    $("eventList").innerHTML = full.length ? full.map(eventItem).join("") : '<li class="empty">No events to show.</li>';
+  }
+  async function pullEvents() {
+    const st = S.state;
+    if (!st || S.link !== "live") return;
+    if (st.lastEventSeq < S.lastSeq) S.lastSeq = 0;   // receiver restarted: its numbering starts again
+    if (st.lastEventSeq === S.lastSeq) return;
+    try {
+      const r = await T.events(S.lastSeq);
+      const now = Date.now();
+      for (const e of r.events) {
+        if (!e.epoch) e.estMs = now - (r.receiverUptimeMs - e.upMs);   // estimate from receiver uptime
+        // same receiver event = same number, same uptime stamp, same type (survives app reloads)
+        if (!S.events.some((x) => x.seq === e.seq && x.upMs === e.upMs && x.type === e.type)) S.events.push(e);
+        S.lastSeq = Math.max(S.lastSeq, e.seq);
+        maybeNotify(e);
+      }
+      S.events = S.events.slice(-300);
+      store.set("ssd-events", S.events);
+      renderEvents();
+    } catch (e) { /* next poll retries */ }
+  }
+
+  /* ---------------- device page ---------------- */
+  function renderDevice() {
+    const st = S.state;
+    const f = (k, v, small) => '<div class="fact"><dt>' + k + "</dt><dd>" + v + (small ? "<small>" + small + "</small>" : "") + "</dd></div>";
+    if (!st) { $("deviceFacts").innerHTML = f("Status", "No data received yet"); return; }
+    const live = S.link === "live";
+    const bars = (r) => { const n = r === 0 ? 0 : r > -55 ? 4 : r > -70 ? 3 : r > -82 ? 2 : 1; return '<span class="bars">' + [1, 2, 3, 4].map((i) => '<i class="' + (i <= n ? "on" : "") + '" style="height:' + (3 + i * 3) + 'px"></i>').join("") + "</span>"; };
+    const lastEv = S.events.length ? S.events[S.events.length - 1] : null;
+    const s = st.sender || {}, r = st.receiver || {};
+    $("deviceFacts").innerHTML = [
+      f("Device name", esc(st.device)),
+      f("Connection", live ? (st.link === "CONNECTED" ? "Connected" : "Receiver reachable, sender lost") : "Offline", live ? "Phone to receiver over Wi-Fi, receiver to sender over ESP-NOW" : "Last received " + (S.lastLiveAt ? clock(S.lastLiveAt) : "never")),
+      f("Sender status", st.link === "CONNECTED" ? esc(SENDER[s.state] || s.state) : "Not connected", "Sensors self-check: mic " + (s.micOk ? "OK" : "no signal") + ", button " + (s.buttonOk ? "OK" : "check wiring") + ". Settings " + (s.settingsSynced ? "in sync" : "not yet applied")),
+      f("Receiver status", live ? "Running" : "Unreachable", r.clients != null ? r.clients + " phone(s) on its Wi-Fi" : ""),
+      f("Signal quality", st.link === "CONNECTED" ? bars(st.rssi) + st.rssi + " dBm · " + signalWord(st.rssi) : "-", "Between sender and receiver"),
+      f("Last packet received", st.lastPacketAgoMs >= 0 ? (st.lastPacketAgoMs / 1000).toFixed(1) + " s before last update" : "Never", (s.packets || 0) + " packets this session"),
+      f("Last event", lastEv ? esc((EV[lastEv.type] || [lastEv.type])[0]) : "None", lastEv ? eventTime(lastEv).text : ""),
+      f("Battery", s.battery != null ? s.battery + " %" : "Not measured", "No battery sensor is fitted in this prototype"),
+      f("Firmware", esc(st.firmware)),
+      f("Receiver uptime", dur(r.uptimeMs), "Sender uptime " + dur(s.uptimeMs)),
+      f("Microphone level", s.micDb != null ? Number(s.micDb).toFixed(1) + " dBFS" : "-", "0 dBFS is the loudest possible signal")
+    ].join("");
+  }
+
+  /* ---------------- settings ---------------- */
+  const sliders = [
+    ["sVoice", "oVoice", (v) => "+" + v + " dB"], ["sVib", "oVib", (v) => v + " pulses"],
+    ["sWin", "oWin", (v) => v + " s"], ["sCool", "oCool", (v) => v + " s"]
+  ];
+  function showSliders() { for (const [i, o, fmt] of sliders) $(o).textContent = fmt($(i).value); }
+  function fillSettings(c) {
+    $("sDeviceName").value = c.deviceName; $("sFace").value = c.face;
+    $("sVoice").value = c.voiceThresholdDb; $("sVib").value = c.vibMinPulses;
+    $("sWin").value = Math.round(c.windowMs / 1000); $("sCool").value = Math.round(c.cooldownMs / 1000);
+    $("sDebounce").value = c.debounceMs; $("sLong").value = c.longPressMs; $("sHold").value = Math.round(c.dangerHoldMs / 1000);
+    $("windowNote").textContent = Math.round(c.windowMs / 1000) + " s";
+    showSliders();
+  }
+  async function loadSettings() {
+    try { fillSettings(await T.getSettings()); S.settingsLoaded = true; } catch (e) { /* retried when live */ }
+  }
+  async function saveSettings(ev) {
+    ev.preventDefault();
+    const msg = $("saveMsg");
+    if (S.link !== "live") { msg.textContent = "Not saved: the device is offline."; return; }
+    const body = {
+      deviceName: $("sDeviceName").value.trim(), face: $("sFace").value,
+      voiceThresholdDb: $("sVoice").value, vibMinPulses: $("sVib").value,
+      windowMs: $("sWin").value * 1000, cooldownMs: $("sCool").value * 1000,
+      debounceMs: $("sDebounce").value, longPressMs: $("sLong").value, dangerHoldMs: $("sHold").value * 1000
+    };
+    $("saveBtn").disabled = true;
+    msg.textContent = "Saving…";
+    try {
+      fillSettings(await T.saveSettings(body));
+      msg.textContent = T.kind === "demo" ? "Saved in the demo." : "Saved to the receiver. The sender applies detection changes within a few seconds.";
+    } catch (e) {
+      msg.textContent = "Not saved: could not reach the receiver. Check that this phone is on the SmartSafety Wi-Fi.";
+    } finally { $("saveBtn").disabled = false; }
+  }
+
+  /* ---------------- theme ---------------- */
+  function applyTheme(t) {
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    else document.documentElement.removeAttribute("data-theme");
+  }
+
+  /* ---------------- notifications (architecture ready, honest about support) ---------------- */
+  const Notifier = {
+    supported() { return "Notification" in window && window.isSecureContext; },
+    permission() { return this.supported() ? Notification.permission : "unavailable"; },
+    // Returns true only if the browser accepted the notification for display. Delivery to the user is NOT confirmed.
+    async show(title, body) {
+      if (this.permission() !== "granted") return false;
+      try {
+        const reg = navigator.serviceWorker && (await navigator.serviceWorker.getRegistration());
+        if (reg) await reg.showNotification(title, { body, icon: "icons/icon-192.png", tag: "ssd-danger", renotify: true });
+        else new Notification(title, { body, icon: "icons/icon-192.png" });
+        return true;
+      } catch (e) { return false; }
+    }
+  };
+  function renderNotify() {
+    const p = Notifier.permission(), btn = $("notifyBtn"), note = $("notifyNote");
+    btn.hidden = p !== "default";
+    note.textContent =
+      p === "unavailable" ? "Not available on this connection. Browsers only allow notifications on secure (HTTPS) pages, and the receiver's hotspot serves plain HTTP. Planned for a later stage."
+      : p === "granted" ? "Allowed. A notification appears when a new danger is confirmed while this app is open in the background. Delivery is not guaranteed."
+      : p === "denied" ? "Blocked in this browser's site settings."
+      : "Shows a notification when a new danger is confirmed while this app is open.";
+  }
+  function maybeNotify(e) {
+    if (e.type !== "DANGER_CONFIRMED" || e.seq <= S.notifiedSeq || !document.hidden) return;
+    S.notifiedSeq = e.seq;
+    Notifier.show("⚠ Danger confirmed", e.source === "BUTTON" ? "Manual emergency button activated." : e.source === "BOTH" ? "Both pathways confirmed." : "Voice + vibration detected.");
+  }
+
+  /* ---------------- routing ---------------- */
+  const VIEWS = ["dashboard", "events", "device", "settings"];
+  function route() {
+    const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "dashboard";
+    for (const n of VIEWS) {
+      $("view-" + n).hidden = n !== v;
+      const tab = $("tab-" + n);
+      if (n === v) tab.setAttribute("aria-current", "page"); else tab.removeAttribute("aria-current");
+    }
+    if (v === "settings" && !S.settingsLoaded) loadSettings();
+    if (v === "device") renderDevice();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------------- wiring it together ---------------- */
+  function onState(st) {
+    S.state = st;
+    S.lastLiveAt = Date.now();
+    store.set("ssd-state", st);
+    store.set("ssd-lastLiveAt", S.lastLiveAt);
+    if (!S.clockSent || (st.receiver && !st.receiver.clockSet)) { S.clockSent = true; T.setClock().catch(() => { S.clockSent = false; }); }
+    if (!S.settingsLoaded) loadSettings();
+    renderLink(); renderDashboard();
+    if (!$("view-device").hidden) renderDevice();
+    pullEvents();
+  }
+  function onLink(l) { S.link = l; renderLink(); renderDashboard(); renderDevice(); }
+
+  document.addEventListener("click", (e) => {
+    const go = e.target.closest("[data-go]");
+    if (go) { e.preventDefault(); location.hash = go.dataset.go; }
+  });
+  window.addEventListener("hashchange", route);
+  $("ackBtn").addEventListener("click", async () => {
+    $("ackBtn").disabled = true;
+    try { await T.acknowledge(); } catch (e) { /* stays visible; next poll shows the truth */ }
+    $("ackBtn").disabled = false;
+  });
+  $("dangerOnly").addEventListener("change", renderEvents);
+  $("settingsForm").addEventListener("submit", saveSettings);
+  for (const [i] of sliders) $(i).addEventListener("input", showSliders);
+  const theme = store.get("ssd-theme", "system");
+  $("sTheme").value = theme;
+  applyTheme(theme);
+  $("sTheme").addEventListener("change", (e) => { applyTheme(e.target.value); store.set("ssd-theme", e.target.value); });
+  $("notifyBtn").addEventListener("click", async () => { try { await Notification.requestPermission(); } catch (e) {} renderNotify(); });
+
+  // Service worker: only where browsers allow it (HTTPS or localhost). Not on the plain-HTTP hotspot.
+  if ("serviceWorker" in navigator && window.isSecureContext) navigator.serviceWorker.register("sw.js").catch(() => {});
+
+  setInterval(() => { if (S.link === "offline") renderLink(); }, 5000);
+  renderLink(); renderDashboard(); renderEvents(); renderNotify(); route();
+  T.start(onState, onLink);
+})();
+
+</script>

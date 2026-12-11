@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "SSD")(type "KiCad")(uri "${KIPRJMOD}/SSD.kicad_sym")(options "")(descr "Smart Safety Device modules and rails"))
+)

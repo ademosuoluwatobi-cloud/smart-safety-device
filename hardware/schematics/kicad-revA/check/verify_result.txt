@@ -1,0 +1,3 @@
+components 24, KiCad nets 32 multi-pin + 38 no-connect, pins 130
+spec nets 32, matched 32, named as spec 24
+NETLIST MATCHES SPEC: every pin accounted for
